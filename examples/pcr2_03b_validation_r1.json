@@ -1,0 +1,454 @@
+{
+  "authority_effect": "NONE",
+  "blockers": [],
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "cases": [
+    {
+      "ast": 128587,
+      "cfg": 128587,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 128587,
+      "ok": true,
+      "program": "literal_scalars",
+      "semantic": 128587,
+      "x": -2
+    },
+    {
+      "ast": 128587,
+      "cfg": 128587,
+      "compiler": "/usr/bin/cc",
+      "executable": 128587,
+      "ok": true,
+      "program": "literal_scalars",
+      "semantic": 128587,
+      "x": -2
+    },
+    {
+      "ast": 128589,
+      "cfg": 128589,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 128589,
+      "ok": true,
+      "program": "literal_scalars",
+      "semantic": 128589,
+      "x": 0
+    },
+    {
+      "ast": 128589,
+      "cfg": 128589,
+      "compiler": "/usr/bin/cc",
+      "executable": 128589,
+      "ok": true,
+      "program": "literal_scalars",
+      "semantic": 128589,
+      "x": 0
+    },
+    {
+      "ast": 128590,
+      "cfg": 128590,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 128590,
+      "ok": true,
+      "program": "literal_scalars",
+      "semantic": 128590,
+      "x": 1
+    },
+    {
+      "ast": 128590,
+      "cfg": 128590,
+      "compiler": "/usr/bin/cc",
+      "executable": 128590,
+      "ok": true,
+      "program": "literal_scalars",
+      "semantic": 128590,
+      "x": 1
+    },
+    {
+      "ast": 128594,
+      "cfg": 128594,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 128594,
+      "ok": true,
+      "program": "literal_scalars",
+      "semantic": 128594,
+      "x": 5
+    },
+    {
+      "ast": 128594,
+      "cfg": 128594,
+      "compiler": "/usr/bin/cc",
+      "executable": 128594,
+      "ok": true,
+      "program": "literal_scalars",
+      "semantic": 128594,
+      "x": 5
+    },
+    {
+      "ast": 128598,
+      "cfg": 128598,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 128598,
+      "ok": true,
+      "program": "literal_scalars",
+      "semantic": 128598,
+      "x": 9
+    },
+    {
+      "ast": 128598,
+      "cfg": 128598,
+      "compiler": "/usr/bin/cc",
+      "executable": 128598,
+      "ok": true,
+      "program": "literal_scalars",
+      "semantic": 128598,
+      "x": 9
+    },
+    {
+      "ast": 365,
+      "cfg": 365,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 365,
+      "ok": true,
+      "program": "to_bytes",
+      "semantic": 365,
+      "x": -2
+    },
+    {
+      "ast": 365,
+      "cfg": 365,
+      "compiler": "/usr/bin/cc",
+      "executable": 365,
+      "ok": true,
+      "program": "to_bytes",
+      "semantic": 365,
+      "x": -2
+    },
+    {
+      "ast": 367,
+      "cfg": 367,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 367,
+      "ok": true,
+      "program": "to_bytes",
+      "semantic": 367,
+      "x": 0
+    },
+    {
+      "ast": 367,
+      "cfg": 367,
+      "compiler": "/usr/bin/cc",
+      "executable": 367,
+      "ok": true,
+      "program": "to_bytes",
+      "semantic": 367,
+      "x": 0
+    },
+    {
+      "ast": 368,
+      "cfg": 368,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 368,
+      "ok": true,
+      "program": "to_bytes",
+      "semantic": 368,
+      "x": 1
+    },
+    {
+      "ast": 368,
+      "cfg": 368,
+      "compiler": "/usr/bin/cc",
+      "executable": 368,
+      "ok": true,
+      "program": "to_bytes",
+      "semantic": 368,
+      "x": 1
+    },
+    {
+      "ast": 372,
+      "cfg": 372,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 372,
+      "ok": true,
+      "program": "to_bytes",
+      "semantic": 372,
+      "x": 5
+    },
+    {
+      "ast": 372,
+      "cfg": 372,
+      "compiler": "/usr/bin/cc",
+      "executable": 372,
+      "ok": true,
+      "program": "to_bytes",
+      "semantic": 372,
+      "x": 5
+    },
+    {
+      "ast": 376,
+      "cfg": 376,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 376,
+      "ok": true,
+      "program": "to_bytes",
+      "semantic": 376,
+      "x": 9
+    },
+    {
+      "ast": 376,
+      "cfg": 376,
+      "compiler": "/usr/bin/cc",
+      "executable": 376,
+      "ok": true,
+      "program": "to_bytes",
+      "semantic": 376,
+      "x": 9
+    },
+    {
+      "ast": 128576,
+      "cfg": 128576,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 128576,
+      "ok": true,
+      "program": "validate_some",
+      "semantic": 128576,
+      "x": -2
+    },
+    {
+      "ast": 128576,
+      "cfg": 128576,
+      "compiler": "/usr/bin/cc",
+      "executable": 128576,
+      "ok": true,
+      "program": "validate_some",
+      "semantic": 128576,
+      "x": -2
+    },
+    {
+      "ast": 128578,
+      "cfg": 128578,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 128578,
+      "ok": true,
+      "program": "validate_some",
+      "semantic": 128578,
+      "x": 0
+    },
+    {
+      "ast": 128578,
+      "cfg": 128578,
+      "compiler": "/usr/bin/cc",
+      "executable": 128578,
+      "ok": true,
+      "program": "validate_some",
+      "semantic": 128578,
+      "x": 0
+    },
+    {
+      "ast": 128579,
+      "cfg": 128579,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 128579,
+      "ok": true,
+      "program": "validate_some",
+      "semantic": 128579,
+      "x": 1
+    },
+    {
+      "ast": 128579,
+      "cfg": 128579,
+      "compiler": "/usr/bin/cc",
+      "executable": 128579,
+      "ok": true,
+      "program": "validate_some",
+      "semantic": 128579,
+      "x": 1
+    },
+    {
+      "ast": 128583,
+      "cfg": 128583,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 128583,
+      "ok": true,
+      "program": "validate_some",
+      "semantic": 128583,
+      "x": 5
+    },
+    {
+      "ast": 128583,
+      "cfg": 128583,
+      "compiler": "/usr/bin/cc",
+      "executable": 128583,
+      "ok": true,
+      "program": "validate_some",
+      "semantic": 128583,
+      "x": 5
+    },
+    {
+      "ast": 128587,
+      "cfg": 128587,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 128587,
+      "ok": true,
+      "program": "validate_some",
+      "semantic": 128587,
+      "x": 9
+    },
+    {
+      "ast": 128587,
+      "cfg": 128587,
+      "compiler": "/usr/bin/cc",
+      "executable": 128587,
+      "ok": true,
+      "program": "validate_some",
+      "semantic": 128587,
+      "x": 9
+    },
+    {
+      "ast": -2,
+      "cfg": -2,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": -2,
+      "ok": true,
+      "program": "validate_none",
+      "semantic": -2,
+      "x": -2
+    },
+    {
+      "ast": -2,
+      "cfg": -2,
+      "compiler": "/usr/bin/cc",
+      "executable": -2,
+      "ok": true,
+      "program": "validate_none",
+      "semantic": -2,
+      "x": -2
+    },
+    {
+      "ast": 0,
+      "cfg": 0,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 0,
+      "ok": true,
+      "program": "validate_none",
+      "semantic": 0,
+      "x": 0
+    },
+    {
+      "ast": 0,
+      "cfg": 0,
+      "compiler": "/usr/bin/cc",
+      "executable": 0,
+      "ok": true,
+      "program": "validate_none",
+      "semantic": 0,
+      "x": 0
+    },
+    {
+      "ast": 1,
+      "cfg": 1,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 1,
+      "ok": true,
+      "program": "validate_none",
+      "semantic": 1,
+      "x": 1
+    },
+    {
+      "ast": 1,
+      "cfg": 1,
+      "compiler": "/usr/bin/cc",
+      "executable": 1,
+      "ok": true,
+      "program": "validate_none",
+      "semantic": 1,
+      "x": 1
+    },
+    {
+      "ast": 5,
+      "cfg": 5,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 5,
+      "ok": true,
+      "program": "validate_none",
+      "semantic": 5,
+      "x": 5
+    },
+    {
+      "ast": 5,
+      "cfg": 5,
+      "compiler": "/usr/bin/cc",
+      "executable": 5,
+      "ok": true,
+      "program": "validate_none",
+      "semantic": 5,
+      "x": 5
+    },
+    {
+      "ast": 9,
+      "cfg": 9,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 9,
+      "ok": true,
+      "program": "validate_none",
+      "semantic": 9,
+      "x": 9
+    },
+    {
+      "ast": 9,
+      "cfg": 9,
+      "compiler": "/usr/bin/cc",
+      "executable": 9,
+      "ok": true,
+      "program": "validate_none",
+      "semantic": 9,
+      "x": 9
+    }
+  ],
+  "compilers": [
+    "/usr/local/swift/usr/bin/clang",
+    "/usr/bin/cc"
+  ],
+  "contract": "PCR2-03B_BYTES_TEXT_SOURCE_E2E_R1",
+  "evidence": {
+    "e_ambiguity_rejected": true,
+    "e_explicit_validation_some_none": true,
+    "e_four_layer_oracle": true,
+    "e_runtime_guards": true,
+    "e_source_to_native_equivalence": true,
+    "e_surface_selected": true
+  },
+  "full_pcr203_status": "PROVED",
+  "guards": {
+    "byte_range": true,
+    "scalar_bounds": true
+  },
+  "negative": {
+    "byte_range": true,
+    "byte_type": true,
+    "bytes_scalar_at": true,
+    "direct_text_index": true,
+    "from_bytes_arity": true,
+    "from_bytes_wrong_type": true,
+    "oversize_bytes": true,
+    "text_byte_at": true
+  },
+  "next_selected": "H_PCR204_RESOURCE_FINALIZERS_IO",
+  "next_selection_unique": true,
+  "next_status_by_hypothesis": {
+    "H_PCR204_RESOURCE_FINALIZERS_IO": "SURVIVES",
+    "H_PCR205_ITERATORS_FOR": "DOMINATED",
+    "H_PCR206_PACKAGE_BUILD_INCREMENTAL": "DOMINATED"
+  },
+  "proved": true,
+  "schema": "PCR203B_VALIDATION_R1",
+  "scope": "Finite PCR2-03 source/end-to-end integration: immutable bounded inline Text/Bytes values (<=64 UTF-8 bytes/octet values), Text literals, Bytes(Int...), explicit byteLen/byteAt/scalarLen/scalarAt/toBytes, and Text.fromBytes(Bytes)->Option<Text> strict UTF-8 validation. No normalization, grapheme segmentation, mutation, concatenation, formatting or I/O.",
+  "selected": "H_TEXT_LITERAL_BYTES_CONSTRUCTOR_EXPLICIT_METHODS",
+  "selection_unique": true,
+  "status": "PROVED",
+  "status_by_hypothesis": {
+    "H_IMPLICIT_BYTES_TEXT_COERCION": "DOMINATED",
+    "H_TEXT_LITERAL_BYTES_CONSTRUCTOR_EXPLICIT_METHODS": "SURVIVES",
+    "H_UNIFIED_STRING_BYTE_INDEXING": "DOMINATED"
+  }
+}

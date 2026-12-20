@@ -1,0 +1,61 @@
+{
+  "authority_effect": "NONE",
+  "blockers": [],
+  "bounds_ok": true,
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "contract": "PCR2-02A_OWNED_VEC_ALLOCATOR_R1",
+  "evidence": {
+    "e_design_selected": true,
+    "e_deterministic_oom_rollback": true,
+    "e_geometric_growth_and_bounds": true,
+    "e_no_gc_refcount_semantics": true,
+    "e_single_owner_move": true
+  },
+  "move_ok": true,
+  "oom_ok": true,
+  "proved": true,
+  "rows": [
+    {
+      "expected_cap": 0,
+      "n": 0,
+      "ok": true,
+      "peak_bytes": 0
+    },
+    {
+      "expected_cap": 4,
+      "n": 1,
+      "ok": true,
+      "peak_bytes": 32
+    },
+    {
+      "expected_cap": 4,
+      "n": 4,
+      "ok": true,
+      "peak_bytes": 32
+    },
+    {
+      "expected_cap": 8,
+      "n": 5,
+      "ok": true,
+      "peak_bytes": 64
+    },
+    {
+      "expected_cap": 16,
+      "n": 9,
+      "ok": true,
+      "peak_bytes": 128
+    }
+  ],
+  "schema": "PCR202A_VALIDATION_R1",
+  "scope": "partial PCR2-02 subgate only: owned Vec<Int>-style growable storage semantics with geometric capacity growth, checked access, deterministic allocator budget/OOM rollback, take-move and exact destroy/free. No borrowed Slice, no source-language Vec syntax, no concurrency/FFI collection ABI.",
+  "selected": "H_OWNED_VEC_GEOMETRIC",
+  "selection_unique": true,
+  "status": "PROVED",
+  "status_by_hypothesis": {
+    "H_GC_VECTOR": "DOMINATED",
+    "H_LINKED_LIST_BASE": "DOMINATED",
+    "H_OWNED_VEC_GEOMETRIC": "SURVIVES",
+    "H_REFCOUNT_VECTOR": "DOMINATED"
+  }
+}

@@ -1,0 +1,8 @@
+# REV88 — artifact path integrity
+
+Base: exact REV87 archive, SHA-256 f855cd247d53a10e50c8f4b8832817909149ce26a5bf7816974a920187f208f1.
+Reproduced on REV87: native Python build with output=emit_c returned ok:true but published C text instead of an executable; CLI --out pointing to its .prime source overwrote the source with JSON.
+
+REV88 adds shared alias checks for six build APIs (single, linked, optimized, Wasm, whole-package, incremental), direct package lock creation and CLI. Checks occur before writing conflicting artifacts, including existing hardlinks/symlinks and missing equal destinations. Explicit CLI inputs, native link inputs, valid package source graphs, manifest/lock/pin/baseline and generated incremental ABI members are checked. Python in-memory source labels are not treated as filesystem inputs. Existing API signatures and normal build paths remain unchanged. New collision errors are returned as structured JSON; the previous explicit CLI output error format is preserved. No language semantics changed.
+
+Limits: this is preflight, not a race-safe transactional filesystem sandbox. Implicit cache file aliases, malformed package graphs (CLI module paths unavailable when validation fails), compiler-controlled paths, other non-build Python APIs and concurrent path changes are outside the contract. Package CLI preflight re-resolves valid package graphs; extra parsing is intentional. The old REV86 full regression is retained as historical evidence, not relabeled. Current exact validation is external; no universal guarantee, new language feature, production signing, license decision or publication claimed.

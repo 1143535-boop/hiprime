@@ -1,0 +1,22 @@
+{
+  "blockers": [],
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "evidence": {
+    "e_analyzer_selection": true,
+    "e_capture_and_cold": true,
+    "e_compiler_available": true,
+    "e_native_result": true,
+    "e_pinned_object_reuse": true,
+    "e_pinned_whole_program": true,
+    "e_previous_legacy_build": true,
+    "e_source_drift_preserves_executable": true
+  },
+  "proved": true,
+  "schema": "PCR206F_RECOVERY_VALIDATION_R1",
+  "scope": "Same-host local source/import DAG, exact manifest bytes, native C toolchain and Python/backend identity; not hermetic, cross-host byte-for-byte, signed provenance or general external ABI",
+  "selected": [
+    "H_LOCAL_SOURCE_DAG_TOOLCHAIN_BACKEND_LOCK"
+  ],
+  "status": "PROVED"
+}

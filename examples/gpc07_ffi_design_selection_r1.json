@@ -1,0 +1,68 @@
+{
+  "schema": "GPC07_FFI_DESIGN_SELECTION_R1",
+  "authority_effect": "NONE",
+  "scope": "bounded FFI/ABI boundary selection under simplicity/understandability/speed/universality; finite R1 proves explicit C ABI Int/int64_t by-value calls only, not general C interoperability",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "selected": "H_EXPLICIT_EXTERN_C_EXACT_SCALARS_UNSAFE",
+  "expected": "H_EXPLICIT_EXTERN_C_EXACT_SCALARS_UNSAFE",
+  "selection_unique": true,
+  "status_by_hypothesis": {
+    "H_EXPLICIT_EXTERN_C_EXACT_SCALARS_UNSAFE": "SURVIVES",
+    "H_IMPLICIT_C_HEADER_IMPORT": "DOMINATED",
+    "H_AUTOMATIC_ABI_COERCION": "DOMINATED",
+    "H_DYNAMIC_UNIVERSAL_FFI": "DOMINATED"
+  },
+  "details": {
+    "H_EXPLICIT_EXTERN_C_EXACT_SCALARS_UNSAFE": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [],
+      "unknown_attacks": [],
+      "blockers": [],
+      "dependency_status": "PROVED"
+    },
+    "H_IMPLICIT_C_HEADER_IMPORT": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "translation_failure",
+        "alternative_mechanism"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    },
+    "H_AUTOMATIC_ABI_COERCION": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "confounding",
+        "toxicity_or_safety",
+        "off_target_effects"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    },
+    "H_DYNAMIC_UNIVERSAL_FFI": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "manufacturing_or_scaling",
+        "evidence_quality",
+        "replication_failure"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    }
+  },
+  "global_optimum_claim": false,
+  "c220_quality_ok": true
+}

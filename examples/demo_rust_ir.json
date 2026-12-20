@@ -1,0 +1,115 @@
+{
+  "language": "Rust",
+  "source_name": "demo.rs",
+  "functions": [
+    {
+      "name": "greeting",
+      "params": [
+        {
+          "name": "user",
+          "type_text": "&User",
+          "mode": "ref"
+        }
+      ],
+      "return_type": "String",
+      "effects": [],
+      "generic": false,
+      "async_": false,
+      "unsafe": false,
+      "span": {
+        "line": 3,
+        "column": 1,
+        "end_line": 3,
+        "end_column": 9
+      }
+    },
+    {
+      "name": "birthday",
+      "params": [
+        {
+          "name": "user",
+          "type_text": "&mut User",
+          "mode": "mut"
+        }
+      ],
+      "return_type": null,
+      "effects": [],
+      "generic": false,
+      "async_": false,
+      "unsafe": false,
+      "span": {
+        "line": 7,
+        "column": 1,
+        "end_line": 7,
+        "end_column": 9
+      }
+    },
+    {
+      "name": "load",
+      "params": [
+        {
+          "name": "url",
+          "type_text": "Url",
+          "mode": "read"
+        }
+      ],
+      "return_type": "Result<Data, NetError>",
+      "effects": [
+        "async"
+      ],
+      "generic": false,
+      "async_": true,
+      "unsafe": false,
+      "span": {
+        "line": 11,
+        "column": 1,
+        "end_line": 11,
+        "end_column": 5
+      }
+    }
+  ],
+  "variables": [],
+  "types": [
+    {
+      "name": "User",
+      "kind": "struct",
+      "generic": false,
+      "span": {
+        "line": 1,
+        "column": 1,
+        "end_line": 1,
+        "end_column": 5
+      }
+    }
+  ],
+  "capabilities": {
+    "static_types": true,
+    "explicit_mutability": true,
+    "ownership_surface": true,
+    "nullability_surface": false,
+    "generics_surface": true,
+    "async_surface": true,
+    "concurrency_surface": true,
+    "unsafe_surface": false
+  },
+  "metrics": {
+    "tokens": 70,
+    "identifiers": 31,
+    "operators": 8,
+    "functions": 3,
+    "variables": 0,
+    "types": 1,
+    "max_delimiter_nesting": 2,
+    "unsafe_mentions": 0,
+    "concurrency_mentions": 2,
+    "ownership_mentions": 2
+  },
+  "diagnostics": [
+    {
+      "code": "R0_LIMIT",
+      "severity": "info",
+      "message": "R0 builds a structural/semantic surface IR; it is not yet a standards-complete language parser or type checker",
+      "span": null
+    }
+  ]
+}

@@ -1,0 +1,442 @@
+{
+  "authority_effect": "NONE",
+  "blockers": [],
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "cases": [
+    {
+      "ast": -2,
+      "cfg": -2,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": -2,
+      "ok": true,
+      "program": "push_index",
+      "semantic": -2,
+      "x": -2
+    },
+    {
+      "ast": -2,
+      "cfg": -2,
+      "compiler": "/usr/bin/cc",
+      "executable": -2,
+      "ok": true,
+      "program": "push_index",
+      "semantic": -2,
+      "x": -2
+    },
+    {
+      "ast": 2,
+      "cfg": 2,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 2,
+      "ok": true,
+      "program": "push_index",
+      "semantic": 2,
+      "x": 0
+    },
+    {
+      "ast": 2,
+      "cfg": 2,
+      "compiler": "/usr/bin/cc",
+      "executable": 2,
+      "ok": true,
+      "program": "push_index",
+      "semantic": 2,
+      "x": 0
+    },
+    {
+      "ast": 4,
+      "cfg": 4,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 4,
+      "ok": true,
+      "program": "push_index",
+      "semantic": 4,
+      "x": 1
+    },
+    {
+      "ast": 4,
+      "cfg": 4,
+      "compiler": "/usr/bin/cc",
+      "executable": 4,
+      "ok": true,
+      "program": "push_index",
+      "semantic": 4,
+      "x": 1
+    },
+    {
+      "ast": 12,
+      "cfg": 12,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 12,
+      "ok": true,
+      "program": "push_index",
+      "semantic": 12,
+      "x": 5
+    },
+    {
+      "ast": 12,
+      "cfg": 12,
+      "compiler": "/usr/bin/cc",
+      "executable": 12,
+      "ok": true,
+      "program": "push_index",
+      "semantic": 12,
+      "x": 5
+    },
+    {
+      "ast": 20,
+      "cfg": 20,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 20,
+      "ok": true,
+      "program": "push_index",
+      "semantic": 20,
+      "x": 9
+    },
+    {
+      "ast": 20,
+      "cfg": 20,
+      "compiler": "/usr/bin/cc",
+      "executable": 20,
+      "ok": true,
+      "program": "push_index",
+      "semantic": 20,
+      "x": 9
+    },
+    {
+      "ast": 4,
+      "cfg": 4,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 4,
+      "ok": true,
+      "program": "read_slice_release",
+      "semantic": 4,
+      "x": -2
+    },
+    {
+      "ast": 4,
+      "cfg": 4,
+      "compiler": "/usr/bin/cc",
+      "executable": 4,
+      "ok": true,
+      "program": "read_slice_release",
+      "semantic": 4,
+      "x": -2
+    },
+    {
+      "ast": 8,
+      "cfg": 8,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 8,
+      "ok": true,
+      "program": "read_slice_release",
+      "semantic": 8,
+      "x": 0
+    },
+    {
+      "ast": 8,
+      "cfg": 8,
+      "compiler": "/usr/bin/cc",
+      "executable": 8,
+      "ok": true,
+      "program": "read_slice_release",
+      "semantic": 8,
+      "x": 0
+    },
+    {
+      "ast": 10,
+      "cfg": 10,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 10,
+      "ok": true,
+      "program": "read_slice_release",
+      "semantic": 10,
+      "x": 1
+    },
+    {
+      "ast": 10,
+      "cfg": 10,
+      "compiler": "/usr/bin/cc",
+      "executable": 10,
+      "ok": true,
+      "program": "read_slice_release",
+      "semantic": 10,
+      "x": 1
+    },
+    {
+      "ast": 18,
+      "cfg": 18,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 18,
+      "ok": true,
+      "program": "read_slice_release",
+      "semantic": 18,
+      "x": 5
+    },
+    {
+      "ast": 18,
+      "cfg": 18,
+      "compiler": "/usr/bin/cc",
+      "executable": 18,
+      "ok": true,
+      "program": "read_slice_release",
+      "semantic": 18,
+      "x": 5
+    },
+    {
+      "ast": 26,
+      "cfg": 26,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 26,
+      "ok": true,
+      "program": "read_slice_release",
+      "semantic": 26,
+      "x": 9
+    },
+    {
+      "ast": 26,
+      "cfg": 26,
+      "compiler": "/usr/bin/cc",
+      "executable": 26,
+      "ok": true,
+      "program": "read_slice_release",
+      "semantic": 26,
+      "x": 9
+    },
+    {
+      "ast": -8,
+      "cfg": -8,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": -8,
+      "ok": true,
+      "program": "mut_slice",
+      "semantic": -8,
+      "x": -2
+    },
+    {
+      "ast": -8,
+      "cfg": -8,
+      "compiler": "/usr/bin/cc",
+      "executable": -8,
+      "ok": true,
+      "program": "mut_slice",
+      "semantic": -8,
+      "x": -2
+    },
+    {
+      "ast": 0,
+      "cfg": 0,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 0,
+      "ok": true,
+      "program": "mut_slice",
+      "semantic": 0,
+      "x": 0
+    },
+    {
+      "ast": 0,
+      "cfg": 0,
+      "compiler": "/usr/bin/cc",
+      "executable": 0,
+      "ok": true,
+      "program": "mut_slice",
+      "semantic": 0,
+      "x": 0
+    },
+    {
+      "ast": 4,
+      "cfg": 4,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 4,
+      "ok": true,
+      "program": "mut_slice",
+      "semantic": 4,
+      "x": 1
+    },
+    {
+      "ast": 4,
+      "cfg": 4,
+      "compiler": "/usr/bin/cc",
+      "executable": 4,
+      "ok": true,
+      "program": "mut_slice",
+      "semantic": 4,
+      "x": 1
+    },
+    {
+      "ast": 20,
+      "cfg": 20,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 20,
+      "ok": true,
+      "program": "mut_slice",
+      "semantic": 20,
+      "x": 5
+    },
+    {
+      "ast": 20,
+      "cfg": 20,
+      "compiler": "/usr/bin/cc",
+      "executable": 20,
+      "ok": true,
+      "program": "mut_slice",
+      "semantic": 20,
+      "x": 5
+    },
+    {
+      "ast": 36,
+      "cfg": 36,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 36,
+      "ok": true,
+      "program": "mut_slice",
+      "semantic": 36,
+      "x": 9
+    },
+    {
+      "ast": 36,
+      "cfg": 36,
+      "compiler": "/usr/bin/cc",
+      "executable": 36,
+      "ok": true,
+      "program": "mut_slice",
+      "semantic": 36,
+      "x": 9
+    },
+    {
+      "ast": 2,
+      "cfg": 2,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 2,
+      "ok": true,
+      "program": "pop_len",
+      "semantic": 2,
+      "x": -2
+    },
+    {
+      "ast": 2,
+      "cfg": 2,
+      "compiler": "/usr/bin/cc",
+      "executable": 2,
+      "ok": true,
+      "program": "pop_len",
+      "semantic": 2,
+      "x": -2
+    },
+    {
+      "ast": 4,
+      "cfg": 4,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 4,
+      "ok": true,
+      "program": "pop_len",
+      "semantic": 4,
+      "x": 0
+    },
+    {
+      "ast": 4,
+      "cfg": 4,
+      "compiler": "/usr/bin/cc",
+      "executable": 4,
+      "ok": true,
+      "program": "pop_len",
+      "semantic": 4,
+      "x": 0
+    },
+    {
+      "ast": 5,
+      "cfg": 5,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 5,
+      "ok": true,
+      "program": "pop_len",
+      "semantic": 5,
+      "x": 1
+    },
+    {
+      "ast": 5,
+      "cfg": 5,
+      "compiler": "/usr/bin/cc",
+      "executable": 5,
+      "ok": true,
+      "program": "pop_len",
+      "semantic": 5,
+      "x": 1
+    },
+    {
+      "ast": 9,
+      "cfg": 9,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 9,
+      "ok": true,
+      "program": "pop_len",
+      "semantic": 9,
+      "x": 5
+    },
+    {
+      "ast": 9,
+      "cfg": 9,
+      "compiler": "/usr/bin/cc",
+      "executable": 9,
+      "ok": true,
+      "program": "pop_len",
+      "semantic": 9,
+      "x": 5
+    },
+    {
+      "ast": 13,
+      "cfg": 13,
+      "compiler": "/usr/local/swift/usr/bin/clang",
+      "executable": 13,
+      "ok": true,
+      "program": "pop_len",
+      "semantic": 13,
+      "x": 9
+    },
+    {
+      "ast": 13,
+      "cfg": 13,
+      "compiler": "/usr/bin/cc",
+      "executable": 13,
+      "ok": true,
+      "program": "pop_len",
+      "semantic": 13,
+      "x": 9
+    }
+  ],
+  "compilers": [
+    "/usr/local/swift/usr/bin/clang",
+    "/usr/bin/cc"
+  ],
+  "contract": "PCR2-02C_VEC_SLICE_SOURCE_E2E_R1",
+  "evidence": {
+    "e_alias_rules_enforced_in_source": true,
+    "e_dynamic_bounds_guard": true,
+    "e_four_layer_oracle": true,
+    "e_source_to_native_equivalence": true,
+    "e_surface_selected": true
+  },
+  "full_pcr202_status": "PROVED",
+  "negative": {
+    "bad_receiver": true,
+    "borrow_conflict": true,
+    "double_release": true,
+    "empty_infer": true,
+    "immutable_push": true,
+    "owner_read_while_mut_slice": true,
+    "push_while_read_slice": true,
+    "use_after_release": true
+  },
+  "proved": true,
+  "schema": "PCR202C_VALIDATION_R1",
+  "scope": "Finite source/end-to-end integration for function-local Vec<Int>, Slice<Int>, MutSlice<Int>: method surface, checked index/range, push/pop/set/len, explicit release, native C11 allocator path. Function-signature collection ownership transfer, nested-control-flow borrow lifetimes, general element types and Wasm collection backend remain deferred.",
+  "selected": "H_METHOD_SURFACE_OVER_PROVED_VEC_SLICE",
+  "selection_unique": true,
+  "status": "PROVED",
+  "status_by_hypothesis": {
+    "H_COLLECTION_KEYWORD_ZOO": "DOMINATED",
+    "H_FREE_FUNCTION_COLLECTION_API": "DOMINATED",
+    "H_METHOD_SURFACE_OVER_PROVED_VEC_SLICE": "SURVIVES"
+  }
+}

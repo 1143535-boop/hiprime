@@ -1,0 +1,55 @@
+{
+  "schema": "GPC04_CONSTRAINED_GENERICS_CONTRACT_R1",
+  "status": "FROZEN_PROVED_SUBSET",
+  "authority_effect": "NONE",
+  "goal": "Provide reusable statically constrained abstractions with local type inference and zero runtime generic dispatch in the proved R1 subset.",
+  "surface": {
+    "generic_function": "fn name<T: Constraint>(x: T) -> T { ... }",
+    "constraints": ["Value", "Eq", "Order", "Number"],
+    "inference": "type arguments are inferred from concrete call arguments; no explicit type-application syntax is required in R1",
+    "codegen": "on-demand monomorphization into concrete internal functions"
+  },
+  "semantic_laws": [
+    "A GPC-04 R1 generic function has exactly one explicit type parameter and one explicit built-in capability constraint.",
+    "Constraints describe operations available to the type parameter; they are not class inheritance and do not imply runtime objects.",
+    "Value permits value flow only; Eq additionally permits equality; Order additionally permits ordering; Number additionally permits arithmetic.",
+    "A generic body must be valid under its declared capability, not merely under whichever concrete type happens to instantiate it today.",
+    "Type inference is deterministic from call arguments in R1; conflicting or insufficient inference is a compile-time error.",
+    "Constraint satisfaction is checked before specialization.",
+    "Each distinct proved concrete type argument produces at most one internal specialization per generic function in a program build.",
+    "Specializations use ordinary concrete Typed Semantic IR, CFG/SSA and C11 functions; there is no runtime generic dictionary, erased Any box or hidden dynamic dispatch in R1.",
+    "Option<T> may be used inside generic function signatures and exhaustive match, using the already-proved GPC-03 representation.",
+    "Generic templates are not process entry points in R1 and do not cross mut/take, effectful or device-domain call boundaries."
+  ],
+  "proved_runtime_subset": {
+    "generic_parameters_per_function": 1,
+    "concrete_type_arguments": ["Int", "Bool"],
+    "constraints": {
+      "Value": ["Int", "Bool"],
+      "Eq": ["Int", "Bool"],
+      "Order": ["Int"],
+      "Number": ["Int"]
+    },
+    "generic_option_algorithms": true,
+    "cross_module_exported_generic_functions": true,
+    "generic_data_families": false,
+    "multiple_type_parameters": false,
+    "user_defined_constraints": false,
+    "associated_types": false,
+    "higher_ranked_generics": false,
+    "runtime_generic_dispatch": false,
+    "backend": "host CPU portable C11"
+  },
+  "representation": {
+    "strategy": "monomorphization",
+    "specialization_identity": "generic origin + inferred concrete type arguments",
+    "runtime_type_metadata_required": false,
+    "hidden_allocation_required": false
+  },
+  "proof": {
+    "validation": "examples/gpc04_validation_r1.json",
+    "design_selection": "examples/gpc04_generic_design_selection_r1.json",
+    "next_selection": "examples/post_gpc04_selection_r1.json",
+    "claim": "r_gpc04_constrained_generics"
+  }
+}

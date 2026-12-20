@@ -1,0 +1,9 @@
+{
+  "schema": "REVISION20_TARGETED_REGRESSION_R1",
+  "revision": 20,
+  "status": "PASS",
+  "tests": 7,
+  "command": "pytest -q tests/test_gpc10_heterogeneous_runtime.py tests/test_post_mvp_gpc01.py tests/test_gpc09_optimizer.py",
+  "scope": "new GPC-10 runtime contract plus changed post_mvp_planning/CLI-adjacent existing planning/optimizer paths; historical heavy reference suites reused only through byte-identical module evidence",
+  "unchanged_evidence": "examples/revision20_unchanged_evidence_hashes.json"
+}

@@ -1,0 +1,274 @@
+{
+  "schema": "GPC03_VALIDATION_R1",
+  "contract": "GPC-03_ALGEBRAIC_DATA_OPTION_MATCH_R1",
+  "authority_effect": "NONE",
+  "claim_scope": "closed tagged sums with zero/one Int|Bool payload, predeclared Option<Int|Bool>, explicit constructors, exhaustive match with one optional payload binding, pure host-CPU executable path; user generic data, recursive data, wildcard/or-patterns and cross-process ADT ABI deferred",
+  "design_selection": {
+    "schema": "GPC03_DATA_DESIGN_SELECTION_R1",
+    "authority_effect": "NONE",
+    "scope": "bounded algebraic-data representation selection under simplicity/understandability/speed/universality; not a global language optimum claim",
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "selected": "H_CLOSED_SUM_EXHAUSTIVE_MATCH_OPTION",
+    "expected": "H_CLOSED_SUM_EXHAUSTIVE_MATCH_OPTION",
+    "selection_unique": true,
+    "status_by_hypothesis": {
+      "H_CLOSED_SUM_EXHAUSTIVE_MATCH_OPTION": "SURVIVES",
+      "H_NULLABLE_SENTINEL": "DOMINATED",
+      "H_CLASS_HIERARCHY_VARIANTS": "DOMINATED",
+      "H_TAG_ENUM_MANUAL_PAYLOAD_ACCESS": "DOMINATED"
+    },
+    "details": {
+      "H_CLOSED_SUM_EXHAUSTIVE_MATCH_OPTION": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [],
+        "unknown_attacks": [],
+        "blockers": [],
+        "dependency_status": "PROVED"
+      },
+      "H_NULLABLE_SENTINEL": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "toxicity_or_safety",
+          "alternative_mechanism"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_CLASS_HIERARCHY_VARIANTS": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "translation_failure",
+          "off_target_effects"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_TAG_ENUM_MANUAL_PAYLOAD_ACCESS": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "alternative_mechanism"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      }
+    },
+    "global_optimum_claim": false,
+    "c220_quality_ok": true
+  },
+  "next_selection": {
+    "schema": "POST_GPC03_NEXT_SELECTION_R1",
+    "authority_effect": "NONE",
+    "scope": "bounded next-feasible gate selection after GPC-03 under project goals; not a global optimum claim",
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "selected_next": "H_CONSTRAINED_GENERICS",
+    "expected_next": "H_CONSTRAINED_GENERICS",
+    "selection_unique": true,
+    "status_by_hypothesis": {
+      "H_CONSTRAINED_GENERICS": "SURVIVES",
+      "H_TYPED_ERRORS_CLEANUP": "DOMINATED",
+      "H_FFI_ABI_LAYOUT": "DOMINATED",
+      "H_WASM_PORTABLE_BACKEND": "DOMINATED"
+    },
+    "details": {
+      "H_CONSTRAINED_GENERICS": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [],
+        "unknown_attacks": [],
+        "blockers": [],
+        "dependency_status": "PROVED"
+      },
+      "H_TYPED_ERRORS_CLEANUP": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "alternative_mechanism"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_FFI_ABI_LAYOUT": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "translation_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_WASM_PORTABLE_BACKEND": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "translation_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      }
+    },
+    "global_optimum_claim": false
+  },
+  "available_compilers": [
+    "/usr/local/swift/usr/bin/clang",
+    "/usr/bin/cc"
+  ],
+  "fixture_count": 4,
+  "semantic_input_cases": 20,
+  "compiled_executions": 40,
+  "mismatches": [],
+  "rows": [
+    {
+      "id": "option_some_none",
+      "accepted": true,
+      "diagnostics": [],
+      "unsupported": [],
+      "types": []
+    },
+    {
+      "id": "custom_sum_payload",
+      "accepted": true,
+      "diagnostics": [],
+      "unsupported": [],
+      "types": [
+        "app.Sign"
+      ]
+    },
+    {
+      "id": "match_outer_phi",
+      "accepted": true,
+      "diagnostics": [],
+      "unsupported": [],
+      "types": []
+    },
+    {
+      "id": "empty_variants_no_null",
+      "accepted": true,
+      "diagnostics": [],
+      "unsupported": [],
+      "types": [
+        "app.Switch"
+      ]
+    }
+  ],
+  "negative_cases": [
+    {
+      "id": "non_exhaustive",
+      "ok": true,
+      "expected": "NON_EXHAUSTIVE_MATCH",
+      "codes": [
+        "NON_EXHAUSTIVE_MATCH"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "duplicate_arm",
+      "ok": true,
+      "expected": "DUPLICATE_MATCH_ARM",
+      "codes": [
+        "DUPLICATE_MATCH_ARM"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "unknown_arm",
+      "ok": true,
+      "expected": "UNKNOWN_MATCH_VARIANT",
+      "codes": [
+        "UNKNOWN_MATCH_VARIANT",
+        "UNKNOWN_MATCH_VARIANT"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "payload_not_bound",
+      "ok": true,
+      "expected": "MATCH_PAYLOAD_NOT_BOUND",
+      "codes": [
+        "MATCH_PAYLOAD_NOT_BOUND"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "bind_empty_variant",
+      "ok": true,
+      "expected": "MATCH_BIND_ON_EMPTY_VARIANT",
+      "codes": [
+        "MATCH_BIND_ON_EMPTY_VARIANT"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "constructor_type_mismatch",
+      "ok": true,
+      "expected": "CONSTRUCTOR_TYPE_MISMATCH",
+      "codes": [
+        "CONSTRUCTOR_TYPE_MISMATCH"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "none_without_context",
+      "ok": true,
+      "expected": "OPTION_NONE_NEEDS_CONTEXT",
+      "codes": [
+        "OPTION_NONE_NEEDS_CONTEXT"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "generic_user_data_deferred",
+      "ok": true,
+      "expected": "generic_data_type",
+      "codes": [],
+      "unsupported": [
+        "generic_data_type",
+        "adt_payload_type"
+      ]
+    }
+  ],
+  "negative_cases_ok": true,
+  "match_phi_seen": true,
+  "mutation_test": {
+    "ok": true,
+    "source": 5,
+    "mutated_cfg": 0,
+    "before": 1,
+    "after": 99
+  },
+  "evidence": {
+    "e_gpc03_c220_closed_sum_selected": true,
+    "e_closed_sum_and_option_single_representation": true,
+    "e_exhaustive_typed_match": true,
+    "e_match_ssa_join": true,
+    "e_four_way_adt_equivalence": true,
+    "e_negative_adt_match_boundaries": true,
+    "e_independent_variant_corruption_detected": true,
+    "e_next_gate_selected_by_analyzer": true
+  },
+  "status": "PROVED",
+  "blockers": [],
+  "witness": [],
+  "proved": true
+}

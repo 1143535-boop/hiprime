@@ -1,0 +1,42 @@
+{
+  "entry": "warehouse.main",
+  "runs": [
+    {
+      "input": 0,
+      "expected": 22,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:22\n",
+      "stderr": ""
+    },
+    {
+      "input": 5,
+      "expected": 42,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:42\n",
+      "stderr": ""
+    },
+    {
+      "input": 11,
+      "expected": 66,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:66\n",
+      "stderr": ""
+    }
+  ],
+  "sanitizer": {
+    "flags": [
+      "-fsanitize=address,undefined",
+      "-fno-omit-frame-pointer"
+    ],
+    "input": 5,
+    "returncode": 0,
+    "stdout": "EFFECTS:\nRESULT:I:42\n",
+    "stderr": ""
+  },
+  "optimized_cli": {
+    "input": 5,
+    "returncode": 0,
+    "stdout": "EFFECTS:\nRESULT:I:42\n",
+    "stderr": ""
+  }
+}

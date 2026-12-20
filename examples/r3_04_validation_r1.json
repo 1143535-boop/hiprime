@@ -1,0 +1,182 @@
+{
+  "schema": "R304_FINITE_TRANSLATION_VALIDATION_R1",
+  "scope": "finite admitted Int/Bool tuples; trusted parser and native toolchain; C11 O0 UBSan, not a general theorem",
+  "status": "PROVED",
+  "proved": true,
+  "selected": [
+    "H_EXHAUSTIVE_SOURCE_AND_NATIVE_TRANSLATION_CHECK"
+  ],
+  "evidence": {
+    "e_design": true,
+    "e_gcc": true,
+    "e_clang": true,
+    "e_nested_precondition": true,
+    "e_bool": true,
+    "e_nullary": true,
+    "e_omission": true,
+    "e_source_drift": true,
+    "e_overflow": true,
+    "e_nonvacuity": true,
+    "e_missing_toolchain": true
+  },
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "blockers": [],
+  "native_reports": {
+    "gcc": {
+      "schema": "prime.translation.finite.report.v1",
+      "status": "PROVED",
+      "proved": true,
+      "scope": "finite admitted Int/Bool tuples; trusted parser and native toolchain; C11 O0 UBSan, not a general theorem",
+      "visited_cases": 201,
+      "admitted_cases": 201,
+      "verified_cases": 201,
+      "diagnostic": null,
+      "counterexample": null,
+      "certificate_sha256": "61bf64f68e9e11f44917614861a9a02593685b64235266b825d77b11a8ea3737",
+      "plan_sha256": "00be72b3b847ac4441c5be822229e265ca37bc8ffb9bcea310ac627ccec1ceb8",
+      "source_sha256": {
+        "demo.prime": "8b97d55b275adaca2050546a93b23caa31e9475bd5afe889f2201630552a8c09"
+      },
+      "contract_sha256": "73a9a04a398808011212239d0f9e20611bede897cb278a2be4bcf2f3b40c2d72",
+      "total_cases": 201,
+      "c11_sha256": "591455a2c5d3c9a310a496df7681886b4631266b3d93347b6d6b9fcbd8e686ae",
+      "toolchain": {
+        "path": "/usr/bin/x86_64-linux-gnu-gcc-14",
+        "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+        "version": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0",
+        "flags": [
+          "-std=c11",
+          "-O0",
+          "-fsanitize=undefined",
+          "-fno-sanitize-recover=all"
+        ]
+      },
+      "binary_sha256": "2ac286ca45a9e4f4cdf5257559ae64e6998ac6f0e4ce713ee34ca5e80b1ebe0f"
+    },
+    "clang": {
+      "schema": "prime.translation.finite.report.v1",
+      "status": "PROVED",
+      "proved": true,
+      "scope": "finite admitted Int/Bool tuples; trusted parser and native toolchain; C11 O0 UBSan, not a general theorem",
+      "visited_cases": 201,
+      "admitted_cases": 201,
+      "verified_cases": 201,
+      "diagnostic": null,
+      "counterexample": null,
+      "certificate_sha256": "61bf64f68e9e11f44917614861a9a02593685b64235266b825d77b11a8ea3737",
+      "plan_sha256": "00be72b3b847ac4441c5be822229e265ca37bc8ffb9bcea310ac627ccec1ceb8",
+      "source_sha256": {
+        "demo.prime": "8b97d55b275adaca2050546a93b23caa31e9475bd5afe889f2201630552a8c09"
+      },
+      "contract_sha256": "73a9a04a398808011212239d0f9e20611bede897cb278a2be4bcf2f3b40c2d72",
+      "total_cases": 201,
+      "c11_sha256": "591455a2c5d3c9a310a496df7681886b4631266b3d93347b6d6b9fcbd8e686ae",
+      "toolchain": {
+        "path": "/usr/local/swift/usr/bin/clang-17",
+        "sha256": "aa7389d9766be7e61df76cf094ac4f1861fd067e12908d1e9fd5cd7eb2a078f4",
+        "version": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+        "flags": [
+          "-std=c11",
+          "-O0",
+          "-fsanitize=undefined",
+          "-fno-sanitize-recover=all"
+        ]
+      },
+      "binary_sha256": "b8a6b90e584745ff1b8e8ace944d3b1bc87006b17330a8617372c2ce63d66849"
+    }
+  },
+  "nested": {
+    "schema": "prime.translation.finite.report.v1",
+    "status": "PROVED",
+    "proved": true,
+    "scope": "finite admitted Int/Bool tuples; trusted parser and native toolchain; C11 O0 UBSan, not a general theorem",
+    "visited_cases": 14,
+    "admitted_cases": 12,
+    "verified_cases": 12,
+    "diagnostic": null,
+    "counterexample": null,
+    "certificate_sha256": "8967fd4838e4d23ca166f9d39c1e2f13e1a93c07a41bcd4371d6659f814e21b1",
+    "plan_sha256": "9bad6607755244df9f3e3490606d603afbdb1bc0d8a382d64365e307c6aceb46",
+    "source_sha256": {
+      "demo.prime": "0681c9e092d395acf0b9a758cf14e3938080059ec792c30c06e11246383eabc7"
+    },
+    "contract_sha256": "3946d24d17826f9694ac7a04c318548f123ccb6a681cc9d6b235f8922a29e94a",
+    "total_cases": 14,
+    "c11_sha256": "e69eaf0c027dd246417ccc7ecfc19b4f90e18584eb0ef4ee15a9eaf89c5c0f16",
+    "toolchain": {
+      "path": "/usr/local/swift/usr/bin/clang-17",
+      "sha256": "aa7389d9766be7e61df76cf094ac4f1861fd067e12908d1e9fd5cd7eb2a078f4",
+      "version": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+      "flags": [
+        "-std=c11",
+        "-O0",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=all"
+      ]
+    },
+    "binary_sha256": "5908734906984bf7a9c73a028808dc4ea738928550016cd0fe86db4803d2d928"
+  },
+  "boolean": {
+    "schema": "prime.translation.finite.report.v1",
+    "status": "PROVED",
+    "proved": true,
+    "scope": "finite admitted Int/Bool tuples; trusted parser and native toolchain; C11 O0 UBSan, not a general theorem",
+    "visited_cases": 2,
+    "admitted_cases": 2,
+    "verified_cases": 2,
+    "diagnostic": null,
+    "counterexample": null,
+    "certificate_sha256": "fc1e63a0f1a2762cb5cdf6e7564a10e3c99d422737474b3ccbbbd2a1c351c9d7",
+    "plan_sha256": "8c3d5636ac83bfd31f406dc77201f4723d989a998c3e164691d75fcaad5ed5dd",
+    "source_sha256": {
+      "demo.prime": "5945beecfe1b2ba418fb6f5263cd9860dce15b5efaf46ba5689c41a238ccde21"
+    },
+    "contract_sha256": "ee42ccdb5a0c808e1b61c0c2363b51bf49bf0394020cbd6ec72145328bb67ef5",
+    "total_cases": 2,
+    "c11_sha256": "072a4f0e10b1643dcdbbe1b61c410c999fb59518735013a686bb8376e3d4ee78",
+    "toolchain": {
+      "path": "/usr/local/swift/usr/bin/clang-17",
+      "sha256": "aa7389d9766be7e61df76cf094ac4f1861fd067e12908d1e9fd5cd7eb2a078f4",
+      "version": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+      "flags": [
+        "-std=c11",
+        "-O0",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=all"
+      ]
+    },
+    "binary_sha256": "b378c63e7b57de5980e882e286e47d46cca9a1dc1869a00738f17bf133ceee88"
+  },
+  "nullary": {
+    "schema": "prime.translation.finite.report.v1",
+    "status": "PROVED",
+    "proved": true,
+    "scope": "finite admitted Int/Bool tuples; trusted parser and native toolchain; C11 O0 UBSan, not a general theorem",
+    "visited_cases": 1,
+    "admitted_cases": 1,
+    "verified_cases": 1,
+    "diagnostic": null,
+    "counterexample": null,
+    "certificate_sha256": "99424423118f8abede32014a7f6ad144f113466caf0db1d825bb37a2640acc11",
+    "plan_sha256": "12b6813c63c80a8bf04a0db5d8ca89c5cd747b08a330ba2baad9af951da84817",
+    "source_sha256": {
+      "demo.prime": "7ef3295a2e91ab05f5695c9e4f2084b3b16f8efa6169a3bc4f5095516def53b8"
+    },
+    "contract_sha256": "08ac444187f823352cd535caf2bf15bef243af8e87085f262032cfb5c4ea9006",
+    "total_cases": 1,
+    "c11_sha256": "9f76547199c2bb806a214edaabf2dc709126ae00171367e35171588337750050",
+    "toolchain": {
+      "path": "/usr/local/swift/usr/bin/clang-17",
+      "sha256": "aa7389d9766be7e61df76cf094ac4f1861fd067e12908d1e9fd5cd7eb2a078f4",
+      "version": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+      "flags": [
+        "-std=c11",
+        "-O0",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=all"
+      ]
+    },
+    "binary_sha256": "598a3441d72b0d647b76ea93e7c7cb4e3b7858743489ba512d454e0be35ec980"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema": "PRIME_RC1_CLEAN_INSTALL_VALIDATION_R1",
+  "status": "PROVED",
+  "proved": true,
+  "evidence": {
+    "e_design": true,
+    "e_source_manifest": true,
+    "e_installed_manifest": true,
+    "e_isolated_venv": true,
+    "e_version_and_help": true,
+    "e_native_cc": true,
+    "e_native_clang": true,
+    "e_package_lock_cold_warm": true,
+    "e_lock_drift_preserves_binary": true,
+    "e_diagnostics": true,
+    "e_debug_map": true,
+    "e_wasm_node": true,
+    "e_existing_install_preserved": true,
+    "e_tampered_distribution_rejected": true,
+    "e_source_manifest_after": true
+  },
+  "selected": [
+    "H_FULL_SOURCE_ISOLATED_OFFLINE_INSTALL"
+  ],
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "blockers": [],
+  "environment": {
+    "os": "Linux",
+    "architecture": "x86_64",
+    "python": "3.13.5",
+    "cc": "cc (Debian 14.2.0-19) 14.2.0",
+    "clang": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+    "node": "v22.16.0"
+  },
+  "scope": "Offline source install in a new local prefix and fresh venv without pip, original compiler API, installed CLI smoke from independent workspace on Linux; not clean OS/VM, Windows/macOS or arbitrary programs."
+}

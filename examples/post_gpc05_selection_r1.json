@@ -1,0 +1,64 @@
+{
+  "schema": "POST_GPC05_NEXT_SELECTION_R1",
+  "authority_effect": "NONE",
+  "scope": "bounded next-feasible gate selection after GPC-05 under project goals; not a global optimum claim",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "selected_next": "H_STRUCTURED_CONCURRENCY",
+  "expected_next": "H_STRUCTURED_CONCURRENCY",
+  "selection_unique": true,
+  "status_by_hypothesis": {
+    "H_STRUCTURED_CONCURRENCY": "SURVIVES",
+    "H_FFI_ABI_LAYOUT": "DOMINATED",
+    "H_WASM_PORTABLE_BACKEND": "DOMINATED",
+    "H_OPTIMIZER_PERF_PROOFS": "DOMINATED"
+  },
+  "details": {
+    "H_STRUCTURED_CONCURRENCY": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [],
+      "unknown_attacks": [],
+      "blockers": [],
+      "dependency_status": "PROVED"
+    },
+    "H_FFI_ABI_LAYOUT": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "translation_failure"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    },
+    "H_WASM_PORTABLE_BACKEND": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "translation_failure"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    },
+    "H_OPTIMIZER_PERF_PROOFS": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "confounding",
+        "replication_failure"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    }
+  },
+  "global_optimum_claim": false,
+  "c220_quality_ok": true
+}

@@ -1,0 +1,12 @@
+{
+  "baseline_revision": 60,
+  "baseline_passed": 217,
+  "baseline_failed": 1,
+  "failure": "test_rc1_clean_install: e_version_and_help",
+  "baseline_seconds": 173.76,
+  "revision": 61,
+  "tail_passed": 43,
+  "tail_seconds": 34.49,
+  "collected": 260,
+  "scope": "Split regression across revisions; no full single-revision run; metadata and launcher only changed before tail run; final evidence metadata added after tail run."
+}

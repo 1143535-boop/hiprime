@@ -1,0 +1,1489 @@
+{
+  "schema": "BACKEND_EQUIVALENCE_VALIDATION_R1",
+  "contract": {
+    "name": "PORTABLE_C_BACKEND_SUBSET_R1",
+    "input_cfg": "CFG_SSA_SUBSET_R1",
+    "target": "C11 executable",
+    "types": [
+      "Int",
+      "Bool",
+      "Void"
+    ],
+    "ops": [
+      "const",
+      "bind",
+      "assign",
+      "add",
+      "sub",
+      "mul",
+      "eq",
+      "phi",
+      "jump",
+      "branch",
+      "return"
+    ],
+    "integer_semantics": "proof fixtures use bounded values with no signed overflow",
+    "observable_semantics": [
+      "return value",
+      "function effect boundary",
+      "accept/reject invalid lowering",
+      "type/ownership/effect annotation manifest"
+    ],
+    "not_claimed": [
+      "overflow equivalence",
+      "loops",
+      "exceptions/unwind",
+      "memory SSA",
+      "optimizer correctness",
+      "ABI compatibility outside validation process ABI",
+      "GPU/NPU/quantum codegen"
+    ]
+  },
+  "available_compilers": [
+    "/usr/local/swift/usr/bin/clang",
+    "/usr/bin/cc"
+  ],
+  "fixture_count": 6,
+  "semantic_input_cases": 36,
+  "compiled_executions": 72,
+  "all_lowered": true,
+  "annotation_preservation_ok": true,
+  "effect_boundary_preservation_ok": true,
+  "compile_failures": [],
+  "mismatches": [],
+  "negative_tests": [
+    {
+      "id": "invalid_cfg_rejected",
+      "ok": true,
+      "diagnostics": {
+        "contract": "PORTABLE_C_BACKEND_SUBSET_R1",
+        "accepted": false,
+        "artifact": null,
+        "diagnostics": [
+          {
+            "code": "INVALID_CFG",
+            "severity": "error",
+            "message": "backend lowering requires verified CFG/SSA",
+            "detail": {
+              "cfg_diagnostics": [
+                {
+                  "code": "MISSING_TERMINATOR",
+                  "severity": "error",
+                  "message": "b0_entry missing terminator",
+                  "detail": {}
+                }
+              ]
+            }
+          }
+        ],
+        "unsupported": []
+      }
+    },
+    {
+      "id": "annotation_corruption_rejected",
+      "ok": true,
+      "verification": {
+        "accepted": false,
+        "diagnostics": [
+          {
+            "code": "ANNOTATION_MANIFEST_LOSS",
+            "severity": "error",
+            "message": "SSA type/ownership/effect metadata changed during backend lowering",
+            "detail": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "effect_boundary_corruption_rejected",
+      "ok": true,
+      "verification": {
+        "accepted": false,
+        "diagnostics": [
+          {
+            "code": "EFFECT_BOUNDARY_LOSS",
+            "severity": "error",
+            "message": "function effect boundary changed during backend lowering",
+            "detail": {}
+          }
+        ]
+      }
+    },
+    {
+      "id": "semantic_codegen_corruption_detected",
+      "ok": true,
+      "detail": {
+        "expected": 22,
+        "actual": 999999,
+        "compiler": "/usr/local/swift/usr/bin/clang"
+      }
+    }
+  ],
+  "negative_tests_ok": true,
+  "rows": [
+    {
+      "id": "const_return",
+      "lowering_ok": true,
+      "backend_ok": true,
+      "artifact_verification": {
+        "accepted": true,
+        "diagnostics": []
+      },
+      "expected": [
+        {
+          "input": {},
+          "semantic": 7,
+          "cfg": 7
+        }
+      ],
+      "compiler_runs": [
+        {
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "ok": true,
+          "runs": [
+            {
+              "input": {},
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:7\n",
+                "stderr": "",
+                "effects": [],
+                "result": 7
+              }
+            }
+          ]
+        },
+        {
+          "compiler": "/usr/bin/cc",
+          "ok": true,
+          "runs": [
+            {
+              "input": {},
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:7\n",
+                "stderr": "",
+                "effects": [],
+                "result": 7
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bounded_arithmetic",
+      "lowering_ok": true,
+      "backend_ok": true,
+      "artifact_verification": {
+        "accepted": true,
+        "diagnostics": []
+      },
+      "expected": [
+        {
+          "input": {
+            "x": -8
+          },
+          "semantic": -21,
+          "cfg": -21
+        },
+        {
+          "input": {
+            "x": -7
+          },
+          "semantic": -18,
+          "cfg": -18
+        },
+        {
+          "input": {
+            "x": -6
+          },
+          "semantic": -15,
+          "cfg": -15
+        },
+        {
+          "input": {
+            "x": -5
+          },
+          "semantic": -12,
+          "cfg": -12
+        },
+        {
+          "input": {
+            "x": -4
+          },
+          "semantic": -9,
+          "cfg": -9
+        },
+        {
+          "input": {
+            "x": -3
+          },
+          "semantic": -6,
+          "cfg": -6
+        },
+        {
+          "input": {
+            "x": -2
+          },
+          "semantic": -3,
+          "cfg": -3
+        },
+        {
+          "input": {
+            "x": -1
+          },
+          "semantic": 0,
+          "cfg": 0
+        },
+        {
+          "input": {
+            "x": 0
+          },
+          "semantic": 3,
+          "cfg": 3
+        },
+        {
+          "input": {
+            "x": 1
+          },
+          "semantic": 6,
+          "cfg": 6
+        },
+        {
+          "input": {
+            "x": 2
+          },
+          "semantic": 9,
+          "cfg": 9
+        },
+        {
+          "input": {
+            "x": 3
+          },
+          "semantic": 12,
+          "cfg": 12
+        },
+        {
+          "input": {
+            "x": 4
+          },
+          "semantic": 15,
+          "cfg": 15
+        },
+        {
+          "input": {
+            "x": 5
+          },
+          "semantic": 18,
+          "cfg": 18
+        },
+        {
+          "input": {
+            "x": 6
+          },
+          "semantic": 21,
+          "cfg": 21
+        },
+        {
+          "input": {
+            "x": 7
+          },
+          "semantic": 24,
+          "cfg": 24
+        },
+        {
+          "input": {
+            "x": 8
+          },
+          "semantic": 27,
+          "cfg": 27
+        }
+      ],
+      "compiler_runs": [
+        {
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "ok": true,
+          "runs": [
+            {
+              "input": {
+                "x": -8
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:-21\n",
+                "stderr": "",
+                "effects": [],
+                "result": -21
+              }
+            },
+            {
+              "input": {
+                "x": -7
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:-18\n",
+                "stderr": "",
+                "effects": [],
+                "result": -18
+              }
+            },
+            {
+              "input": {
+                "x": -6
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:-15\n",
+                "stderr": "",
+                "effects": [],
+                "result": -15
+              }
+            },
+            {
+              "input": {
+                "x": -5
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:-12\n",
+                "stderr": "",
+                "effects": [],
+                "result": -12
+              }
+            },
+            {
+              "input": {
+                "x": -4
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:-9\n",
+                "stderr": "",
+                "effects": [],
+                "result": -9
+              }
+            },
+            {
+              "input": {
+                "x": -3
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:-6\n",
+                "stderr": "",
+                "effects": [],
+                "result": -6
+              }
+            },
+            {
+              "input": {
+                "x": -2
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:-3\n",
+                "stderr": "",
+                "effects": [],
+                "result": -3
+              }
+            },
+            {
+              "input": {
+                "x": -1
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:0\n",
+                "stderr": "",
+                "effects": [],
+                "result": 0
+              }
+            },
+            {
+              "input": {
+                "x": 0
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:3\n",
+                "stderr": "",
+                "effects": [],
+                "result": 3
+              }
+            },
+            {
+              "input": {
+                "x": 1
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:6\n",
+                "stderr": "",
+                "effects": [],
+                "result": 6
+              }
+            },
+            {
+              "input": {
+                "x": 2
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:9\n",
+                "stderr": "",
+                "effects": [],
+                "result": 9
+              }
+            },
+            {
+              "input": {
+                "x": 3
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:12\n",
+                "stderr": "",
+                "effects": [],
+                "result": 12
+              }
+            },
+            {
+              "input": {
+                "x": 4
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:15\n",
+                "stderr": "",
+                "effects": [],
+                "result": 15
+              }
+            },
+            {
+              "input": {
+                "x": 5
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:18\n",
+                "stderr": "",
+                "effects": [],
+                "result": 18
+              }
+            },
+            {
+              "input": {
+                "x": 6
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:21\n",
+                "stderr": "",
+                "effects": [],
+                "result": 21
+              }
+            },
+            {
+              "input": {
+                "x": 7
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:24\n",
+                "stderr": "",
+                "effects": [],
+                "result": 24
+              }
+            },
+            {
+              "input": {
+                "x": 8
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:27\n",
+                "stderr": "",
+                "effects": [],
+                "result": 27
+              }
+            }
+          ]
+        },
+        {
+          "compiler": "/usr/bin/cc",
+          "ok": true,
+          "runs": [
+            {
+              "input": {
+                "x": -8
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:-21\n",
+                "stderr": "",
+                "effects": [],
+                "result": -21
+              }
+            },
+            {
+              "input": {
+                "x": -7
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:-18\n",
+                "stderr": "",
+                "effects": [],
+                "result": -18
+              }
+            },
+            {
+              "input": {
+                "x": -6
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:-15\n",
+                "stderr": "",
+                "effects": [],
+                "result": -15
+              }
+            },
+            {
+              "input": {
+                "x": -5
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:-12\n",
+                "stderr": "",
+                "effects": [],
+                "result": -12
+              }
+            },
+            {
+              "input": {
+                "x": -4
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:-9\n",
+                "stderr": "",
+                "effects": [],
+                "result": -9
+              }
+            },
+            {
+              "input": {
+                "x": -3
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:-6\n",
+                "stderr": "",
+                "effects": [],
+                "result": -6
+              }
+            },
+            {
+              "input": {
+                "x": -2
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:-3\n",
+                "stderr": "",
+                "effects": [],
+                "result": -3
+              }
+            },
+            {
+              "input": {
+                "x": -1
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:0\n",
+                "stderr": "",
+                "effects": [],
+                "result": 0
+              }
+            },
+            {
+              "input": {
+                "x": 0
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:3\n",
+                "stderr": "",
+                "effects": [],
+                "result": 3
+              }
+            },
+            {
+              "input": {
+                "x": 1
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:6\n",
+                "stderr": "",
+                "effects": [],
+                "result": 6
+              }
+            },
+            {
+              "input": {
+                "x": 2
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:9\n",
+                "stderr": "",
+                "effects": [],
+                "result": 9
+              }
+            },
+            {
+              "input": {
+                "x": 3
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:12\n",
+                "stderr": "",
+                "effects": [],
+                "result": 12
+              }
+            },
+            {
+              "input": {
+                "x": 4
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:15\n",
+                "stderr": "",
+                "effects": [],
+                "result": 15
+              }
+            },
+            {
+              "input": {
+                "x": 5
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:18\n",
+                "stderr": "",
+                "effects": [],
+                "result": 18
+              }
+            },
+            {
+              "input": {
+                "x": 6
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:21\n",
+                "stderr": "",
+                "effects": [],
+                "result": 21
+              }
+            },
+            {
+              "input": {
+                "x": 7
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:24\n",
+                "stderr": "",
+                "effects": [],
+                "result": 24
+              }
+            },
+            {
+              "input": {
+                "x": 8
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:27\n",
+                "stderr": "",
+                "effects": [],
+                "result": 27
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "branch_phi",
+      "lowering_ok": true,
+      "backend_ok": true,
+      "artifact_verification": {
+        "accepted": true,
+        "diagnostics": []
+      },
+      "expected": [
+        {
+          "input": {
+            "c": false
+          },
+          "semantic": 22,
+          "cfg": 22
+        },
+        {
+          "input": {
+            "c": true
+          },
+          "semantic": 11,
+          "cfg": 11
+        }
+      ],
+      "compiler_runs": [
+        {
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "ok": true,
+          "runs": [
+            {
+              "input": {
+                "c": false
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:22\n",
+                "stderr": "",
+                "effects": [],
+                "result": 22
+              }
+            },
+            {
+              "input": {
+                "c": true
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:11\n",
+                "stderr": "",
+                "effects": [],
+                "result": 11
+              }
+            }
+          ]
+        },
+        {
+          "compiler": "/usr/bin/cc",
+          "ok": true,
+          "runs": [
+            {
+              "input": {
+                "c": false
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:22\n",
+                "stderr": "",
+                "effects": [],
+                "result": 22
+              }
+            },
+            {
+              "input": {
+                "c": true
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:11\n",
+                "stderr": "",
+                "effects": [],
+                "result": 11
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nested_branch_phi",
+      "lowering_ok": true,
+      "backend_ok": true,
+      "artifact_verification": {
+        "accepted": true,
+        "diagnostics": []
+      },
+      "expected": [
+        {
+          "input": {
+            "a": false,
+            "b": false
+          },
+          "semantic": 5,
+          "cfg": 5
+        },
+        {
+          "input": {
+            "a": false,
+            "b": true
+          },
+          "semantic": 5,
+          "cfg": 5
+        },
+        {
+          "input": {
+            "a": true,
+            "b": false
+          },
+          "semantic": 4,
+          "cfg": 4
+        },
+        {
+          "input": {
+            "a": true,
+            "b": true
+          },
+          "semantic": 3,
+          "cfg": 3
+        }
+      ],
+      "compiler_runs": [
+        {
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "ok": true,
+          "runs": [
+            {
+              "input": {
+                "a": false,
+                "b": false
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:5\n",
+                "stderr": "",
+                "effects": [],
+                "result": 5
+              }
+            },
+            {
+              "input": {
+                "a": false,
+                "b": true
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:5\n",
+                "stderr": "",
+                "effects": [],
+                "result": 5
+              }
+            },
+            {
+              "input": {
+                "a": true,
+                "b": false
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:4\n",
+                "stderr": "",
+                "effects": [],
+                "result": 4
+              }
+            },
+            {
+              "input": {
+                "a": true,
+                "b": true
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:3\n",
+                "stderr": "",
+                "effects": [],
+                "result": 3
+              }
+            }
+          ]
+        },
+        {
+          "compiler": "/usr/bin/cc",
+          "ok": true,
+          "runs": [
+            {
+              "input": {
+                "a": false,
+                "b": false
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:5\n",
+                "stderr": "",
+                "effects": [],
+                "result": 5
+              }
+            },
+            {
+              "input": {
+                "a": false,
+                "b": true
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:5\n",
+                "stderr": "",
+                "effects": [],
+                "result": 5
+              }
+            },
+            {
+              "input": {
+                "a": true,
+                "b": false
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:4\n",
+                "stderr": "",
+                "effects": [],
+                "result": 4
+              }
+            },
+            {
+              "input": {
+                "a": true,
+                "b": true
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:I:3\n",
+                "stderr": "",
+                "effects": [],
+                "result": 3
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bool_equality",
+      "lowering_ok": true,
+      "backend_ok": true,
+      "artifact_verification": {
+        "accepted": true,
+        "diagnostics": []
+      },
+      "expected": [
+        {
+          "input": {
+            "x": -4
+          },
+          "semantic": false,
+          "cfg": false
+        },
+        {
+          "input": {
+            "x": -3
+          },
+          "semantic": false,
+          "cfg": false
+        },
+        {
+          "input": {
+            "x": -2
+          },
+          "semantic": false,
+          "cfg": false
+        },
+        {
+          "input": {
+            "x": -1
+          },
+          "semantic": false,
+          "cfg": false
+        },
+        {
+          "input": {
+            "x": 0
+          },
+          "semantic": false,
+          "cfg": false
+        },
+        {
+          "input": {
+            "x": 1
+          },
+          "semantic": false,
+          "cfg": false
+        },
+        {
+          "input": {
+            "x": 2
+          },
+          "semantic": true,
+          "cfg": true
+        },
+        {
+          "input": {
+            "x": 3
+          },
+          "semantic": false,
+          "cfg": false
+        },
+        {
+          "input": {
+            "x": 4
+          },
+          "semantic": false,
+          "cfg": false
+        }
+      ],
+      "compiler_runs": [
+        {
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "ok": true,
+          "runs": [
+            {
+              "input": {
+                "x": -4
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:B:0\n",
+                "stderr": "",
+                "effects": [],
+                "result": false
+              }
+            },
+            {
+              "input": {
+                "x": -3
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:B:0\n",
+                "stderr": "",
+                "effects": [],
+                "result": false
+              }
+            },
+            {
+              "input": {
+                "x": -2
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:B:0\n",
+                "stderr": "",
+                "effects": [],
+                "result": false
+              }
+            },
+            {
+              "input": {
+                "x": -1
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:B:0\n",
+                "stderr": "",
+                "effects": [],
+                "result": false
+              }
+            },
+            {
+              "input": {
+                "x": 0
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:B:0\n",
+                "stderr": "",
+                "effects": [],
+                "result": false
+              }
+            },
+            {
+              "input": {
+                "x": 1
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:B:0\n",
+                "stderr": "",
+                "effects": [],
+                "result": false
+              }
+            },
+            {
+              "input": {
+                "x": 2
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:B:1\n",
+                "stderr": "",
+                "effects": [],
+                "result": true
+              }
+            },
+            {
+              "input": {
+                "x": 3
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:B:0\n",
+                "stderr": "",
+                "effects": [],
+                "result": false
+              }
+            },
+            {
+              "input": {
+                "x": 4
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:B:0\n",
+                "stderr": "",
+                "effects": [],
+                "result": false
+              }
+            }
+          ]
+        },
+        {
+          "compiler": "/usr/bin/cc",
+          "ok": true,
+          "runs": [
+            {
+              "input": {
+                "x": -4
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:B:0\n",
+                "stderr": "",
+                "effects": [],
+                "result": false
+              }
+            },
+            {
+              "input": {
+                "x": -3
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:B:0\n",
+                "stderr": "",
+                "effects": [],
+                "result": false
+              }
+            },
+            {
+              "input": {
+                "x": -2
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:B:0\n",
+                "stderr": "",
+                "effects": [],
+                "result": false
+              }
+            },
+            {
+              "input": {
+                "x": -1
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:B:0\n",
+                "stderr": "",
+                "effects": [],
+                "result": false
+              }
+            },
+            {
+              "input": {
+                "x": 0
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:B:0\n",
+                "stderr": "",
+                "effects": [],
+                "result": false
+              }
+            },
+            {
+              "input": {
+                "x": 1
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:B:0\n",
+                "stderr": "",
+                "effects": [],
+                "result": false
+              }
+            },
+            {
+              "input": {
+                "x": 2
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:B:1\n",
+                "stderr": "",
+                "effects": [],
+                "result": true
+              }
+            },
+            {
+              "input": {
+                "x": 3
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:B:0\n",
+                "stderr": "",
+                "effects": [],
+                "result": false
+              }
+            },
+            {
+              "input": {
+                "x": 4
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:\nRESULT:B:0\n",
+                "stderr": "",
+                "effects": [],
+                "result": false
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "effect_boundary",
+      "lowering_ok": true,
+      "backend_ok": true,
+      "artifact_verification": {
+        "accepted": true,
+        "diagnostics": []
+      },
+      "expected": [
+        {
+          "input": {
+            "x": -2
+          },
+          "semantic": -1,
+          "cfg": -1
+        },
+        {
+          "input": {
+            "x": 0
+          },
+          "semantic": 1,
+          "cfg": 1
+        },
+        {
+          "input": {
+            "x": 7
+          },
+          "semantic": 8,
+          "cfg": 8
+        }
+      ],
+      "compiler_runs": [
+        {
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "ok": true,
+          "runs": [
+            {
+              "input": {
+                "x": -2
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:async,io\nRESULT:I:-1\n",
+                "stderr": "",
+                "effects": [
+                  "async",
+                  "io"
+                ],
+                "result": -1
+              }
+            },
+            {
+              "input": {
+                "x": 0
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:async,io\nRESULT:I:1\n",
+                "stderr": "",
+                "effects": [
+                  "async",
+                  "io"
+                ],
+                "result": 1
+              }
+            },
+            {
+              "input": {
+                "x": 7
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:async,io\nRESULT:I:8\n",
+                "stderr": "",
+                "effects": [
+                  "async",
+                  "io"
+                ],
+                "result": 8
+              }
+            }
+          ]
+        },
+        {
+          "compiler": "/usr/bin/cc",
+          "ok": true,
+          "runs": [
+            {
+              "input": {
+                "x": -2
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:async,io\nRESULT:I:-1\n",
+                "stderr": "",
+                "effects": [
+                  "async",
+                  "io"
+                ],
+                "result": -1
+              }
+            },
+            {
+              "input": {
+                "x": 0
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:async,io\nRESULT:I:1\n",
+                "stderr": "",
+                "effects": [
+                  "async",
+                  "io"
+                ],
+                "result": 1
+              }
+            },
+            {
+              "input": {
+                "x": 7
+              },
+              "run": {
+                "ok": true,
+                "returncode": 0,
+                "stdout": "EFFECTS:async,io\nRESULT:I:8\n",
+                "stderr": "",
+                "effects": [
+                  "async",
+                  "io"
+                ],
+                "result": 8
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "proved": true,
+  "authority_effect": "NONE"
+}

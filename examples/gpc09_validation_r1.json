@@ -1,0 +1,350 @@
+{
+  "schema": "GPC09_VALIDATION_R1",
+  "contract": "GPC-09_OPTIMIZER_PERFORMANCE_PROOFS_R1",
+  "authority_effect": "NONE",
+  "claim_scope": "small verified intraprocedural SSA scalar optimizer: constant propagation/folding, exact Int/Bool algebraic identities and dead pure SSA elimination. Calls and runtime/FFI/task/ADT boundaries are opaque; no inlining, CSE, vectorization, LICM, alias analysis, PGO/JIT or universal wall-clock speed claim. Performance evidence is deterministic reduction in executed scalar primitive work on the bounded fixtures, plus native semantic equivalence at -O0.",
+  "design_selection": {
+    "schema": "GPC09_OPTIMIZER_DESIGN_SELECTION_R1",
+    "authority_effect": "NONE",
+    "scope": "bounded optimizer design selection; R1 prefers small independently verifiable SSA transforms and deterministic work metrics over trusting opaque backend optimization or claiming wall-clock speed universally",
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "selected": "H_VERIFIED_LOCAL_SSA_SIMPLIFIER",
+    "expected": "H_VERIFIED_LOCAL_SSA_SIMPLIFIER",
+    "selection_unique": true,
+    "status_by_hypothesis": {
+      "H_VERIFIED_LOCAL_SSA_SIMPLIFIER": "SURVIVES",
+      "H_TRUST_BACKEND_O2_ONLY": "DOMINATED",
+      "H_GLOBAL_INLINING_CSE": "DOMINATED",
+      "H_PROFILE_GUIDED_JIT": "DOMINATED"
+    },
+    "details": {
+      "H_VERIFIED_LOCAL_SSA_SIMPLIFIER": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [],
+        "unknown_attacks": [],
+        "blockers": [],
+        "dependency_status": "PROVED"
+      },
+      "H_TRUST_BACKEND_O2_ONLY": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "confounding",
+          "evidence_quality"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_GLOBAL_INLINING_CSE": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "replication_failure",
+          "alternative_mechanism"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_PROFILE_GUIDED_JIT": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "manufacturing_or_scaling",
+          "evidence_quality",
+          "replication_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      }
+    },
+    "global_optimum_claim": false,
+    "c220_quality_ok": true
+  },
+  "next_selection": {
+    "schema": "POST_GPC09_NEXT_SELECTION_R1",
+    "authority_effect": "NONE",
+    "scope": "bounded next gate selection after GPC-09",
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "selected_next": "H_GPU_QUANTUM_RUNTIME",
+    "expected_next": "H_GPU_QUANTUM_RUNTIME",
+    "selection_unique": true,
+    "status_by_hypothesis": {
+      "H_GPU_QUANTUM_RUNTIME": "SURVIVES"
+    },
+    "details": {
+      "H_GPU_QUANTUM_RUNTIME": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [],
+        "unknown_attacks": [],
+        "blockers": [],
+        "dependency_status": "PROVED"
+      }
+    },
+    "global_optimum_claim": false
+  },
+  "compilers": [
+    "/usr/local/swift/usr/bin/clang",
+    "/usr/bin/cc"
+  ],
+  "fixture_count": 4,
+  "semantic_input_cases": 20,
+  "native_executions": 40,
+  "mismatches": [],
+  "rows": [
+    {
+      "id": "constant_and_identity",
+      "accepted": true,
+      "static_before": 5,
+      "static_after": 1,
+      "transforms": 15,
+      "cases": [
+        {
+          "args": {
+            "x": -7
+          },
+          "result": -1,
+          "cost_before": 5,
+          "cost_after": 1
+        },
+        {
+          "args": {
+            "x": 0
+          },
+          "result": 6,
+          "cost_before": 5,
+          "cost_after": 1
+        },
+        {
+          "args": {
+            "x": 5
+          },
+          "result": 11,
+          "cost_before": 5,
+          "cost_after": 1
+        },
+        {
+          "args": {
+            "x": 19
+          },
+          "result": 25,
+          "cost_before": 5,
+          "cost_after": 1
+        },
+        {
+          "args": {
+            "x": 100
+          },
+          "result": 106,
+          "cost_before": 5,
+          "cost_after": 1
+        }
+      ]
+    },
+    {
+      "id": "loop_body_simplification",
+      "accepted": true,
+      "static_before": 6,
+      "static_after": 3,
+      "transforms": 14,
+      "cases": [
+        {
+          "args": {
+            "x": 0
+          },
+          "result": 0,
+          "cost_before": 3,
+          "cost_after": 2
+        },
+        {
+          "args": {
+            "x": 1
+          },
+          "result": 0,
+          "cost_before": 9,
+          "cost_after": 6
+        },
+        {
+          "args": {
+            "x": 2
+          },
+          "result": 1,
+          "cost_before": 15,
+          "cost_after": 10
+        },
+        {
+          "args": {
+            "x": 5
+          },
+          "result": 10,
+          "cost_before": 33,
+          "cost_after": 22
+        },
+        {
+          "args": {
+            "x": 9
+          },
+          "result": 36,
+          "cost_before": 57,
+          "cost_after": 38
+        }
+      ]
+    },
+    {
+      "id": "generic_callee",
+      "accepted": true,
+      "static_before": 4,
+      "static_after": 1,
+      "transforms": 10,
+      "cases": [
+        {
+          "args": {
+            "x": -4
+          },
+          "result": -8,
+          "cost_before": 4,
+          "cost_after": 1
+        },
+        {
+          "args": {
+            "x": -1
+          },
+          "result": -2,
+          "cost_before": 4,
+          "cost_after": 1
+        },
+        {
+          "args": {
+            "x": 0
+          },
+          "result": 0,
+          "cost_before": 4,
+          "cost_after": 1
+        },
+        {
+          "args": {
+            "x": 3
+          },
+          "result": 6,
+          "cost_before": 4,
+          "cost_after": 1
+        },
+        {
+          "args": {
+            "x": 11
+          },
+          "result": 22,
+          "cost_before": 4,
+          "cost_after": 1
+        }
+      ]
+    },
+    {
+      "id": "branch_scalar",
+      "accepted": true,
+      "static_before": 5,
+      "static_after": 1,
+      "transforms": 11,
+      "cases": [
+        {
+          "args": {
+            "x": -5
+          },
+          "result": -5,
+          "cost_before": 4,
+          "cost_after": 2
+        },
+        {
+          "args": {
+            "x": 0
+          },
+          "result": 0,
+          "cost_before": 4,
+          "cost_after": 2
+        },
+        {
+          "args": {
+            "x": 1
+          },
+          "result": 1,
+          "cost_before": 4,
+          "cost_after": 2
+        },
+        {
+          "args": {
+            "x": 2
+          },
+          "result": 2,
+          "cost_before": 5,
+          "cost_after": 2
+        },
+        {
+          "args": {
+            "x": 8
+          },
+          "result": 8,
+          "cost_before": 5,
+          "cost_after": 2
+        }
+      ]
+    }
+  ],
+  "static_scalar_ops_before": 20,
+  "static_scalar_ops_after": 6,
+  "dynamic_scalar_work_before": 184,
+  "dynamic_scalar_work_after": 98,
+  "dynamic_reduction": 86,
+  "transform_count": 50,
+  "no_case_cost_regression": true,
+  "negative_cases": [
+    {
+      "id": "ffi_barrier",
+      "ok": true,
+      "expected": "opaque_call",
+      "observed": "opaque_call"
+    },
+    {
+      "id": "async_barrier",
+      "ok": true,
+      "expected": "unsupported_runtime_op",
+      "observed": "unsupported_runtime_op"
+    },
+    {
+      "id": "adt_barrier",
+      "ok": true,
+      "expected": "unsupported_runtime_op",
+      "observed": "unsupported_runtime_op"
+    }
+  ],
+  "negative_cases_ok": true,
+  "mutation_test": {
+    "ok": true,
+    "source": 11,
+    "mutated_cfg": -1
+  },
+  "evidence": {
+    "e_gpc09_c220_verified_local_optimizer_selected": true,
+    "e_ssa_transforms_preserve_verified_cfg": true,
+    "e_source_cfg_optimized_cfg_equivalence": true,
+    "e_optimized_native_executable_equivalence": true,
+    "e_deterministic_dynamic_work_reduction": true,
+    "e_static_scalar_operation_reduction": true,
+    "e_opaque_runtime_boundaries_preserved": true,
+    "e_optimizer_corruption_detected": true,
+    "e_next_gate_selected_by_analyzer": true
+  },
+  "status": "PROVED",
+  "blockers": [],
+  "witness": [],
+  "proved": true
+}

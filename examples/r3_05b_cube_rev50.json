@@ -1,0 +1,23 @@
+{
+  "status": "PROVED",
+  "selected": [
+    "H_EXACT_SECULAR_HOST"
+  ],
+  "checks": {
+    "e_design": true,
+    "e_matrix": true,
+    "e_identities": true,
+    "e_signs": true,
+    "e_bounds": true,
+    "e_eisenstein": true,
+    "e_binding": true
+  },
+  "matrices": 10,
+  "identities": 62,
+  "signs": 558,
+  "bounds": 29,
+  "eisenstein": 4,
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "blockers": []
+}

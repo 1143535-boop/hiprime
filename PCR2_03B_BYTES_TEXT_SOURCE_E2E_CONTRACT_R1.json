@@ -1,0 +1,36 @@
+{
+  "schema": "PCR2_03B_BYTES_TEXT_SOURCE_E2E_CONTRACT_R1",
+  "authority_effect": "NONE",
+  "status": "PROVED",
+  "scope": "Finite PCR2-03 source/end-to-end integration: immutable bounded inline Text/Bytes values (<=64 UTF-8 bytes/octet values), Text literals, Bytes(Int...), explicit byteLen/byteAt/scalarLen/scalarAt/toBytes, and Text.fromBytes(Bytes)->Option<Text> strict UTF-8 validation. No normalization, grapheme segmentation, mutation, concatenation, formatting or I/O.",
+  "selected_design": "H_TEXT_LITERAL_BYTES_CONSTRUCTOR_EXPLICIT_METHODS",
+  "laws": [
+    "String literals in executable own-language source denote immutable validated UTF-8 Text values.",
+    "Bytes(...) constructs immutable raw octets from Int values; every runtime element is checked to be 0..255.",
+    "Text.byteLen(), Text.scalarLen() and Text.scalarAt(i) remain explicit and checked; Text has no ambiguous integer indexing operator.",
+    "Bytes.byteLen() and Bytes.byteAt(i) are explicit checked byte operations.",
+    "Text.toBytes() preserves exact UTF-8 bytes.",
+    "Text.fromBytes(b) performs strict UTF-8 validation and returns Option<Text>: some(Text) iff valid, none iff invalid.",
+    "PCR2-03B uses bounded inline value storage up to 64 bytes for the finite executable proof; this is not a permanent language-level maximum."
+  ],
+  "evidence": {
+    "e_ambiguity_rejected": true,
+    "e_explicit_validation_some_none": true,
+    "e_four_layer_oracle": true,
+    "e_runtime_guards": true,
+    "e_source_to_native_equivalence": true,
+    "e_surface_selected": true
+  },
+  "source_cases": 20,
+  "native_executions": 40,
+  "mismatches": 0,
+  "negative_cases": 8,
+  "runtime_guards": {
+    "byte_range": true,
+    "scalar_bounds": true
+  },
+  "proof_status": "PROVED",
+  "full_pcr203_status": "PROVED",
+  "blockers": [],
+  "next_gate": "H_PCR204_RESOURCE_FINALIZERS_IO"
+}

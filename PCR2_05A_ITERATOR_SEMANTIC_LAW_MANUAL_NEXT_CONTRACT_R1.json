@@ -1,0 +1,23 @@
+{
+  "schema": "PCR2_05A_ITERATOR_SEMANTIC_LAW_MANUAL_NEXT_CONTRACT_R1",
+  "authority_effect": "NONE",
+  "status": "PROVED",
+  "scope": "Partial PCR2-05 subgate only: one read-iterator law over proved owned Vec storage for copyable Int/Bool elements. next() returns explicit Option-like some/none; active iteration is a shared read borrow; first exhausted next releases the borrow; repeated exhausted next remains none; explicit early release invalidates the iterator. No for syntax, mutable iterator, lazy adapters, collection algorithms, or source-to-native iterator syntax.",
+  "selected_design": "H_BORROWED_ITERATOR_OPTION_NEXT",
+  "laws": [
+    "Iterator creation over Vec acquires one shared read borrow and allocates no collection storage.",
+    "next() returns some(value) while elements remain and explicit none at exhaustion; no sentinel values encode exhaustion.",
+    "While active, owner reads are allowed but owner element mutation, resize, move and destroy are rejected by the existing borrow law.",
+    "Multiple read iterators may coexist and advance independently.",
+    "The first next() observing exhaustion releases the iterator borrow; later next() remains none and does not reacquire it.",
+    "Explicit release() ends an iterator early; next() after explicit release is rejected."
+  ],
+  "state_machine_cases": 340,
+  "state_machine_mismatches": 0,
+  "proof_status": "PROVED",
+  "next_microcycle": "PCR2-05B for syntax desugaring over the proved next() law",
+  "blockers": [
+    "PCR2-05B for syntax sugar",
+    "PCR2-05C minimal collection algorithms over the same iterator law"
+  ]
+}

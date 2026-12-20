@@ -1,0 +1,66 @@
+{
+  "schema": "GPC04_GENERIC_DESIGN_SELECTION_R1",
+  "authority_effect": "NONE",
+  "scope": "bounded constrained-generic design selection under simplicity/understandability/speed/universality; not a global optimum claim",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "selected": "H_INLINE_CAPABILITY_CONSTRAINT_MONOMORPHIZATION",
+  "expected": "H_INLINE_CAPABILITY_CONSTRAINT_MONOMORPHIZATION",
+  "selection_unique": true,
+  "status_by_hypothesis": {
+    "H_INLINE_CAPABILITY_CONSTRAINT_MONOMORPHIZATION": "SURVIVES",
+    "H_WHERE_TRAIT_MONOMORPHIZATION": "DOMINATED",
+    "H_RUNTIME_DICTIONARY_CONSTRAINTS": "DOMINATED",
+    "H_ERASED_ANY_DYNAMIC": "DOMINATED"
+  },
+  "details": {
+    "H_INLINE_CAPABILITY_CONSTRAINT_MONOMORPHIZATION": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [],
+      "unknown_attacks": [],
+      "blockers": [],
+      "dependency_status": "PROVED"
+    },
+    "H_WHERE_TRAIT_MONOMORPHIZATION": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "alternative_mechanism"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    },
+    "H_RUNTIME_DICTIONARY_CONSTRAINTS": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "off_target_effects",
+        "manufacturing_or_scaling"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    },
+    "H_ERASED_ANY_DYNAMIC": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "toxicity_or_safety",
+        "off_target_effects",
+        "alternative_mechanism"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    }
+  },
+  "global_optimum_claim": false,
+  "c220_quality_ok": true
+}

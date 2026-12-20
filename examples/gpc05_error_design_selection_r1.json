@@ -1,0 +1,67 @@
+{
+  "schema": "GPC05_ERROR_DESIGN_SELECTION_R1",
+  "authority_effect": "NONE",
+  "scope": "bounded typed-error representation selection under simplicity/understandability/speed/universality; not a global optimum claim",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "selected": "H_TYPED_THROW_OUTCOME_ATTEMPT",
+  "expected": "H_TYPED_THROW_OUTCOME_ATTEMPT",
+  "selection_unique": true,
+  "status_by_hypothesis": {
+    "H_TYPED_THROW_OUTCOME_ATTEMPT": "SURVIVES",
+    "H_RESULT_ONLY_EXPLICIT": "DOMINATED",
+    "H_STACK_UNWIND_EXCEPTIONS": "DOMINATED",
+    "H_SENTINEL_ERROR_CODES": "DOMINATED"
+  },
+  "details": {
+    "H_TYPED_THROW_OUTCOME_ATTEMPT": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [],
+      "unknown_attacks": [],
+      "blockers": [],
+      "dependency_status": "PROVED"
+    },
+    "H_RESULT_ONLY_EXPLICIT": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "alternative_mechanism"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    },
+    "H_STACK_UNWIND_EXCEPTIONS": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "confounding",
+        "delivery_failure",
+        "replication_failure"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    },
+    "H_SENTINEL_ERROR_CODES": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "confounding",
+        "toxicity_or_safety",
+        "alternative_mechanism"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    }
+  },
+  "global_optimum_claim": false,
+  "c220_quality_ok": true
+}

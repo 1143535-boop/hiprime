@@ -1,0 +1,21 @@
+{
+  "schema": "PCR2_06A_RECON_EVIDENCE_R1",
+  "date": "2026-12-13",
+  "base": "COMPILER_LAB_RECON_REV32_FROM_VERIFIED_REV30.zip",
+  "base_sha256": "f09f5bc7a80dc39839d8ca02702db5d36141d70c9e48d607f7b523b4465db640",
+  "historical_rev33_recovered": false,
+  "targeted_pytest": 14,
+  "dedicated_tests": 6,
+  "native_cases": [
+    "cold build result 12",
+    "warm cache result 12",
+    "modified lib result 13",
+    "independent package folders same C source and cache key",
+    "missing import and cycle rejected",
+    "damaged executable checksum rebuilt",
+    "legacy build/CLI parity"
+  ],
+  "scope": "finite local package graph and whole-program checksummed cache only",
+  "r2_completed": 5,
+  "r2_total": 8
+}

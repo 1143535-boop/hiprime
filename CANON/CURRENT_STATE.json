@@ -1,0 +1,1314 @@
+{
+  "schema": "LANGUAGE_PROJECT_CANON_STATE_V1",
+  "canon_revision": 90,
+  "project": "Language Program / Compiler Lab",
+  "updated_date": "2026-12-20",
+  "authority_effect": "NONE",
+  "prime_policy": {
+    "mode": "READ_ONLY_REFERENCE",
+    "prime_modified": false,
+    "rule": "Never write into or mutate the Prime source tree. All Compiler Lab and canon work is local to the transferred project artifact.",
+    "local_snapshots": {
+      "C217": "compiler_lab/vendor/c217_dependency_reasoner.py",
+      "C220": "compiler_lab/vendor/c220_poly_scientific_solver.py"
+    }
+  },
+  "continuity_policy": {
+    "chat_history_required": false,
+    "memory_required": false,
+    "canonical_inputs": [
+      "CANON/CURRENT_STATE.json",
+      "CANON/REVISION_LOG.jsonl",
+      "CANON/DECISIONS.jsonl",
+      "CANON/CLAIMS.jsonl",
+      "CANON/OPEN_BLOCKERS.json",
+      "ROADMAP_COMPILER_CORE_R1_R4.md",
+      "LANGUAGE_SEMANTIC_CONTRACT_R1.json",
+      "LANGUAGE_SEMANTIC_CONTRACT_R1.md",
+      "examples/language_semantic_validation_r1.json",
+      "OWN_LANGUAGE_FRONTEND_CONTRACT_R1.json",
+      "OWN_LANGUAGE_FRONTEND_CONTRACT_R1.md",
+      "examples/own_language_frontend_validation_r1.json",
+      "OWN_LANGUAGE_END_TO_END_CONTRACT_R1.json",
+      "OWN_LANGUAGE_END_TO_END_CONTRACT_R1.md",
+      "examples/own_language_end_to_end_validation_r1.json",
+      "GPC01_TYPED_CALLS_MODULES_CONTRACT_R1.json",
+      "GPC01_TYPED_CALLS_MODULES_CONTRACT_R1.md",
+      "GENERAL_PURPOSE_CORE_ROADMAP_R1.json",
+      "GENERAL_PURPOSE_CORE_ROADMAP_R1.md",
+      "examples/post_mvp_selection_r1.json",
+      "examples/post_mvp_validation_r1.json",
+      "GPC02_LOOPS_BLOCK_LIFETIMES_CONTRACT_R1.json",
+      "GPC02_LOOPS_BLOCK_LIFETIMES_CONTRACT_R1.md",
+      "examples/gpc02_validation_r1.json",
+      "examples/gpc02_loop_design_selection_r1.json",
+      "examples/post_gpc02_selection_r1.json",
+      "GPC03_ALGEBRAIC_DATA_OPTION_MATCH_CONTRACT_R1.json",
+      "GPC03_ALGEBRAIC_DATA_OPTION_MATCH_CONTRACT_R1.md",
+      "examples/gpc03_validation_r1.json",
+      "examples/gpc03_data_design_selection_r1.json",
+      "examples/post_gpc03_selection_r1.json",
+      "GPC04_CONSTRAINED_GENERICS_CONTRACT_R1.json",
+      "GPC04_CONSTRAINED_GENERICS_CONTRACT_R1.md",
+      "examples/gpc04_validation_r1.json",
+      "examples/gpc04_generic_design_selection_r1.json",
+      "examples/post_gpc04_selection_r1.json",
+      "GPC05_TYPED_ERRORS_CLEANUP_CONTRACT_R1.json",
+      "GPC05_TYPED_ERRORS_CLEANUP_CONTRACT_R1.md",
+      "examples/gpc05_validation_r1.json",
+      "examples/gpc05_error_design_selection_r1.json",
+      "examples/post_gpc05_selection_r1.json",
+      "examples/revision15_targeted_regression_r1.json",
+      "GPC06_STRUCTURED_CONCURRENCY_CONTRACT_R1.json",
+      "GPC06_STRUCTURED_CONCURRENCY_CONTRACT_R1.md",
+      "examples/gpc06_validation_r1.json",
+      "examples/gpc06_concurrency_design_selection_r1.json",
+      "examples/post_gpc06_selection_r1.json",
+      "examples/revision16_targeted_regression_r1.json",
+      "GPC07_FFI_ABI_LAYOUT_CONTRACT_R1.json",
+      "GPC07_FFI_ABI_LAYOUT_CONTRACT_R1.md",
+      "examples/gpc07_validation_r1.json",
+      "examples/gpc07_ffi_design_selection_r1.json",
+      "examples/post_gpc07_selection_r1.json",
+      "examples/revision17_targeted_regression_r1.json",
+      "GPC08_PORTABLE_WASM_BACKEND_CONTRACT_R1.json",
+      "GPC08_PORTABLE_WASM_BACKEND_CONTRACT_R1.md",
+      "examples/gpc08_validation_r1.json",
+      "examples/gpc08_wasm_design_selection_r1.json",
+      "examples/post_gpc08_selection_r1.json",
+      "examples/revision18_targeted_regression_r1.json",
+      "examples/revision18_unchanged_evidence_hashes.json",
+      "GPC09_OPTIMIZER_PERFORMANCE_PROOFS_CONTRACT_R1.json",
+      "GPC09_OPTIMIZER_PERFORMANCE_PROOFS_CONTRACT_R1.md",
+      "examples/gpc09_validation_r1.json",
+      "examples/gpc09_optimizer_design_selection_r1.json",
+      "examples/post_gpc09_selection_r1.json",
+      "GPC10_HETEROGENEOUS_RUNTIME_CONTRACT_R1.json",
+      "GPC10_HETEROGENEOUS_RUNTIME_CONTRACT_R1.md",
+      "examples/gpc10_validation_r1.json",
+      "examples/gpc10_heterogeneous_design_selection_r1.json",
+      "examples/post_gpc10_selection_r1.json",
+      "PCR2_02A_OWNED_VEC_ALLOCATOR_CONTRACT_R1.json",
+      "PCR2_02A_OWNED_VEC_ALLOCATOR_CONTRACT_R1.md",
+      "examples/pcr2_02a_validation_r1.json",
+      "PCR2_02B_BORROWED_SLICE_ALIASING_CONTRACT_R1.json",
+      "PCR2_02B_BORROWED_SLICE_ALIASING_CONTRACT_R1.md",
+      "examples/pcr2_02b_validation_r1.json",
+      "PCR2_02C_VEC_SLICE_SOURCE_E2E_CONTRACT_R1.json",
+      "PCR2_02C_VEC_SLICE_SOURCE_E2E_CONTRACT_R1.md",
+      "examples/pcr2_02c_validation_r1.json",
+      "examples/post_pcr202_selection_r1.json",
+      "examples/revision24_targeted_regression_r1.json",
+      "examples/revision24_unchanged_evidence_hashes.json",
+      "PCR2_03A_BYTES_UTF8_TEXT_INDEXING_CONTRACT_R1.json",
+      "PCR2_03A_BYTES_UTF8_TEXT_INDEXING_CONTRACT_R1.md",
+      "examples/pcr2_03a_validation_r1.json",
+      "examples/revision25_targeted_regression_r1.json",
+      "examples/revision25_unchanged_evidence_hashes.json",
+      "PCR2_03B_BYTES_TEXT_SOURCE_E2E_CONTRACT_R1.json",
+      "PCR2_03B_BYTES_TEXT_SOURCE_E2E_CONTRACT_R1.md",
+      "examples/pcr2_03b_validation_r1.json",
+      "examples/revision26_targeted_regression_r1.json",
+      "examples/revision26_unchanged_evidence_hashes.json",
+      "PCR2_04A_DETERMINISTIC_RESOURCE_FINALIZATION_CONTRACT_R1.json",
+      "PCR2_04A_DETERMINISTIC_RESOURCE_FINALIZATION_CONTRACT_R1.md",
+      "examples/pcr2_04a_validation_r1.json",
+      "PCR2_04B_MINIMAL_FILE_IO_TYPED_EFFECTS_CONTRACT_R1.json",
+      "PCR2_04B_MINIMAL_FILE_IO_TYPED_EFFECTS_CONTRACT_R1.md",
+      "examples/pcr2_04b_validation_r1.json",
+      "PCR2_04C_FILE_SOURCE_NATIVE_E2E_CONTRACT_R1.json",
+      "PCR2_04C_FILE_SOURCE_NATIVE_E2E_CONTRACT_R1.md",
+      "examples/pcr2_04c_validation_r1.json",
+      "examples/revision29_targeted_regression_r1.json",
+      "examples/revision29_unchanged_evidence_hashes.json",
+      "PCR2_08A_BOUNDED_COMPATIBILITY_HARDENING_RECOVERY_CONTRACT_R1.json",
+      "examples/pcr2_08a_recovery_evidence_r1.json",
+      "install_prime.py",
+      "prime.py",
+      "release_rc1_validation.py",
+      "tests/test_release_rc1.py",
+      "RELEASE_RC1_RU.md",
+      "RELEASE_RC1_CLEAN_INSTALL_CONTRACT_R1.md",
+      "examples/release_rc1_clean_install_evidence_r1.json",
+      "compiler_lab/finite_contracts.py",
+      "compiler_lab/r3_01a_validation.py",
+      "tests/test_r3_finite_contracts.py",
+      "examples/r3_01a_validation_r1.json",
+      "examples/r3_contracts/clamp.prime",
+      "examples/r3_contracts/clamp.contract.json",
+      "R3_01A_FINITE_CONTRACTS_R1.md",
+      "VERIFIED_CORE_R3_ROADMAP_R1.json",
+      "PRIME_TECHNICAL_POSITION_2026-12-19.md",
+      "compiler_lab/verification_conditions.py",
+      "compiler_lab/r3_02_validation.py",
+      "tests/test_r3_verification_conditions.py",
+      "examples/r3_02_validation_r1.json",
+      "R3_01B_02_TYPED_PATH_VERIFICATION_R1.md",
+      "compiler_lab/proof_kernel.py",
+      "compiler_lab/proof_certificates.py",
+      "compiler_lab/r3_03_validation.py",
+      "tests/test_r3_proof_kernel.py",
+      "examples/r3_03_validation_r1.json",
+      "R3_03_FINITE_PROOF_KERNEL_R1.md",
+      "compiler_lab/translation_validation.py",
+      "compiler_lab/r3_04_validation.py",
+      "tests/test_r3_translation_validation.py",
+      "examples/r3_04_validation_r1.json",
+      "R3_04_FINITE_TRANSLATION_VALIDATION_R1.md",
+      "compiler_lab/research_math.py",
+      "compiler_lab/r3_05_validation.py",
+      "tests/test_r3_research_math.py",
+      "examples/r3_05_validation_r1.json",
+      "examples/r3_math/cube4.prime",
+      "examples/r3_math/walsh.json",
+      "examples/r3_math/tetration.json",
+      "R3_05_EXACT_MATH_BASELINE_R1.md",
+      "compiler_lab/symbolic_pauli.py",
+      "compiler_lab/r3_06_validation.py",
+      "tests/test_r3_symbolic_pauli.py",
+      "examples/r3_06_validation_r1.json",
+      "examples/r3_quantum/bcc594.json",
+      "examples/r3_quantum/multiply.json",
+      "R3_06_SYMBOLIC_PAULI_CLASS_CERTIFICATE_R1.md",
+      "research/HINKULOV_PHYSICS_GITHUB_RELEASE_v1.19.zip",
+      "PRIME_PUBLIC_RELEASE_DRAFT_REV48.md",
+      "examples/r3_05b_source_gate_rev48.json",
+      "examples/revision48_targeted_regression_r1.json",
+      "compiler_lab/tetration_stable.py",
+      "compiler_lab/r3_05b_tetration_validation.py",
+      "examples/r3_05b_tetration_rev49.json",
+      "research/tetration-en-v4.pdf",
+      "research/punctured-cube-en-v3.pdf",
+      "R3_05B_TETRATION_REV49.md",
+      "compiler_lab/punctured_cube.py",
+      "compiler_lab/r3_05b_cube_validation.py",
+      "tests/test_r3_punctured_cube.py",
+      "examples/r3_05b_cube_rev50.json",
+      "R3_05B_CUBE_REV50.md",
+      "compiler_lab/r3_05b_final_validation.py",
+      "examples/r3_05b_final_rev52.json",
+      "R3_05B_FINAL_REV52.md",
+      "RELEASE_REV65_RU.md",
+      "RELEASE_REV87_RU.md",
+      "REV87_RELEASE_STATUS.md",
+      "examples/rev86_exact_archive/REV86_VALIDATION.json",
+      "REV88_RELEASE_STATUS.md",
+      "RELEASE_REV88_RU.md",
+      "compiler_lab/output_paths.py",
+      "tests/test_rev88_output_integrity.py",
+      "examples/rev88_targeted.xml"
+    ],
+    "rule": "A new chat must reconstruct project state from the canon packet, not from remembered conversation context."
+  },
+  "authority_order": [
+    "latest explicit user instruction",
+    "active canonical decisions",
+    "deterministically verified evidence and audits",
+    "current canonical snapshot",
+    "roadmap and design notes",
+    "chat history or model memory"
+  ],
+  "goal": "Build a deterministic compiler-grade analyzer of programming languages first, then use verified semantic results to design a compact, logical, high-performance language with a minimal human-facing conceptual model and replaceable future backends.",
+  "architectural_law": "Simple surface, strict semantic core, replaceable backends.",
+  "current_pipeline": [
+    "New-language semantic contract [FROZEN/PROVED in LANGUAGE_SEMANTIC_CONTRACT_R1]",
+    "Own-language lexer/parser/AST [PROVED on OWN_LANGUAGE_FRONTEND_R1]",
+    "Own-language executable MVP [PROVED on OWN_LANGUAGE_END_TO_END_R1]",
+    "General-Purpose Core GPC-01 typed calls + explicit modules [PROVED]",
+    "General-Purpose Core GPC-02 while loops + lexical block lifetimes [PROVED]",
+    "General-Purpose Core GPC-03 closed algebraic data + Option<T> + exhaustive match [PROVED]",
+    "General-Purpose Core GPC-04 constrained generics + deterministic inference + monomorphization [PROVED]",
+    "General-Purpose Core GPC-05 typed errors + explicit attempt/outcome handling + lexical cleanup plan [PROVED]",
+    "General-Purpose Core GPC-06 lexical structured concurrency with native C11 tasks [PROVED]",
+    "General-Purpose Core GPC-10 unified heterogeneous GPU/quantum runtime contract [PROVED]",
+    "General-Purpose Core GPC-09 verified SSA optimizer + deterministic performance proofs [PROVED]",
+    "General-Purpose Core GPC-07 explicit extern C + exact scalar ABI + visible unsafe boundary [PROVED]",
+    "General-Purpose Core GPC-08 independent freestanding wasm32 backend [PROVED]",
+    "Source",
+    "Lossless tokens/CST",
+    "Core AST / structural declarations",
+    "Scope graph + symbol resolution [VALID on verified subset]",
+    "Constraint-based type system [VALID on TYPE_CONSTRAINT_SUBSET_R1]",
+    "Ownership: read | mut | take [VALID on OWNERSHIP_CORE_SUBSET_R1]",
+    "Effects + capabilities [VALID on EFFECT_CAPABILITY_SUBSET_R1]",
+    "Typed Semantic IR",
+    "CFG + SSA [VALID on CFG_SSA_SUBSET_R1]",
+    "Portable C11 executable backend [VALID on PORTABLE_C_BACKEND_SUBSET_R1]",
+    "Native / WebAssembly / GPU-NPU / Quantum adapters [future replaceable backends]",
+    "Production Core R2 PCR2-02 dynamic Vec/Slice/allocator source-to-native gate [PROVED]",
+    "Production Core R2 PCR2-03 UTF-8 Bytes/Text source-to-native gate [PROVED]",
+    "Production Core R2 PCR2-04 resource finalizers + typed File I/O source-to-native gate [PROVED]",
+    "Production Core R2 PCR2-07A additive source diagnostics [PROVED for finite RECON subset; parent 07 remains OPEN]",
+    "Production Core R2 PCR2-07B bounded function/CFG/C11 debug map [PROVED for finite RECON subset; 07 combined A/B PROVED]",
+    "Prime RC1 offline full-source installation and installed CLI acceptance [PROVED for finite Linux x86_64 contract]",
+    "R3-03 independent finite certificate kernel [PROVED for trusted bounded path plan]",
+    "R3-04 finite per-input checked source-to-native translation validation [PROVED for declared bounded contract]",
+    "R3-05A additive checked host mathematical toolkit and native Q4 example [PROVED bounded baseline]",
+    "R3-06 exact symbolic host Pauli algebra and BCC class certificate [PROVED finite contract]"
+  ],
+  "verified_capabilities": [
+    "tokenizer",
+    "balanced structural analysis",
+    "declaration extraction",
+    "common language IR",
+    "reference-compiler differential probing for available fast reference languages",
+    "scope graph for the verified Swift/C++/Go/TypeScript subset",
+    "deterministic lexical symbol resolution with nested scopes and shadowing",
+    "import dependency symbols in the verified subset",
+    "name-level overload-set construction",
+    "unresolved-name diagnostics in the verified subset",
+    "constraint type checker for TYPE_CONSTRAINT_SUBSET_R1 on Swift/C++/Go/TypeScript",
+    "primitive/literal type constraints and simple variable/return constraints",
+    "finite type-directed overload ranking for supported signatures",
+    "differential type fixtures against swiftc/clang++/Go/tsc (21 fixtures)",
+    "deterministic ownership state machine for OWNERSHIP_CORE_SUBSET_R1",
+    "read/mut/take ownership transitions with use-after-move rejection",
+    "shared-read versus exclusive-mutable borrow conflict checking",
+    "mutable reinitialization after move with generation tracking",
+    "non-escapable borrow escape rejection",
+    "bounded independent ownership-oracle differential check across 9,362 state sequences",
+    "Swift comparable mutation/inout reference fixtures (4 fixtures)",
+    "Swift ownership-annotation adapter smoke lowering borrowing/inout/consuming into canonical ownership events",
+    "deterministic effect/capability checker for EFFECT_CAPABILITY_SUBSET_R1",
+    "fixed-point call-graph propagation for async/io/throw/nondeterministic effects",
+    "explicit capability requirements including unsafe-style authority",
+    "explicit cpu/gpu/quantum domain transfer and capability transfer",
+    "Swift async/throws source lowering validated against swiftc (6 fixtures)",
+    "additional contextual await reference checks in TypeScript/Python (4 fixtures)",
+    "independent effect/capability oracle matrix (40 cases, 0 mismatches)",
+    "deterministic Typed Semantic IR to CFG/SSA lowering for CFG_SSA_SUBSET_R1",
+    "basic blocks with jump/branch/return terminators",
+    "SSA value definitions and branch phi joins",
+    "iterative dominance and use-before-definition verification",
+    "phi predecessor completeness verification",
+    "type/ownership/effect annotation preservation through SSA lowering",
+    "independent all-simple-path dominance oracle on verified fixtures",
+    "Semantic IR versus CFG interpreter equivalence on 10 bounded input cases",
+    "negative mutation tests for phi predecessor, terminator, and annotation corruption",
+    "deterministic verified CFG/SSA to C11 lowering for PORTABLE_C_BACKEND_SUBSET_R1",
+    "real executable backend compilation through two available host C toolchains",
+    "three-way Semantic IR / CFG interpreter / compiled executable equivalence on 36 bounded semantic inputs and 72 compiled executions",
+    "function effect-boundary preservation through executable backend",
+    "backend SSA annotation manifest preserving type/ownership/effects and definition metadata",
+    "negative backend mutation tests for invalid CFG, annotation corruption, effect-boundary corruption and semantic codegen corruption",
+    "LANGUAGE_SEMANTIC_CONTRACT_R1 frozen with 18 analyzer-checkable laws",
+    "bounded PRIME C220 selection across 8 separate semantic decision universes with unique survivor in each",
+    "C220 solver mechanical quality suite 13/13 PASS on the vendored read-only snapshot",
+    "semantic-contract compatibility checks against existing ownership/effect engines",
+    "real own-language character lexer + token stream + recursive-descent parser for OWN_LANGUAGE_FRONTEND_R1",
+    "own-language AST preserving module/import/export, read/mut/take parameter modes, effects, capabilities and execution domain",
+    "bounded PRIME C220 syntax selection across 5 separate frontend design universes with one selected survivor each",
+    "deterministic own-language source lowering into verified Typed Semantic IR for the executable R1 subset",
+    "own-language source semantic lowering versus CFG execution agreement on 8 bounded cases",
+    "deterministic rejection of malformed syntax, immutable assignment, type mismatch, unresolved names and non-Bool conditions",
+    "independent own-language source AST evaluator for the finite executable subset",
+    "end-to-end own-language source → Semantic IR → CFG/SSA → C11 → real executable pipeline for OWN_LANGUAGE_END_TO_END_R1",
+    "four-way source AST / Semantic IR / CFG / executable equivalence on 20 bounded semantic inputs",
+    "40 real compiled executable runs across two host C toolchains with zero mismatches",
+    "read/mut/take parameter ownership metadata preserved through Semantic IR, CFG and backend manifest",
+    "deterministic rejection of runtime async/effect, capability-provider, GPU/quantum-domain, cross-file import and unsupported ABI type cases from the R1 executable proof",
+    "independent deliberate source-to-Semantic-IR corruption detected by the source AST oracle",
+    "bounded C220 post-MVP ranking under explicit simplicity/understandability/speed/universality mapping",
+    "GENERAL_PURPOSE_CORE_ROADMAP_R1 with 10 deterministic post-MVP gates",
+    "real syntax-level function call expressions including qualified module calls",
+    "exact typed multi-function call resolution with private-by-default export enforcement",
+    "explicit cross-file module import resolution without hidden namespace injection",
+    "acyclic linked call graph validation",
+    "Typed Semantic IR and CFG/SSA call instruction lowering for the finite linked subset",
+    "multi-function portable C11 program backend with deterministic symbol mangling",
+    "four-way AST / Semantic IR / CFG / linked executable equivalence on 20 bounded inputs and 40 compiled runs",
+    "8 negative typed-call/module-linking boundary fixtures and deliberate linked-call corruption detection",
+    "C220-selected single primitive while loop for GPC-02; for/iterator syntax deliberately deferred",
+    "own-language comparison operators == != < <= > >= with deterministic Int/Bool typing",
+    "lexical non-escaping block-local declarations in if/while bodies with visible-name shadowing rejected in R1",
+    "loop-header SSA phi construction for outer values assigned across backedges",
+    "type/ownership/effect metadata preservation on loop-carried phi values",
+    "end-to-end while lowering through own source → Semantic IR → CFG/SSA → linked C11 executables",
+    "four-way AST / Semantic IR / CFG / executable loop equivalence on 20 bounded inputs and 40 compiled runs",
+    "6 negative loop/lifetime boundary fixtures and deliberate loop-phi corruption detection",
+    "C220 post-GPC02 selection uniquely chooses GPC-03 algebraic data + Option + match next",
+    "proof-boundary rejection for parsed generic functions whose semantic lowering is deferred",
+    "C220-selected closed tagged sums + exhaustive match as the single GPC-03 data/absence mechanism; null/sentinel model rejected",
+    "user-defined closed algebraic data declarations with deterministic ordered variant tags",
+    "predeclared Option<Int|Bool> represented by the same tagged-sum machinery as user ADTs",
+    "explicit Type.variant constructors with typed zero/one payload validation",
+    "exhaustive match with exact-once variant coverage and lexical arm payload bindings",
+    "match-arm outer-state SSA phi joins with arm-local non-escape",
+    "portable C11 tagged-union by-value layout with no hidden allocation or dynamic dispatch in the proved subset",
+    "four-way AST / Semantic IR / CFG / executable ADT equivalence on 20 bounded inputs and 40 compiled runs",
+    "8 negative ADT/Option/match boundary fixtures and deliberate variant-tag corruption detection",
+    "C220 post-GPC03 selection uniquely chooses GPC-04 constrained generics next",
+    "GPC-04 inline capability-constrained generic functions with one type parameter in the proved R1 subset",
+    "deterministic generic type inference from concrete call arguments with conflict/non-inference rejection",
+    "compile-time generic operation capability checking for Value/Eq/Order/Number",
+    "on-demand monomorphization to concrete Typed Semantic IR / CFG / C11 functions",
+    "generic Option<T> algorithms over T=Int|Bool using the same GPC-03 tagged-sum representation",
+    "cross-module exported generic function specialization without runtime generic dispatch",
+    "GPC-04 four-way AST / Semantic IR / CFG / executable equivalence on 20 bounded inputs and 40 compiled runs",
+    "8 negative generic boundary fixtures and deliberate specialization-target corruption detection",
+    "C220 post-GPC04 selection uniquely chooses GPC-05 typed errors + deterministic cleanup next",
+    "GPC-05 typed throw:E source contract lowered to hidden closed Outcome<Success,Error> values",
+    "explicit attempt call boundary requiring exhaustive existing match handling instead of hidden exception propagation",
+    "cross-module typed-error calls over closed ADT error values on the proved CPU subset",
+    "portable C11 typed-error lowering with no setjmp/longjmp or stack-unwind exception runtime in the proved subset",
+    "deterministic lexical cleanup schedule for owned locals on return/throw/scope exits with reverse declaration/nesting order",
+    "AST-derived and Semantic-IR-derived cleanup schedules agree and are preserved in backend artifact metadata",
+    "GPC-05 four-way AST / Semantic IR / CFG / executable equivalence on 20 bounded inputs and 40 compiled runs",
+    "8 negative typed-error boundary fixtures and deliberate error-tag corruption detection",
+    "C220 post-GPC05 selection uniquely chooses GPC-06 structured concurrency next",
+    "C220-selected lexical task model: explicit spawn/await/cancel with non-escaping task handles",
+    "GPC-06 native C11 thrd_create/thrd_join backend with two-spawn-before-first-join parallel shape",
+    "GPC-06 task isolation by copied read-only Int/Bool arguments with no user shared mutable state in the proved subset",
+    "GPC-06 typed-error task transport reusing Outcome<Success,E> from GPC-05",
+    "GPC-06 four-way AST / Semantic IR / CFG / executable equivalence on 20 bounded inputs and 40 compiled runs",
+    "10 negative structured-concurrency boundary fixtures and deliberate spawn-target corruption detection",
+    "C220 post-GPC06 selection uniquely chooses GPC-07 FFI + ABI + explicit layout next",
+    "source-level explicit extern c declarations with named foreign symbols for GPC-07 R1",
+    "direct caller-side requires unsafe enforcement for foreign calls",
+    "exact signed Int to C int64_t by-value ABI manifest with generated 64-bit static assertion",
+    "native foreign-object linking through clang and cc for the finite scalar FFI subset",
+    "cross-toolchain int64_t size/alignment probes on the current target",
+    "GPC-07 native foreign-linked execution on 20 bounded inputs and 40 compiled runs with zero mismatches",
+    "negative FFI boundary rejection for missing unsafe, unsupported ABI/types/ownership/generic extern/attempt/extern-entry",
+    "deliberate external symbol corruption detected by the native linker",
+    "independent CFG/SSA to LLVM IR to wasm32-unknown-unknown lowering for GPC-08",
+    "freestanding WebAssembly module execution with zero host imports on the proved scalar subset",
+    "native C backend versus WebAssembly backend equivalence on 20 bounded source inputs with zero mismatches",
+    "Wasm lowering corruption detection using an independent source-level oracle",
+    "C220-selected verified local SSA optimizer for GPC-09 rather than opaque backend optimization or aggressive global/JIT machinery",
+    "constant propagation/folding and exact Int/Bool algebraic identity rewriting on verified SSA",
+    "dead elimination restricted to unused pure SSA values with opaque runtime/FFI/call boundaries preserved",
+    "GPC-09 source/optimized-CFG/native equivalence on 20 bounded inputs and 40 optimized compiled runs with zero mismatches",
+    "deterministic scalar-work reduction 184 -> 98 and static scalar-op reduction 20 -> 6 with no bounded-case regression",
+    "deliberate optimizer corruption detected by independent source-level oracle",
+    "GPC-09 verified local SSA scalar optimizer with bounded executable equivalence and deterministic work reduction",
+    "GPC-10 explicit heterogeneous domain envelope with capability transfer and read/take ownership transfer",
+    "GPU deterministic scalar reference adapter validated on 12 bounded cases against an independent oracle",
+    "quantum exact finite one-qubit X/H/probability reference contract validated on 8 cases",
+    "linear qubit reference-resource law: no clone, take-only domain transfer, consume-on-basis-measure",
+    "runtime adapter replaceability across two independent GPU adapter implementations on one request envelope",
+    "C220-frozen Production Core R2 roadmap with 8 finite proof gates",
+    "PCR2-01 nominal value records with 1..8 Int|Bool fields and deterministic field-order manifest",
+    "PCR2-01 fixed inline homogeneous Array<Int|Bool,N> with 1<=N<=16",
+    "record construction/field read and fixed-array literal/index through source AST -> Semantic IR -> CFG/SSA -> C11 executable",
+    "runtime checked dynamic fixed-array indexing plus compile-time rejection of constant out-of-bounds indices",
+    "pass-by-value record/fixed-array internal function boundaries with no hidden heap allocation in PCR2-01",
+    "PCR2-01 four-layer equivalence on 20 bounded inputs and 40 native executions across two C toolchains",
+    "PCR2-02A single-owner geometric Vec storage with deterministic allocator/OOM/move/destroy proof",
+    "PCR2-02B zero-allocation shared-read/exclusive-mut borrowed Slice alias law with explicit release invalidation",
+    "PCR2-02C own-language Vec<Int>/Slice<Int>/MutSlice<Int> source syntax lowered through Semantic IR/CFG to native C11",
+    "PCR2-02C four-way AST/Semantic IR/CFG/executable equivalence on 20 bounded cases and 40 native runs with zero mismatches",
+    "source-level borrow conflict rejection for Vec mutation while sliced, owner reads during mut slice, double release and use-after-release",
+    "native dynamic bounds guard and function-local Vec cleanup on the proved subset",
+    "PCR2-03A raw immutable Bytes octet model distinct from Text",
+    "strict UTF-8 validation for Text against an independent bounded decoder",
+    "explicit Text byteLen versus scalarLen distinction",
+    "checked Bytes.byteAt and Text.scalarAt semantics with no ambiguous Text integer index operator",
+    "exact UTF-8 Text -> Bytes round-trip on the proved subset",
+    "PCR2-03B own-language Text literals and Bytes(...) values lowered through Semantic IR/CFG to native C11",
+    "explicit Text byteLen/scalarLen/scalarAt and Bytes byteLen/byteAt source operations with deterministic bounds guards",
+    "strict Text.fromBytes(Bytes) -> Option<Text> validation and exact Text.toBytes round-trip in the executable subset",
+    "PCR2-03 four-layer equivalence on 20 bounded source cases and 40 native executions across two C toolchains with zero mismatches",
+    "PCR2-04C own-language File.openRead/openWrite + readAll/writeAll typed surface",
+    "PCR2-04C automatic lexical File finalization reaches generated native fclose",
+    "PCR2-04 combined resource finalizers + I/O gate PROVED: 5 source scenarios, 10 native executions, zero four-layer mismatches",
+    "PCR2-05A borrowed read iterator semantic law: explicit Option-like next(), shared-borrow mutation exclusion, exhaustion release, 340 oracle traces with zero mismatches",
+    "RECON PCR2-06C deterministic scalar C11 public ABI JSON/headers and opt-in exact-signature baseline compatibility; 21 targeted pytest and finite local C220/C217 replay",
+    "RECON PCR2-06D: cooperating two-process POSIX incremental cache writer exclusion from snapshot read through publication, timeout and post-crash release; finite native C220/C217 evidence",
+    "RECON PCR2-08A: stable rejection of deep parser/JSON and bounded malformed manifest/lock inputs; existing output preserved in both builders.",
+    "RECON PCR2-08A: 20 frozen scalar inputs agree in AST/semantic/CFG, GCC/Clang C11 and actual wasm32 O0/O2 Node; specific optimized __multi3 fallback verified on 96 full-width operand pairs.",
+    "Prime 0.1.0rc1: isolated offline full-source install with manifest checks, installed CLI native GCC/Clang, scalar package cold/warm lockfile, diagnostics/debug map and wasm32 Node execution in separate workspace",
+    "R3-01A finite non-vacuous pure scalar contract sidecar check, maximum 4096 input tuples, checked signed i64 arithmetic, normalized predicate IR, independent restricted interpreter and AST/Semantic IR/CFG agreement; explicit counterexamples.",
+    "R3-01B / R3-02: opt-in finite typed path-plan API, source-bound regeneration and replay, explicit signed Int64 definedness and branch/return/postcondition obligations; per-input checked Semantic IR result comparison.",
+    "Independent finite Int/Bool typed path certificate replay for a trusted plan digest; no general theorem, unbounded proof, or verified source/native translation.",
+    "Per-source finite extensional equivalence over admitted pure acyclic Int/Bool inputs, trusted parser/Python/native toolchain and exact C11 O0 UBSan execution; no general mechanized lowering theorem.",
+    "R3-05A: exact host Boolean cube transforms, Banzhaf, adjacency/Laplacian and deletion-neighbor query, modular tetration and consecutive suffix; native Prime Q4 Hamming distance/Walsh sign. Finite independent-oracle evidence.",
+    "R3-06A: exact host Pauli group with phase, immutable bit masks and full finite BCC representative multiset replay; opt-in GPC10 adapter, additive CLI."
+  ],
+  "not_yet_verified": [
+    "physical GPU/NPU/QPU executable backend equivalence, acceleration and vendor-driver integration",
+    "arbitrary signed-overflow equivalence across backends",
+    "effect polymorphism and higher-order effect rows",
+    "exception/unwind CFG edges",
+    "exception/unwind backend semantics",
+    "external reference-compiler equivalence for canonical take/use-after-move semantics",
+    "flow-sensitive branch joins for ownership",
+    "flow-sensitive effect handlers and catch-path joins",
+    "full implementation of frozen explicit module import/export semantics",
+    "interprocedural mut/take ownership transfer and flow-sensitive ownership joins",
+    "memory SSA and optimizer correctness",
+    "module aliases/re-exports/package discovery and standards-complete module linking",
+    "partial/field moves and closure-capture lifetimes",
+    "recursive/cyclic own-language calls and termination/stack policy",
+    "standalone Void call statements and higher-order/function-value calls",
+    "standards-complete native ABI compatibility",
+    "standards-complete ownership/lifetime semantics for Swift/Rust/C++",
+    "standards-complete parser-contract frontends",
+    "standards-complete source adapters for effect semantics across all supported languages",
+    "standards-complete type semantics: generics/templates, protocols/traits/concepts, full coercion rules, member dispatch",
+    "typed error subtyping/union normalization",
+    "general for/range/iterator lowering beyond local Vec<Int> plus break/continue and early iterator release",
+    "loop termination proof and optimizer loop-transform correctness",
+    "user-defined generic algebraic data types",
+    "recursive algebraic data and recursive layout",
+    "wildcard/or/nested destructuring patterns",
+    "stable external/process ABI for algebraic values",
+    "multiple generic type parameters per function",
+    "user-defined generic constraints/traits and associated types",
+    "higher-rank or higher-kinded generics",
+    "generic process entry ABI",
+    "generic mut/take interprocedural transfer and effect/device-polymorphic generics",
+    "typed error propagation with try/effect polymorphism",
+    "preemptive/cooperative cancellation-token execution semantics for running tasks",
+    "nested task scopes/task groups and task lifecycle across branch joins",
+    "mut/take ownership transfer across task boundaries and synchronized shared mutable state",
+    "generic async functions and async effect polymorphism",
+    "FFI pointers/borrowed references and ownership transfer across the C boundary",
+    "C-compatible aggregate/record/union layout and cross-target aggregate ABI guarantees",
+    "FFI callbacks/function pointers and varargs",
+    "automatic C header ingestion/bindgen",
+    "async/typed-error propagation across foreign ABI boundaries",
+    "WASI/browser host API contracts and WebAssembly host imports",
+    "WebAssembly runtime layout for ADTs/typed errors and structured concurrency",
+    "general public WebAssembly ABI beyond Int(...Int)->Int",
+    "advanced/global optimizer transforms: inlining, CSE, LICM, vectorization, alias analysis, PGO/JIT",
+    "target-specific wall-clock performance guarantees and optimized Wasm runtime-helper policy",
+    "owned dynamic collections, slices/borrowed views and allocator/OOM semantics",
+    "record field mutation/projection borrowing and nested aggregate fields",
+    "generic records and general aggregate FFI ABI/layout",
+    "Unicode normalization and grapheme-cluster segmentation",
+    "unbounded/dynamic Text/Bytes storage, mutation, concatenation, formatting and search",
+    "Text/Bytes WebAssembly ABI/backend equivalence",
+    "Independent Windows/macOS native platform execution, arbitrary-input fuzz completeness/resource bounds and general optimized Wasm runtime-helper support.",
+    "Author-side RC1 installation; public publication/independent provenance; Windows/macOS installer and execution; other Python versions; clean OS/VM setup.",
+    "general pre/postcondition surface syntax and unbounded verification",
+    "general verification-condition generation, unrestricted proof theory and formal kernel soundness theorem",
+    "universal mechanized lowering theorem; full native/optimized/Wasm semantic preservation",
+    "manuscript-specific math libraries and native quantum bindings; finite host symbolic BCC integration completed",
+    "REV49: original PDFs recovered; coprime decimal tetration host formulas and thresholds validated (2418 valuations, 603 thresholds, 11 baseline tests). R3-05B remains OPEN for cube and remaining tetration scope.",
+    "Original full JW Hamiltonian, physical QPU, physical face list, original 50000 random product replay and general native quantum API."
+  ],
+  "compiler_grade_claim": "PROVED for the explicitly declared finite contracts through executable backend semantics; standards-complete language implementations are not claimed.",
+  "next_primary_task": "Author acceptance on target machine, licensing, trusted signature and publication for frozen REV88 local candidate; fix reproduced defects only.",
+  "design_constraints": [
+    "Do not design the final language syntax before the semantic core is strong enough to test it.",
+    "Do not call heuristic keyword or regex recognition compiler-grade understanding.",
+    "LLM may propose hypotheses but deterministic tools must validate compiler-semantic claims.",
+    "Human-facing simplicity must not erase required internal compiler layers.",
+    "Future hardware support belongs behind capabilities and backend contracts, not hard-coded surface syntax.",
+    "LANGUAGE_SEMANTIC_CONTRACT_R1 is frozen before final surface syntax; syntax may only encode these laws or explicitly supersede the contract in a later canon revision.",
+    "C220 design ranking is bounded to explicit candidate universes and rubric mapping; it must never be described as proof of a globally optimal language.",
+    "The 10/10 counter denotes the first compilable own-language MVP only; it must never be presented as completion of the full production language. Any later readiness percentage requires a separately defined deterministic gate set.",
+    "Primitive surface growth must be justified by C220 against simplicity/understandability/speed/universality; prefer desugaring over duplicate semantics.",
+    "Do not add `for` before iterator/generic semantics are frozen; GPC-02 has one primitive loop: while.",
+    "Option<T> remains a closed algebraic sum, never a null/sentinel mode; new absence semantics require a canonical superseding decision."
+  ],
+  "save_protocol": "At the end of every meaningful work session, increment canon_revision, append decisions/claims instead of rewriting history, update blockers and current state, regenerate hashes, run canon audit, and package the entire lab plus canon.",
+  "semantic_compiler_claim": "PROVED on declared finite semantic subsets through verified CFG/SSA and executable C11 backend equivalence.",
+  "readiness_counter": {
+    "policy": "Binary proof gates; a gate counts only when deterministic evidence is PROVED/VALID for an explicit finite contract.",
+    "analyzer_core": {
+      "completed": 7,
+      "total": 7,
+      "percent": 100.0,
+      "remaining": []
+    },
+    "first_compilable_language_mvp": {
+      "completed": 10,
+      "total": 10,
+      "percent": 100.0,
+      "remaining": []
+    },
+    "post_mvp_language": {
+      "name": "General-Purpose Core R1",
+      "completed": 10,
+      "total": 10,
+      "percent": 100.0,
+      "policy": "Analyzer-defined deterministic gates. This counter measures the declared General-Purpose Core R1 roadmap, not full production completeness.",
+      "completed_gates": [
+        "GPC-01 typed calls + multi-function + explicit modules",
+        "GPC-02 while loops + lexical block lifetimes + loop-header SSA phi",
+        "GPC-03 closed algebraic data + Option<T> + exhaustive match",
+        "GPC-04 constrained generic functions + argument inference + monomorphization",
+        "GPC-05 typed errors + explicit attempt/outcome handling + lexical cleanup schedule",
+        "GPC-06 structured concurrency + native C11 tasks + isolated copied arguments",
+        "GPC-07 explicit C FFI + exact Int/int64_t scalar ABI + unsafe capability boundary",
+        "GPC-08 independent freestanding WebAssembly backend",
+        "GPC-09 verified SSA optimizer + deterministic performance/work proofs",
+        "GPC-10 unified explicit heterogeneous runtime contract + GPU/quantum reference adapters"
+      ],
+      "remaining": []
+    },
+    "production_core_r2": {
+      "name": "Production Core R2",
+      "completed": 8,
+      "total": 8,
+      "percent": 100.0,
+      "policy": "Analyzer-defined finite proof gates frozen in Revision 21. Completion means all declared R2 production-foundation gates are PROVED, not that language evolution is finished.",
+      "completed_gates": [
+        "PCR2-01 value records + fixed inline arrays",
+        "PCR2-02 Vec + borrowed slices + allocator/OOM",
+        "PCR2-03 UTF-8 Text + Bytes + strict validation",
+        "PCR2-04 deterministic resource finalizers + typed File I/O",
+        "PCR2-05 iterators + for + collection algorithms",
+        "PCR2-06 finite local deterministic package graph + object cache + ABI + guarded toolchain and lockfile",
+        "PCR2-07 finite structured diagnostics + function/CFG-block C11 debug map and tooling",
+        "PCR2-08 finite native/Wasm compatibility + bounded hardening/fuzzing"
+      ],
+      "remaining": []
+    },
+    "verified_core_r3": {
+      "name": "Verified Core R3",
+      "completed": 6,
+      "total": 6,
+      "percent": 100,
+      "proved_subgates": [
+        "R3-01A",
+        "R3-01B",
+        "R3-02A",
+        "R3-03A",
+        "R3-04A",
+        "R3-05A",
+        "R3-06A",
+        "R3-05B"
+      ],
+      "remaining": [],
+      "proved_gates": [
+        "R3-01",
+        "R3-02",
+        "R3-03",
+        "R3-04",
+        "R3-06",
+        "R3-05"
+      ]
+    }
+  },
+  "language_semantic_contract": {
+    "name": "LANGUAGE_SEMANTIC_CONTRACT_R1",
+    "status": "PROVED",
+    "surface_syntax": "R1 subset frozen separately by OWN_LANGUAGE_FRONTEND_CONTRACT_R1; Revision-8 semantic file remains historical UNFROZEN marker",
+    "law_count": 18,
+    "design_groups": 8,
+    "c220_selection": "8/8 unique bounded survivors",
+    "claim_scope": "internal consistency and project-constraint fit; no global optimum claim"
+  },
+  "own_language_frontend": {
+    "name": "OWN_LANGUAGE_FRONTEND_R1",
+    "status": "PROVED",
+    "design_groups": 5,
+    "syntax": "braces; newline + optional semicolon; immutable-by-default binding; mut/take prefixes; with/requires/on clauses",
+    "execution_equivalence_cases": 8,
+    "claim_scope": "base R1 lexer/parser plus GPC-01 calls/modules, GPC-02 while/block lifetimes and GPC-03 type/match syntax; constrained generics and later gates remain separate proofs"
+  },
+  "own_language_end_to_end": {
+    "name": "OWN_LANGUAGE_END_TO_END_R1",
+    "status": "PROVED",
+    "scope": "single-function pure synchronous host-CPU Int/Bool/Void programs over the verified acyclic arithmetic/branch subset",
+    "source_input_cases": 20,
+    "compiled_executions": 40,
+    "host_toolchains": 2,
+    "mismatches": 0,
+    "claim_boundary": "base MVP remains historical; GPC-01/02/03 separately extend the linked executable proof through calls/modules, loops/lifetimes and tagged algebraic data/match"
+  },
+  "general_purpose_core": {
+    "name": "GENERAL_PURPOSE_CORE_R1",
+    "status": "PROVED",
+    "completed_gates": [
+      "GPC-01",
+      "GPC-02",
+      "GPC-03",
+      "GPC-04",
+      "GPC-05",
+      "GPC-06",
+      "GPC-07",
+      "GPC-08",
+      "GPC-09",
+      "GPC-10"
+    ],
+    "counter": "10/10 = 100%",
+    "gpc07": {
+      "contract": "GPC07_FFI_ABI_LAYOUT_CONTRACT_R1",
+      "status": "PROVED",
+      "model": "explicit extern c declarations; exact Int/int64_t by-value scalar ABI; direct caller requires unsafe; native external-object linking",
+      "source_input_cases": 20,
+      "compiled_executions": 40,
+      "mismatches": 0,
+      "layout_evidence": "clang and cc both report int64_t size=8 and alignment=8 on the current target",
+      "boundary": "no pointers, aggregates, callbacks, varargs, header import, ownership transfer or cross-target aggregate ABI claim"
+    },
+    "next_gate": "PCR2-02 slices + dynamic collections + allocator",
+    "next_selection": "H_SLICES_DYNAMIC_COLLECTIONS_ALLOCATOR",
+    "gpc08": {
+      "contract": "GPC08_PORTABLE_WASM_BACKEND_CONTRACT_R1",
+      "status": "PROVED",
+      "model": "independent CFG/SSA -> LLVM IR -> freestanding wasm32-unknown-unknown; no host imports",
+      "source_input_cases": 20,
+      "wasm_executions": 20,
+      "native_cross_backend_executions": 20,
+      "mismatches": 0,
+      "boundary": "Int(...Int)->Int export; internal Bool; no WASI/FFI/threads/ADT error runtime/general Wasm ABI; optimizer proof deferred to GPC-09"
+    },
+    "gpc09": {
+      "contract": "GPC09_OPTIMIZER_PERFORMANCE_PROOFS_R1",
+      "status": "PROVED",
+      "model": "verified local SSA constant folding/propagation + safe scalar identities + dead pure SSA elimination; opaque boundaries preserved",
+      "source_input_cases": 20,
+      "optimized_native_executions": 40,
+      "mismatches": 0,
+      "static_scalar_ops": "20 -> 6",
+      "dynamic_scalar_work": "184 -> 98",
+      "boundary": "no universal wall-clock claim; no inlining/CSE/LICM/vectorization/alias analysis/PGO/JIT or unsafe overflow rewrites"
+    },
+    "gpc10": {
+      "contract": "GPC10_HETEROGENEOUS_RUNTIME_CONTRACT_R1",
+      "status": "PROVED",
+      "model": "one explicit domain/capability/ownership/effect envelope with replaceable GPU/quantum adapters",
+      "gpu_cases": 12,
+      "quantum_cases": 8,
+      "mismatches": 0,
+      "boundary": "contract/reference adapters only; no physical GPU/QPU equivalence, acceleration, vendor driver, multi-qubit/noise or NPU claim"
+    }
+  },
+  "production_core_r2": {
+    "name": "PRODUCTION_CORE_R2",
+    "status": "COMPLETE",
+    "completed_gates": [
+      "PCR2-01",
+      "PCR2-02",
+      "PCR2-03",
+      "PCR2-04",
+      "PCR2-05",
+      "PCR2-06",
+      "PCR2-07",
+      "PCR2-08"
+    ],
+    "counter": "8/8 = 100%",
+    "roadmap": "PRODUCTION_CORE_R2_ROADMAP_R1.json",
+    "selection": "H_R2_BALANCED_VALUE_FIRST_8",
+    "pcr2_01": {
+      "contract": "PCR2-01_VALUE_RECORDS_FIXED_ARRAYS_R1",
+      "status": "PROVED",
+      "model": "nominal value records + fixed inline checked arrays; no hidden heap",
+      "source_input_cases": 20,
+      "compiled_executions": 40,
+      "mismatches": 0,
+      "boundary": "records 1..8 Int|Bool fields; Array<Int|Bool,N>, 1<=N<=16; no aggregate mutation, nested aggregates, generic records, heap collections or aggregate FFI ABI"
+    },
+    "next_gate": null,
+    "next_selection": "RC1_AUTHOR_ACCEPTANCE_AND_PUBLICATION",
+    "pcr2_02": {
+      "contract": "PCR2-02A/B/C combined dynamic collections gate",
+      "status": "PROVED",
+      "model": "single-owner Vec<Int> + shared-read/exclusive-mut borrowed slices + explicit release + checked native C11 source/backend path",
+      "source_input_cases": 20,
+      "compiled_executions": 40,
+      "mismatches": 0,
+      "boundary": "function-local Int collections only; no collection signature ownership transfer, nested-control-flow borrow proof, general T, or Wasm collection backend"
+    },
+    "pcr2_03": {
+      "contract": "PCR2-03A + PCR2-03B combined UTF-8 text/bytes gate",
+      "status": "PROVED",
+      "proved_subgates": [
+        "PCR2-03A",
+        "PCR2-03B"
+      ],
+      "model": "raw immutable Bytes is distinct from validated UTF-8 Text; explicit byte/scalar operations; source Text literals/Bytes constructor; strict Text.fromBytes -> Option<Text>; exact toBytes",
+      "source_input_cases": 20,
+      "compiled_executions": 40,
+      "mismatches": 0,
+      "boundary": "finite backend uses <=64-byte inline values; no normalization, grapheme segmentation, mutation/concat/formatting/search/I/O or general Text/Bytes Wasm ABI claim"
+    },
+    "pcr2_04": {
+      "status": "PROVED",
+      "proved_subgates": [
+        "PCR2-04A",
+        "PCR2-04B",
+        "PCR2-04C"
+      ],
+      "model": "single-owner lexical resource finalization + explicit filesystem capability/io/throw:FileError + source File open/read/write outcomes + automatic native fclose",
+      "source_scenarios": 5,
+      "compiled_executions": 10,
+      "mismatches": 0,
+      "negative_cases": 8,
+      "boundary": "function-local File only; no directories/seek/streaming/sockets/async I/O/cross-function File transfer/Wasm filesystem/path portability"
+    },
+    "pcr2_05": {
+      "status": "PROVED",
+      "proved_subgates": [
+        "PCR2-05A",
+        "PCR2-05B-RECON",
+        "PCR2-05C-RECON"
+      ],
+      "model": "Manual borrowed read iterator (REV30); reconstructed for and sum()/count() sugar all use identical Option.next/release law",
+      "compiled_executions_pcr2_05c": 18,
+      "negative_cases_pcr2_05c": 3,
+      "mismatches": 0,
+      "boundary": "Local named Vec<Int>; sum()/count() only complete RHS of decl/assignment/return, no overflow proof; no break/continue/early return inside for, generic iterators, or Wasm guarantee. Original REV31/32 not recovered."
+    },
+    "pcr2_06": {
+      "status": "PROVED",
+      "proved_subgates": [
+        "PCR2-06A-RECON",
+        "PCR2-06B-RECON",
+        "PCR2-06C-RECON",
+        "PCR2-06D-RECON",
+        "PCR2-06E-RECON",
+        "PCR2-06F-RECON"
+      ],
+      "boundary": "Finite local trusted package graph, scalar C11 modules/ABI, POSIX cooperating cache writer lock, opt-in exact native compiler pin plus manifest/sources/backend package lock; not hermetic, general ABI, cross-platform or signed provenance."
+    },
+    "pcr2_07": {
+      "status": "PROVED",
+      "proved_subgates": [
+        "PCR2-07A-RECON",
+        "PCR2-07B-RECON"
+      ],
+      "boundary": "Finite stable codes/JSON diagnostics with exact known token spans and bounded function/CFG-block unoptimized C11 map+SHA-256. No comprehensive semantic source locations, native DWARF/PDB, IDE/LSP, optimized/Wasm mapping, or universal debugging guarantee."
+    },
+    "in_progress": {
+      "gate": null,
+      "proved_subgates": [
+        "PCR2-08A-RECON"
+      ],
+      "remaining_subgates": []
+    },
+    "pcr2_08": {
+      "status": "PROVED",
+      "proved_subgates": [
+        "PCR2-08A-RECON"
+      ],
+      "contract": "PCR2_08A_BOUNDED_COMPATIBILITY_HARDENING_RECOVERY_CONTRACT_R1.json",
+      "metrics": {
+        "source_fuzz_cases": 166,
+        "source_fuzz_seed": 22008,
+        "source_cases_accepted": 5,
+        "malformed_package_rejections": 36,
+        "scalar_source_input_cases": 20,
+        "native_executions": 40,
+        "wasm_executions": 40,
+        "multi3_oracle_cases": 96,
+        "multi3_limb_executions": 192,
+        "mismatches": 0,
+        "targeted_pytest_passed": 20
+      },
+      "boundary": "Linux x86_64 GCC 14.2 and Clang 17 native C11, freestanding wasm32-unknown-unknown Clang 17 O0/O2 in Node 22.16, frozen scalar fixtures only; bounded seeded malformed-source/JSON tests and specific __multi3 helper. No Windows/macOS, unrestricted fuzz proof, arbitrary resource limits, full Wasm language, all optimized runtime helpers, or commercial-release claim."
+    }
+  },
+  "known_gaps": [
+    "R2 finite gate completion is not unrestricted production readiness. Windows/macOS, full Wasm and distribution usability remain outside proof scope.",
+    "RC1 installed smoke verified in fresh venv on existing Linux, not fresh OS/VM; public release and licensing remain open. No signed distribution or timestamp claim.",
+    "R3-04 verifies finite concrete compilations; general lowering-rule proof and verified parser/toolchain remain open.",
+    "R3-05A is a standard baseline only, not a reconstruction of Hinkulov-specific formulas; full native mathematical API remains open.",
+    "R3-06 host symbolic class certificate is finite; no original full JW replay or native/hardware quantum backend."
+  ],
+  "completed_in_latest_session": [
+    "RECON REV48: R3-06A and parent R3-06 PROVED for exact host Pauli algebra and fixed BCC abstract class replay, 1,003,104 checks, exact operator multiset agreement, 4,352 matrix pairs, 80 adjoints, C220/C217 9/9; 17 targeted pytest PASS. R3-05B remains blocked on original math manuscripts. R3 5/6 finite; development 0.1.0rc2.dev6; no public publication.",
+    "REV51: bounded decimal nonunit and coprime radix host operations; 948 decimal valuation comparisons, 16 targeted tests. R3-05B remains OPEN pending stronger independent radix oracle and final parent review.",
+    "REV76: recover uploaded multiple-argument implementation, repair nested unary wrappers, 46 targeted collection/ownership tests pass; original working snapshot full run 380 passed, 2 manifest-related failures. Exact final full-suite replay not claimed.",
+    "REV76 post-canonicalization: 4 canonical and clean-install tests passed; C217 canonical audit 5/5 PROVED.",
+    "REV77: 49 targeted tests passed; scalar Int/Bool collection-call prefixes, nested local calls, Int64 failure equivalence across linked and standalone evaluators, two CLI apps. Exact archive full regression evidence external.",
+    "REV78: implement scalar collection comparison contexts and Int64 parameter validation, 43 targeted + 17 adjacent tests; preserve exact REV77 full regression evidence and unresolved task ledger.",
+    "REV80: ordered local scalar mutation/read operands, computed indices, supported local method arguments, scalar type inference; 105 targeted tests and CLI inventory application.",
+    "REV81: bounded internal read/mut Vec<Int> parameter calls, alias/borrow checks and C11 mutable header writeback; 138 targeted tests, CLI and sanitizer evidence.",
+    "REV82: bounded Vec<Int> take transfer, move checks, native finalization; 128 targeted tests including 33 new cases, CLI 6/6 and ASan/UBSan normal/optimized.",
+    "REV83: bounded post-take reinitialization, stable owner slot, scalar assignment; 122 targeted/adjacent tests including 25 new, CLI 6/6, ASan/UBSan.",
+    "REV84: bounded owned Vec returns and result inference/reinit; 157 targeted tests including 23 new, CLI 6/6, ASan/UBSan.",
+    "REV85: bounded live Vec replacement and nested sole fresh take argument; 110 targeted tests including 26 new, CLI 6/6, ASan/UBSan.",
+    "REV86: multiple independent fresh take arguments and direct composed scalar arguments; 178 targeted/adjacent tests, 24 new, CLI and ASan/UBSan 12/12.",
+    "REV87: freeze bounded release scope, reject CLI output alias collisions before dispatch, retain exact REV86 603/603 evidence and add installed multi-module warehouse example.",
+    "REV88: reject aliased explicit build outputs and input/output overlap in CLI, six build APIs, valid package graphs and package lock creation; protect generated ABI members. Working targeted checks 44/44."
+  ],
+  "readiness": {},
+  "compiler_state": {
+    "pcr2_04": {
+      "status": "PROVED",
+      "proved_subgates": [
+        "PCR2-04A",
+        "PCR2-04B",
+        "PCR2-04C"
+      ],
+      "model": "single-owner lexical resource finalization + explicit filesystem capability/io/throw:FileError + source File open/read/write outcomes + automatic native fclose",
+      "source_scenarios": 5,
+      "compiled_executions": 10,
+      "mismatches": 0,
+      "negative_cases": 8,
+      "boundary": "function-local File only; no directories/seek/streaming/sockets/async I/O/cross-function File transfer/Wasm filesystem/path portability"
+    }
+  },
+  "recovery_provenance": {
+    "is_reconstruction": true,
+    "original_revision_31_available": false,
+    "verified_base_zip": "COMPILER_LAB_CANON_REV30_LOCAL.zip",
+    "verified_base_sha256": "63283116ffe01addd0395b2804b4c8873a5d4b72fb6642c9b920101375cf79f1",
+    "name": "RECON_REV48_FROM_VERIFIED_REV47",
+    "not_identical_to_historical_REV31": true,
+    "missing_original_revisions": [
+      "REV31",
+      "REV32",
+      "REV33",
+      "REV34",
+      "REV35",
+      "REV36",
+      "REV37",
+      "REV38",
+      "REV39"
+    ],
+    "not_identical_to_historical_REV32": true,
+    "not_identical_to_historical_REV33": true,
+    "source_reconstruction_previous_zip": "PRIME_0.1.0rc2.dev5_RECON_REV47_SOURCE.zip",
+    "not_identical_to_historical_REV34": true,
+    "verified_recon_rev33_sha256": "ef5769fc896fd43aeb790fa9a3e1ff2e023991bf983e396b27d82e44bc86250e",
+    "verified_recon_rev34_sha256": "a660b5cd12a737def9c7da2cdf8a6636d032f2b33c6310da1310f98e89f6b2ca",
+    "not_identical_to_historical_REV35": true,
+    "verified_recon_rev35_sha256": "c689bd2fe35e1d438a037ae146ac859cb71845d4ada58f87af621b61c50dd35b",
+    "not_identical_to_historical_REV36": true,
+    "not_identical_to_historical_REV37": true,
+    "verified_recon_rev36_sha256": "b85fd65efb030d293535ffffe1ab097b7e1c2d3ec0361cabab572717ab59133c",
+    "verified_recon_rev37_sha256": "ae68ab4cb8cec1e95c5f14c8ef050df1ebe4d8573dcc897b70f3e608a5904cd2",
+    "not_identical_to_historical_REV38": true,
+    "verified_recon_rev40_sha256": "c88596d27b0a0e875e48c67766a3132821e164af8b9136d508e0c3d86f93e2c4",
+    "verified_recon_rev41_sha256": "63ebc36d57969be9bd0a9ebbbab5c28987f493782c728dea209fc3c254bfb7fd",
+    "verified_recon_rev42_sha256": "256f613094d1816aa1cf8c6991c60ee860b30598e61d4b4db4291f42417ec187",
+    "verified_recon_rev43_sha256": "7f17db8961928300c83694545661c2786656c1672d1fbbe62a7b9e5e581c7cff",
+    "verified_recon_rev44_sha256": "fe8395866a1908a5be63c1ea1cba61753a80d317824f09c279a88c641715f2f9",
+    "verified_recon_rev45_sha256": "9551c99ce92ca89df269122a4630d87a4c0228dfd11513ea824a94e4ef694059",
+    "verified_recon_rev46_sha256": "61c9b492990ac1e85a44cacdc8bd148006c05da89a6b1df990dbdf261faf2b4d",
+    "verified_recon_rev47_sha256": "8a0a97d6f14f01cd9421472a8a2d83c39fb4278ad5946e5e5a15a02fcc4179c9"
+  },
+  "release_candidate": {
+    "version": "0.1.0rc1",
+    "status": "PROVED",
+    "contract": "RELEASE_RC1_CLEAN_INSTALL_CONTRACT_R1.md",
+    "evidence": [
+      "install_prime.py",
+      "prime.py",
+      "release_rc1_validation.py",
+      "tests/test_release_rc1.py",
+      "RELEASE_RC1_RU.md",
+      "RELEASE_RC1_CLEAN_INSTALL_CONTRACT_R1.md",
+      "examples/release_rc1_clean_install_evidence_r1.json"
+    ],
+    "environment": {
+      "os": "Linux",
+      "architecture": "x86_64",
+      "python": "3.13.5",
+      "cc": "cc (Debian 14.2.0-19) 14.2.0",
+      "clang": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+      "node": "v22.16.0"
+    },
+    "scope": "finite local clean-venv acceptance, Linux x86_64 only; not public release",
+    "public_release": "NOT_PUBLISHED",
+    "license": "AUTHOR_DECISION_REQUIRED"
+  },
+  "development_release": {
+    "version": "0.1.0rc3.dev37",
+    "launcher_version": "Prime 0.1.0rc3.dev37 (RECON REV90)",
+    "status": "LOCAL_AUDIT_CANDIDATE",
+    "baseline": "PRIME_0.1.0rc1_RECON_REV42_SOURCE.zip",
+    "baseline_sha256": "256f613094d1816aa1cf8c6991c60ee860b30598e61d4b4db4291f42417ec187",
+    "contract": "RELEASE_REV90_RU.md",
+    "comparison": "PRIME_TECHNICAL_POSITION_2026-12-19.md",
+    "release_evidence": "REV90_RELEASE_STATUS.md",
+    "prior_exact_regression": "examples/rev86_exact_archive/REV86_VALIDATION.json"
+  },
+  "known_limits": [
+    "See REV78_RECOVERY_AUDIT.md and the preserved not_yet_verified and known_gaps lists. Historical entries are not proof of current absence or presence; do not mark as closed without implementation and evidence.",
+    "REV79_RELEASE_STATUS.md records current expression coverage and remaining limits; historical REV78 remaining lists are retained as history.",
+    "REV80_RELEASE_STATUS.md records current scalar mutation/read ordering and local method coverage; interprocedural ownership and full exact regression remain open.",
+    "REV81_RELEASE_STATUS.md records bounded read/mut Vec<Int> call ABI; take and general effects remain open.",
+    "REV85_RELEASE_STATUS.md supersedes earlier live replacement/sole fresh take restrictions within its bounded scope.",
+    "REV86_RELEASE_STATUS.md supersedes prior sole-fresh-argument limit in its bounded scope.",
+    "REV87: bounded release scope in RELEASE_REV87_RU.md; CLI alias guard does not change Python APIs or cover input/output overlap.",
+    "REV88 supersedes REV87 explicit output-only guard; preflight limits in REV88_RELEASE_STATUS.md."
+  ],
+  "rev56_complexity": {
+    "status": "PARTIAL",
+    "evidence": "examples/rev56_complexity.json",
+    "remaining": "Finite resource review completed in REV57; no universal bound"
+  },
+  "rev57_resource": {
+    "status": "PROVED",
+    "evidence": "examples/rev57_resource.json",
+    "scope": "finite resource boundary contract; no universal runtime or memory bound"
+  },
+  "rev58_translation_replay": {
+    "status": "PARTIAL",
+    "evidence": "examples/rev58_translation_replay.json",
+    "scope": "Finite replay; binary identity added in REV59; publisher authentication pending"
+  },
+  "rev59_binary_identity": {
+    "status": "PROVED",
+    "evidence": "examples/rev59_binary.json",
+    "scope": "finite local binary identity; publisher authentication pending"
+  },
+  "rev60_release_signature": {
+    "status": "PROVED",
+    "scope": "finite disposable-key checks",
+    "publisher_signature": "PENDING",
+    "evidence": "examples/rev60_release.json"
+  },
+  "rev61_release_metadata": {
+    "status": "PROVED",
+    "scope": "Synchronize launcher and canonical release metadata; preserve historical evidence",
+    "evidence": "examples/rev61_regression.json"
+  },
+  "rev63_cache": {
+    "status": "PROVED",
+    "scope": "Finite opt-in fresh whole-program and incremental publication, candidate comparison and partial R2 toolchain observation; no hermetic build or concurrent drift guarantee",
+    "evidence": "examples/rev63_profile_validation.json",
+    "targeted_tests": 26
+  },
+  "rev64_verified_install": {
+    "status": "PROVED",
+    "scope": "Finite Linux signed installation, bounded extraction and cooperating trusted persistent state; no external state restoration protection or universal resource bound",
+    "targeted_tests": 20,
+    "evidence": "examples/rev64_install_validation.json"
+  },
+  "rev65_reference": {
+    "status": "PARTIAL",
+    "scope": "Finite reference failure handling; full regression not evidenced",
+    "evidence": "examples/rev65_test_reports"
+  },
+  "rev66_input": {
+    "status": "PROVED",
+    "scope": "finite process ABI input matrix",
+    "evidence": "examples/rev66_input.xml"
+  },
+  "rev67_arithmetic": {
+    "status": "PARTIAL",
+    "scope": "C11 add/sub/mul guards only; Python/WASM/literals/SSA pending",
+    "evidence": "examples/rev67_overflow.xml"
+  },
+  "rev68_literals": {
+    "status": "PARTIAL",
+    "scope": "Native literal bounds and LLVM literal emitter; WASM arithmetic and Python semantics pending",
+    "evidence": "examples/rev68_literals.xml"
+  },
+  "rev69_wasm": {
+    "status": "PARTIAL",
+    "scope": "WASM checked add/sub/mul and exact Int64 runner arguments; Python arithmetic pending",
+    "evidence": "examples/rev69_wasm.xml"
+  },
+  "rev70_phi": {
+    "status": "TARGETED_PASS",
+    "evidence": [
+      "examples/rev70_phi.xml",
+      "examples/rev70_loops.xml"
+    ]
+  },
+  "rev71_io": {
+    "status": "TARGETED_PASS",
+    "evidence": "examples/rev71_io.xml"
+  },
+  "rev72_symbols": {
+    "status": "PARTIAL",
+    "evidence": "examples/rev72_symbols.xml"
+  },
+  "rev73_types": {
+    "status": "TARGETED_PASS",
+    "evidence": "examples/rev73_final.xml"
+  },
+  "rev74_memory": {
+    "status": "PARTIAL",
+    "scope": "Targeted memory and borrow regression; full regression pending",
+    "evidence": [
+      "examples/rev74_integrity_regression.xml",
+      "examples/rev74_canon_regression.xml",
+      "examples/rev74_execution_regression.xml"
+    ]
+  },
+  "rev75_collections": {
+    "status": "PARTIAL",
+    "scope": "Arithmetic and single argument calls; multiple arguments and effect ordering not verified"
+  },
+  "rev76_collections": {
+    "status": "PARTIAL",
+    "scope": "Multiple arguments with integer literal/variable/arithmetic/local sum/count prefix; nested single-argument wrappers preserve outer result types. No generalized effectful call ordering or arbitrary expression contexts claimed.",
+    "evidence": [
+      "tests/test_rev76_multi_arguments.py",
+      "examples/rev76_targeted_regression.xml",
+      "REV76_RELEASE_STATUS.md",
+      "examples/rev76_release_regression.xml"
+    ]
+  },
+  "rev77_release": {
+    "status": "PARTIAL",
+    "scope": "bounded pure scalar argument order and signed Int64 arithmetic trap parity; CLI apps and negative borrow evidence",
+    "evidence": [
+      "tests/test_rev77_release_apps.py",
+      "examples/rev77_targeted_regression.xml",
+      "examples/rev77_apps/cli_evidence.json",
+      "REV77_RELEASE_STATUS.md"
+    ],
+    "full_regression": "395/395 on exact REV77 archive; verified archived report and archive digest, see examples/rev77_exact_archive_validation.json",
+    "remaining": [
+      "general effectful and affine arguments",
+      "author acceptance",
+      "licensing and production signing"
+    ]
+  },
+  "rev78_recovery": {
+    "status": "PARTIAL",
+    "fixed": [
+      "collection comparisons in if, declarations, assignments, returns and known scalar call arguments",
+      "Int64 parameter validation in six executable reference evaluators"
+    ],
+    "evidence": [
+      "tests/test_rev78_recovered_boundaries.py",
+      "examples/rev78_targeted.xml",
+      "examples/rev78_extra.xml",
+      "REV78_RECOVERY_AUDIT.md"
+    ],
+    "remaining": [
+      "while conditions",
+      "general effectful/imported/generic and affine argument evaluation",
+      "fresh analyzer-core root replay",
+      "full exact REV78 regression",
+      "author acceptance, licensing, production signing",
+      "historical missing work not represented by available archives"
+    ]
+  },
+  "rev79_recovery": {
+    "status": "PARTIAL",
+    "fixed": [
+      "collection-dependent while re-evaluation and lexical cleanup",
+      "nested scalar arithmetic, imported and inferable scalar generic calls",
+      "scalar arguments under attempt/spawn and match",
+      "fresh finite analyzer root PROVED"
+    ],
+    "evidence": [
+      "REV79_RELEASE_STATUS.md",
+      "tests/test_rev79_expression_contexts.py",
+      "examples/rev79_targeted.xml",
+      "examples/rev79_analyzer_core.json",
+      "examples/rev79_apps/cli_evidence.json"
+    ],
+    "remaining": [
+      "general effectful and affine arguments",
+      "generic template body expansion and unrestricted aggregate contexts",
+      "full exact final regression",
+      "author acceptance, licensing, production signing",
+      "historical missing work not represented by available archives"
+    ]
+  },
+  "rev80_recovery": {
+    "status": "PARTIAL",
+    "fixed": [
+      "scalar-producing local Vec.pop/len and slice/Bytes/Text reads in reduction arguments",
+      "computed indices and supported local method scalar operands",
+      "ordered local mutation and read, preserving borrow checks"
+    ],
+    "evidence": [
+      "REV80_RELEASE_STATUS.md",
+      "tests/test_rev80_scalar_effect_order.py",
+      "examples/rev80_targeted.xml",
+      "examples/rev80_apps/inventory.prime",
+      "examples/rev80_apps/cli_evidence.json"
+    ],
+    "remaining": [
+      "general interprocedural mut/take and affine transfer",
+      "arbitrary effectful call arguments and unrestricted aggregate contexts",
+      "generic template body expansion",
+      "full exact final regression",
+      "author acceptance, licensing, production signing and publication",
+      "historical missing work not represented by available archives"
+    ]
+  },
+  "rev81_recovery": {
+    "status": "PARTIAL",
+    "fixed": [
+      "read/mut named Vec<Int> internal CPU calls with scalar returns",
+      "exclusive borrow and alias diagnostics",
+      "native mutable header writeback including realloc and nested forwarding"
+    ],
+    "evidence": [
+      "REV81_RELEASE_STATUS.md",
+      "tests/test_rev81_vec_borrow_calls.py",
+      "examples/rev81_targeted.xml",
+      "examples/rev81_apps/warehouse.prime",
+      "examples/rev81_apps/cli_evidence.json"
+    ],
+    "remaining": [
+      "take/move state and cleanup; collection returns, Slice/File and aggregate ownership transfer",
+      "arbitrary effectful arguments and generic ownership composition",
+      "full exact final regression",
+      "author acceptance, licensing, production signing and publication",
+      "historical missing work not represented by available archives"
+    ]
+  },
+  "rev82_recovery": {
+    "status": "PARTIAL",
+    "fixed": [
+      "bounded internal take Vec<Int> with named owned argument",
+      "use-after-move and alias/borrow diagnostics; conservative branch joins and outer loop rejection",
+      "C11 ownership transfer, header invalidation and normal return finalization"
+    ],
+    "evidence": [
+      "REV82_RELEASE_STATUS.md",
+      "tests/test_rev82_vec_take_calls.py",
+      "examples/rev82_targeted.xml",
+      "examples/rev82_apps/batch.prime",
+      "examples/rev82_apps/cli_evidence.json"
+    ],
+    "remaining": [
+      "general move/reinit, arbitrary nested take and outer-loop transfer, collection returns, Slice/File and aggregate ownership transfer",
+      "arbitrary effectful arguments and generic ownership composition",
+      "full exact final regression",
+      "author acceptance, licensing, production signing and publication",
+      "historical missing work not represented by available archives"
+    ]
+  },
+  "rev83_recovery": {
+    "status": "PARTIAL",
+    "fixed": [
+      "bounded fresh Vec<Int> constructor reinitialization of mutable moved or possibly moved owned local",
+      "stable owner slot across branches and loops with restored move state",
+      "direct scalar assignment from take call"
+    ],
+    "evidence": [
+      "REV83_RELEASE_STATUS.md",
+      "tests/test_rev83_vec_reinit.py",
+      "examples/rev83_targeted.xml",
+      "examples/rev83_adjacent.xml",
+      "examples/rev83_apps/reusable_batch.prime",
+      "examples/rev83_apps/cli_evidence.json"
+    ],
+    "remaining": [
+      "general move/reinit, live Vec replacement, arbitrary nested take and outer-loop transfer without restoring state, collection returns, Slice/File and aggregate ownership transfer",
+      "arbitrary effectful arguments and generic ownership composition",
+      "full exact final regression",
+      "author acceptance, licensing, production signing and publication",
+      "historical missing work not represented by available archives"
+    ]
+  },
+  "rev84_recovery": {
+    "status": "PARTIAL",
+    "fixed": [
+      "bounded owned Vec<Int> return via constructor, local owner, take parameter or direct call",
+      "direct result binding and post-take reinitialization, including take-and-return of same binding",
+      "inference of Vec results in local/imported collection algorithms",
+      "native normal-return owner transfer and call-slot cleanup"
+    ],
+    "evidence": [
+      "REV84_RELEASE_STATUS.md",
+      "tests/test_rev84_vec_returns.py",
+      "examples/rev84_targeted.xml",
+      "examples/rev84_new.xml",
+      "examples/rev84_apps/batch_factory.prime",
+      "examples/rev84_apps/cli_evidence.json"
+    ],
+    "remaining": [
+      "general live Vec replacement, arbitrary nested take and outer-loop transfer without restoring state, Slice/File and aggregate ownership transfer",
+      "arbitrary effectful arguments and generic ownership composition",
+      "Wasm and scalar-only public object ABI limitations",
+      "full exact final regression",
+      "author acceptance, licensing, production signing and publication",
+      "historical missing work not represented by available archives"
+    ]
+  },
+  "rev85_recovery": {
+    "status": "PARTIAL",
+    "fixed": [
+      "live mutable owned Vec replacement using stable slot",
+      "nested sole fresh take argument and take-return chains"
+    ],
+    "evidence": [
+      "REV85_RELEASE_STATUS.md",
+      "tests/test_rev85_vec_replacement.py",
+      "examples/rev85_targeted.xml",
+      "examples/rev85_apps/rolling_batch.prime",
+      "examples/rev85_apps/cli_evidence.json"
+    ],
+    "remaining": [
+      "general nested scalar effects and multi-argument temporary take transfers; other collection/resource and aggregate ownership",
+      "Wasm and scalar-only public object ABI limitations",
+      "full exact final regression",
+      "author acceptance, licensing, production signing and public publication",
+      "historical missing work not represented by available archives"
+    ]
+  },
+  "rev86_recovery": {
+    "status": "PARTIAL",
+    "fixed": [
+      "multiple independent fresh take Vec<Int> arguments",
+      "direct composed scalar arguments and independent nested scalar take calls",
+      "conservative lexical named owner/slice alias checks and sequential move validation"
+    ],
+    "evidence": [
+      "REV86_RELEASE_STATUS.md",
+      "tests/test_rev86_composed_owners.py",
+      "examples/rev86_targeted.xml",
+      "examples/rev86_apps/multi_batch.prime",
+      "examples/rev86_apps/cli_evidence.json"
+    ],
+    "remaining": [
+      "general nested transfers in scalar trees, same-owner composed arguments, temporary read/mut arguments and generic/aggregate resource ownership",
+      "Wasm and scalar-only public object ABI limitations",
+      "full exact final regression",
+      "author acceptance, licensing, production signing and public publication",
+      "historical missing work not represented by available archives"
+    ]
+  },
+  "rev87_release": {
+    "status": "LOCAL_AUDIT_CANDIDATE",
+    "fixed": [
+      "CLI explicit output path collision",
+      "stale current README and File I/O status"
+    ],
+    "evidence": [
+      "REV87_RELEASE_STATUS.md",
+      "RELEASE_REV87_RU.md",
+      "tests/test_rev87_release_scope.py",
+      "examples/rev87_apps/stock.prime",
+      "examples/rev87_apps/warehouse.prime",
+      "examples/rev86_exact_archive/REV86_VALIDATION.json",
+      "examples/rev86_exact_archive/REV86_FULL_REGRESSION.xml"
+    ],
+    "remaining": [
+      "author-side acceptance on target machine",
+      "author licensing/distribution rights, production signing and public publication",
+      "general nested resource transfers and effects, temporary read/mut, generic/aggregate ownership; outside frozen local release scope",
+      "Wasm collection parity and general external resource ABI; outside frozen local release scope",
+      "historical missing work not represented by available archives"
+    ]
+  },
+  "rev88_release": {
+    "status": "LOCAL_AUDIT_CANDIDATE",
+    "fixed": [
+      "REV88: reject aliased explicit build outputs and input/output overlap in CLI, six build APIs, valid package graphs and package lock creation; protect generated ABI members."
+    ],
+    "evidence": [
+      "REV88_RELEASE_STATUS.md",
+      "RELEASE_REV88_RU.md",
+      "compiler_lab/output_paths.py",
+      "tests/test_rev88_output_integrity.py",
+      "examples/rev88_targeted.xml"
+    ],
+    "remaining": [
+      "exact current regression report external",
+      "author acceptance, license, production signing and public publication",
+      "general ownership/effects and Wasm outside frozen scope",
+      "filesystem races, implicit cache paths and invalid package graph paths outside preflight contract"
+    ]
+  },
+  "rev89_audit": {
+    "doc": "REV89_RELEASE_STATUS.md",
+    "fixes": [
+      "macos_threads_shim",
+      "optimizer_trap_preservation",
+      "installer_error"
+    ],
+    "version": "0.1.0rc3.dev36"
+  },
+  "rev90_operators": {
+    "doc": "REV90_RELEASE_STATUS.md",
+    "ops": [
+      "/",
+      "%",
+      "&",
+      "|",
+      "^"
+    ],
+    "cli_default_c_opt": "-O2"
+  }
+}

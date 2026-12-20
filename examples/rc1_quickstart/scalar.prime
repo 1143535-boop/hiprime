@@ -1,0 +1,4 @@
+module scalar
+export fn main(x:Int)->Int {
+    return x * 2 + 1
+}

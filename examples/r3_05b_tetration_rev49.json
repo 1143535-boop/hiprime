@@ -1,0 +1,17 @@
+{
+  "status": "PROVED",
+  "selected": [
+    "H_EXACT_LTE_HOST"
+  ],
+  "checks": {
+    "e_design": true,
+    "e_modular_oracle": true,
+    "e_thresholds": true,
+    "e_binding": true
+  },
+  "valuation_cases": 2418,
+  "threshold_cases": 603,
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "blockers": []
+}

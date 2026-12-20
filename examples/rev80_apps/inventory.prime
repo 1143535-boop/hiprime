@@ -1,0 +1,11 @@
+module inventory
+fn combine(a:Int,b:Int)->Int { return a*10+b }
+export fn main(x:Int)->Int {
+    mut stock:Vec<Int> = Vec(2,3,x)
+    removed:Int = combine(stock.pop(),stock.sum())
+    stock.push(stock.sum())
+    stock.set(0,stock.sum())
+    view:Slice<Int> = stock.slice(0,stock.count())
+    last:Int = view[view.len()-1]
+    return removed+last+stock.sum()
+}

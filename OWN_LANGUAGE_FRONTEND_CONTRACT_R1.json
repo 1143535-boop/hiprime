@@ -1,0 +1,53 @@
+{
+  "schema": "OWN_LANGUAGE_FRONTEND_CONTRACT_R1",
+  "status": "VERIFIED_SUBSET_R1",
+  "purpose": "Freeze the first own-language surface notation and prove deterministic parsing/lowering into the already verified semantic core without adding hidden semantics.",
+  "design_law": "Syntax is notation for LANGUAGE_SEMANTIC_CONTRACT_R1; unsupported semantics must fail explicitly rather than silently pass.",
+  "surface": {
+    "block_form": "braces",
+    "statement_boundary": "newline with optional semicolon",
+    "function_keyword": "fn",
+    "return_type": "-> Type",
+    "binding_default": "immutable",
+    "typed_binding": "name: Type = expr",
+    "inferred_binding": "name := expr",
+    "mutable_binding": "mut name: Type = expr or mut name := expr",
+    "assignment": "name = expr",
+    "parameter_modes": {
+      "read": "implicit/default",
+      "mut": "prefix mut",
+      "take": "prefix take"
+    },
+    "effects": "with async, io, nondeterministic, throw ErrorType",
+    "capabilities": "requires capability[, capability...]",
+    "execution_domain": "on cpu|gpu|quantum",
+    "module": "module qualified.name",
+    "imports": "import qualified.name",
+    "exports": "export fn ..."
+  },
+  "expression_subset": ["Int literal", "Bool literal", "String literal (parsed; not executable backend R1)", "variable", "+", "-", "*", "==", "parentheses"],
+  "statement_subset": ["binding declaration", "assignment", "if/else", "return"],
+  "lowering_subset": {
+    "types": ["Int", "Bool", "Void"],
+    "control_flow": "acyclic if/else",
+    "calls": false,
+    "loops": false,
+    "generic_semantic_lowering": false,
+    "branch_local_binding_lifetime": false,
+    "module_cross_file_resolution": false
+  },
+  "bounded_c220_selections": {
+    "block_structure": "H_BRACES_BLOCKS",
+    "binding_syntax": "H_DEFAULT_BINDING_MUT_MODIFIER",
+    "ownership_params": "H_MODE_PREFIX_READ_IMPLICIT",
+    "effects_authority_domain": "H_KEYWORD_CLAUSES",
+    "statement_boundary": "H_NEWLINE_OPTIONAL_SEMICOLON"
+  },
+  "proof_rules": [
+    "Parser must be token/grammar based, not regex declaration extraction.",
+    "Accepted R1 source must lower deterministically to the verified Typed Semantic IR subset.",
+    "Immutable assignment, type mismatch, unresolved names, non-Bool conditions and malformed syntax are rejected deterministically.",
+    "Ownership parameter modes, effects, capabilities and execution domain must survive parsing/lowering as explicit metadata.",
+    "Parsed but semantically deferred constructs remain outside the proof domain and cannot report accepted=true."
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "status": "PROVED",
+  "checks": {
+    "radial_exact": true,
+    "replay": true,
+    "bounded_cache": true,
+    "tower_boundary": true,
+    "decimal_boundary": true,
+    "radix_boundary": true,
+    "pauli_boundary": true,
+    "bcc": true,
+    "selection": true
+  },
+  "blockers": [],
+  "selected": [
+    "H_BOUNDED_EXACT_CACHE"
+  ],
+  "measurements": [
+    {
+      "algorithm": "radial",
+      "peak_traced_bytes": 60192,
+      "seconds": 4.622128370000155
+    },
+    {
+      "algorithm": "radial_quadratic",
+      "peak_traced_bytes": 46592,
+      "seconds": 0.15394119200004752
+    }
+  ],
+  "caches": {
+    "residues": {
+      "hits": 45442,
+      "misses": 40645,
+      "maxsize": 8192,
+      "currsize": 8192
+    },
+    "factors": {
+      "hits": 41835,
+      "misses": 292,
+      "maxsize": 1024,
+      "currsize": 292
+    }
+  },
+  "scope": "finite boundary checks; traced Python allocations, not RSS or worst-case time"
+}

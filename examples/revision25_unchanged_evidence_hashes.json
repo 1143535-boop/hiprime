@@ -1,0 +1,12 @@
+{
+  "schema": "REVISION25_UNCHANGED_EVIDENCE_HASHES_R1",
+  "authority_effect": "NONE",
+  "base_revision": 24,
+  "byte_identical_existing_python_modules": 54,
+  "changed_existing_python_modules": [],
+  "new_python_modules": [
+    "pcr2_03a_validation.py",
+    "text_bytes.py"
+  ],
+  "safe_to_reuse_old_module_evidence": true
+}

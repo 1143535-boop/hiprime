@@ -1,0 +1,2055 @@
+{
+  "schema": "PCR208A_BOUNDED_COMPATIBILITY_R1",
+  "status": "PROVED",
+  "proved": true,
+  "checks": {
+    "e_design": true,
+    "e_fuzz": true,
+    "e_malformed_package": true,
+    "e_native_wasm_matrix": true,
+    "e_multi3_oracle": true
+  },
+  "selected": [
+    "H_BOUNDED_NATIVE_WASM_FUZZ_MATRIX"
+  ],
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "fuzz": {
+    "seed": 22008,
+    "cases": 166,
+    "accepted": 5,
+    "deep_nesting_rejected": true,
+    "rows": [
+      {
+        "sha256": "bc75934857717963f33b067a8abe8fbb3daadc6df7839790995091c31bc8069b",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "aaaf3db3671585b57668dd9f57345055c4d68343a6b831fd532a0c2576c8e9a1",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "8da763cf4d83751e87137f3af1a136076443d7acc2d168b93c9272fe4c9e4140",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "2a1298b86f1d17eed2534fefd35f64073f6ba8d338fb2e8aa0a8e2c1ca96d12e",
+        "accepted": false,
+        "codes": [
+          "UNRESOLVED_NAME",
+          "TYPE_MISMATCH",
+          "TYPE_MISMATCH"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "d9926499fdf9e8451b632b2242d09e196279105c3fcc6f42a0c2a06c1479a578",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "2c834da1f10ac0c171d6e6bd9eae648cbdfb417f627db64187136cb6cfafcd11",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "e7c2b4c77c85cd0f183544948bd514f4c281759330790dd2fcf888c2a71c0d5b",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "d8a8dd6651293da31106607691bc753b49da7eb45077bc83996c7f78d841279d",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "1df1dc777255af11b3a1a83f973bbf9694f0ba12d67a159de67b6760f724d715",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "5e249f4c8a16bca2b928815d14f7c72f4be4362b4924cb097883140cc55f4ef2",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "3e559e1d17d4a32524e8acfd475fb1e503a1254b4491a6d2c7d6d4d4fd48d23c",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "25ca4102a7462e3c84cf69f834338455e447626684f282403902fdf33ddf292d",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "cc6dd3418c4461e3f209f967108496fff952aa798916c3e7976c901d2008a0a1",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "3e9c179688216272eea0788a358181fa7ed69b20aac5da964550e14669d1129f",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "a4a6b479e65ff4d58abd5d87a6e592e1d7cc1a45a7289820729aa338b49494fe",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "ca8b04ab1a84baa3ec5982f90cadac671781d497482786695b1e93c6b562f603",
+        "accepted": false,
+        "codes": [
+          "ENTRY_NOT_FOUND"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "0689131007b5b36d5e57b1e64bcb7d68369d55e0793beef18e0cdc2a7bd06dae",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "160fc564ef614aae980d894178c0d5b37fcf3495db950d5d0f32f384f1364a59",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "46be92b07906c69cba9fad5be859d930f5f5273260f235a847487574127aab91",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "6785d11f7e7049f52799f68487acf51bf39a1dc202e226c82dcccbf79181b609",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "b1e2885119a298b20dbb4c79b2f835bf806d7207bf35197682a47b340a720483",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "a3aafc98f5a9228b2c1fd2c699111642eb714df2e52f775f6e80be41d23fabcc",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "caed18caeb1d7aba8417834624c56e8ae686c2b0b9789ce7342b27a4ed1159de",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "a5a5c41d1d8266677177c62aa574c4ac7e4cd83c756e61d80ec10034a3d5e452",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "219bac35cc6e7c018e8568a055fe193adfa411355fecad34b86657c57d381438",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "8b1e26da7c2d9f4dd69a9c2cb68f37206944d593a346c016f7a792921b5e9761",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "8141b601491678392e41407c5c2856e3aa07282171f940bc092e95c481d7422e",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "49bc38ef4c285c8d0490a447a230a1a60f9a29413c26a5b584d8bf2b7661eb5f",
+        "accepted": false,
+        "codes": [
+          "TYPE_MISMATCH",
+          "TYPE_MISMATCH"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "a1049bb5c8e8b4ed01f4ffb149b199821211054dbe4aa7cccaf3ed8bccaea3ba",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "1b0f534ad79f2441892378961a8488ac1aa9cccf2551d2e48099ddaa57afd3e3",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "a5b81a1f26c87b73f97bd7842e1b5da88227e5949b8b56b71436fe2631d42e62",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "f76aaef349344b281c8f99cc4c0c294a5f25bc5f768849412a0279fb785bedfb",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "70837805a0feca32d14298bf42d2043f2d1ac47ed9c4e360db159649be7c51cc",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "b2c7cef5f2d7321a7baa0f73f1ae0d3b9b06b8a175c7dfa1d185f1482f9df35c",
+        "accepted": true,
+        "codes": [],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "9a5bf479ec70ce2e31c3ae5002868932f060bf0d96e0aa0c36a2bddb37b8b38d",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "3657bdbf407a09a8125e3d8bc6b2ce6a8d159e4deecb19e609a2481021235203",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "896317ad58acdef6927aa57712459b00a039235fa670fd37143e1f67fd3da221",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "f373af8db0b09a270b2156c66996101c8eacb313592d852f2592919c92177c02",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "1a7be9867e7c67d91c164b10a71d8690a9ba283d6513b3a72e82c00c86fad04d",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "a1049bb5c8e8b4ed01f4ffb149b199821211054dbe4aa7cccaf3ed8bccaea3ba",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "17499e7d09a3139e0f129b614002bc77901e3c0266d0162a4a1203699098fd22",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "a502099f94646e069f8a99761bae0fdac9eaaf11706ee8eb240f16a49f9953be",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "a018ddce5922de5b9c9f3ed85f38f194941c6820b452346099430eb7849a459b",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "89d45c328f94531ee5e8d0d9620b38aa12e944ca7e61fb22196814f57f09c699",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "da6aaafc3a89d84b8034febc2d6d70533382d632c59b9a69b34b17eab7e7280b",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "dbd60726753545583b4ee38abe2cd5152d12e711d84b8d4f42b7e894b1a21055",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "5d3d7f9731935674454d9ff1c40d0b880fa4bce55bc84e9c992758fe51c13cd2",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "8c846aeb4721dac8754522e32c38e704ef5fbae973a294fdc4cf3959f4b9162e",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "6d4108bc7491a69e5c82547e4fc2afb4de5ba9407afe241d3b33aabe3d7535fa",
+        "accepted": false,
+        "codes": [
+          "RETURN_TYPE_MISMATCH"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "31b07f1f35691673ff8facd42e6e6749a9b9c09b0f0e474b1fa37fc5c33ed144",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "ff88b78948e86199e0840018c6936eecaeb3da274ffcddb6605d4125e843bec9",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "3b1675aac711b59680cd6510d2d4e57158f092b9b68026f0bcc344dfbd62b26c",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "b783ad29c4c38fb47e572d7c99a47d553df89f2d696e7aa90251eff5937d7f63",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "56b4478faa670a782ef10ec7bfd67a57d4ceba5c6a84f6bdea6710e6dfae3908",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "aa242f30d68a678a36c9cd82c5f531dfc9d5a18c5a485d43a2bc6b7b6ce3e6a1",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "a7513472ac0b88300823466beba01ce95585dd55e8f60c0819c5344e5cfcae61",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "b34d67c95bb1112192bc19d89bcc7c6d8a35b507b75f555bd3df71f31b0cdd62",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "26a36a955f7be7cd13f7c1926a52367ed35ab54ead33077c28c546be435f391b",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "9b31d3be29b64db13f2028f5a57ffac035dd3c8a0d49a64ff71db7ede0dc1f6e",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "746e442bf399d36fe4dfa06ae21937507d89ac49308969463693ef7093d5fdd1",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "81de6f9e3576ce29dc0a1d67bbe9ccb6c5d6c87638e527a114c8f77f65407d81",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "2750945fc351fcc4feb6e0335b79a9f2872434767a5c4b7ac0acc466afc7e4c0",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "9790a5f8ca61db7ea0b5e61fe30c4aded2b9e8665f6eb648652a2e460d014563",
+        "accepted": false,
+        "codes": [
+          "TYPE_MISMATCH",
+          "TYPE_MISMATCH"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "cf6a25ad5eb59058f1a64e11a1ec9275059af8f7a1d6e726615dddd772c736a6",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "3589148af4f5004914a20991b1c913060793976bef6d5abb12dac099208cc51f",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "1df1dc777255af11b3a1a83f973bbf9694f0ba12d67a159de67b6760f724d715",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "53273a3d44644d4b5efd9de2328b0a611c5f91ae784e545153a0878899aded5e",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "8c3b5e5ecac7ad85be13be4b107f756055ba9cc0e22032ea6c2e47eee00f1fc4",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "9796bb86ee1857a6a74afe8bae703bb65e0f28d80b34e790f3978a3035b359ce",
+        "accepted": true,
+        "codes": [],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "a1f1ca5a4857ee7a4dafbe2d677afada08f91426061d1af9ffc8f1f3dd7d25af",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "bea0b4888eac9166d335e71d65b7f1a0c78111bb7eaf77274cbf4d30345abc60",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "8e53e6356198bfe9562cf133f2bfb51da86b22bb66de6976c9f41811a1c9d4f5",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "573114d64e1df9568726319822d33cb47ced4dcf0c7f08e83932e765c3cba17c",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "12c31c1f147461bf9f2b3215e4b432a01ad37b224963c74dcd53108d07f9f6a3",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "9796bb86ee1857a6a74afe8bae703bb65e0f28d80b34e790f3978a3035b359ce",
+        "accepted": true,
+        "codes": [],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "fcdd93022607212f3c3c0aed61d238499f1a492b20771c8ee052130f5e4a20a1",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "46bb682b1706b963f56a78624be33b96ae01e16fffc98ba6e2f28f472b78c407",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "bf0c4d34b237a0139cef3be218b5214c41fa3a70cb251ac79d72eb6d75944b74",
+        "accepted": false,
+        "codes": [
+          "ENTRY_NOT_FOUND"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "ca1043f9ab0686e2983e99737c1e8c7cbb6c0db9781c513096aa3f40d7a9f57a",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "29c5224ce3db2e1a05be8af16b68688eb20db7eedcb88f184e6cb540a4010a5a",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "5d901094c852c65c68d696d2d87b2483a9b25c87c05ea4284317d68686b401fe",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "d7b1a654877d90e3cee1d617ed0423254760283ea2cbe4d79f91c2d53458431a",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "c6d3c664dc703f4091157063381ccbc121d7cf4e1f7020b0a9147f5749b5d88c",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "3cd567f8c462d599be12a7f65541a3c8ea03f8a39f61ae30c56839630489d47a",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "531af9393a39e8cad7ba8609ed1d8d1f3a85742873728b07b862c71296b9250a",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "54344607c6d0e2866d55b8232ec81a512b72b45dc41842ed84e318979d6bcb2e",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "2a1298b86f1d17eed2534fefd35f64073f6ba8d338fb2e8aa0a8e2c1ca96d12e",
+        "accepted": false,
+        "codes": [
+          "UNRESOLVED_NAME",
+          "TYPE_MISMATCH",
+          "TYPE_MISMATCH"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "b68da0141f3b9a295a1cdc2b00d91a6940c85f2b38b745df765cf19fab142ff4",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "97e3f8ed073e033a82d90108a289a43400f1c46e7e822fa00d634d8e2f2f8e4d",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "43f780c151ddcf16d74f9cfb72695b12b3a94b8ecba5fb3a4023590fe8a111ae",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "9e52d68741d9309a246881fec4e445940d9209295e760cee9921dabd87dfb337",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "b3f94ba0800711d46be8e7cb04e5a00f15673285d87771ecbeecb094228977bd",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "25ca4102a7462e3c84cf69f834338455e447626684f282403902fdf33ddf292d",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "cac0fd74bc0c0c97508c9bc0c9c7ae7c3497daf7ed4871f42ef6fcd4a0fe66f7",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "5974d7609e2b151d381df90cd4d9de65c49d79dfa70a4c50802421983f6481ee",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "36498ef6bfc2d501879d1bf30b451debfbfc6d434c6f4e8288a1f7cff6911084",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "200b63e490dc2c19f72c5a3fcac2bf21d5ddf56c9bed18b08ee75cc0aaafffa9",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "af36a285f34c002e71a1c79d977badf947ecf51b51190ba60d84cf54831df0aa",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "6294853c3dea3aa19c01c14ff7080829f5c8642b2be2b4ce7719f0b76019debb",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "11d62ceccc3456e8336d65d2265e5fb3b9dce73656f7cbe450c25fa34c94ab79",
+        "accepted": false,
+        "codes": [
+          "RETURN_TYPE_MISMATCH"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "6c3e0457b169c9adbac77b65651d1677dc79089273f58cbc52bbbbaeb268bfd4",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "372d44a99ab6c698efeb74252db0ecf2ce4be7882474a466b2ca3502ecbce9b3",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "a16cb16421fd4e290c758885a4a0b2b2882c9c3b034fcdd9fe40506a119717a1",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "56aa2284ccfa46f1e0be2178f15f75625d4cffc9fee4ce35e72dc39d1ea4f56a",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "895e23522b39870f9aecfd796a3fdb034aab55048f699166d4e0809adaa094c4",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "0a6504c33f350215a3ec9fd10396c256b1970f076da694a162024909a8eee4e6",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "24e9ae06bdfbb425d1dfa723666d24a0f2e5a7ab3457c062661554dc87f37896",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "f1196f65b272f489a48507a3868bc5f0daf21609346317037c0de9b172c08c5e",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "139a09270a1362892476105f47ec82cd8574fb2aad4ec7e4c5f321828ec0e8b4",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "02528f3719f59f554a9ae6f34e015b2eb9952e667f82c755e962f97d60842ee3",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "8ddee9e87d2d65b4bef93390b618f1f57f6941e9701f749cf83cd446f9be64a4",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "0e406d7d677bf07bd822561ab5729f9ced1c0ec5094ebcb307c60cdc7da6a9be",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "e2ef5032faa9baa4ebcfc90c9b26cbc488b1da9c8819f70d171a1c40ae5b0a85",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "98ff18269446175ff9e04151efeec2fb745d59bcffcc28a77ebd495de16594a5",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "60fc32de5c6881bb872221ae15c380a9c935fcd009952008d54da579aeb54ee5",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "80ed2f5586c6afcdf7103980a93babe56ffe680893c623bdec39206b0da96852",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "8f20141e150ba16b2da73e54265e1df88472b8d7a1d4523ba1a38550bcbee6d1",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "9ede9fa6af91798d5da5ba3afa978e84b6e9c406a07c69f27354744dbb0ad750",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "9a5bf479ec70ce2e31c3ae5002868932f060bf0d96e0aa0c36a2bddb37b8b38d",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "f1b6938a52f12dea22c3452385b5c86ef915edbbcf01db9a1187fe9cae2a1c65",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "c008797e1855f46e88744bb9733b02985216c37e3dafac232d0c60d059410c28",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "6f0f8bda74729bef14f46194c29a5958d5e00b1c75441816b32920fc86f82534",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "14470b33f4f46005f4a98eb822d8e108559db0dab83e7e55bb806dae42d7cbd4",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "dcdb06c9e6dfe8d5dd58abb4ef88811afa3083716aba8c15a3e0500674c7fa23",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "749462fb56b8f2e300677ff66759c2df9bd7657aa30a2f5546f6c08a3c781cc0",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "0fd4ca7e7cc3d8c85d4e7b23a1c9249021810867d76f6afd8ae8cbd7ee8c6823",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "22b9836e326867e3bee1698242ef23c3028b24379e6c2a95d04bfa5bd4796a58",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "59d1f4d1c0bdd0cce501791e7a3713830867ee3c84d2364d2d387532a532ced9",
+        "accepted": false,
+        "codes": [
+          "RETURN_TYPE_MISMATCH"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "734877583d8966f20720bdea30c374422f364e9aabd7f2f1f48013b658b491bc",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "9271922889c0bbd4ec57af5b1aa9c97cbd0b39caef23961ee36eabd70183bfb7",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "1dc7583432ef55b0fb314794e66fe670fadb954a1d3c6df3fdbd7eba04283a84",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "ec0e21c7e446b2dfae317b4ce49f8977ad5bd4fdf5e58dfd6b497de519468594",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "e9012da589edcddd7cd0e57b0e018bb7075ba0e6cee5bab83440c22f20aa523d",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "0f71e794693edb17e324ce84d91d93c96abd2238d0015216fe70b1322ff442e1",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "beb5ac722962669fb63617c7b3ffdbe470aa3be5bbd78ecfe2cd27c0b00c1e10",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "beb959b1b9dc891ebdb51223aaf48ef969080fdc915cecdd3edf7f194b3a1ef8",
+        "accepted": true,
+        "codes": [],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "fbe6ea3c1ffc7e02c29cb79a2c86e0cefa3df675078659e7f67e9e066cdce470",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "64333e81048096ddc105669c26fbcbfa78add26d336d7edb58e56456bfaa7a8a",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "9169145b1dfba0b26e4a464a19f344758665d3ee139586a65877e21fce2dec18",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "b56cb8666576550357d64f9bd481fbd1a82dfe8ef563a863af7ce7974db96d56",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "88b82801ffd360d589584f2e3539a8e6128594e87e5cd4031c594a64e45102e3",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "98fb1621df3d5329f4ba2e30f796f8b90ee2b003ff6fa1fd06e3993b96209d7c",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "42b56f545ff9adeb2f6d07a63d65c159bd5070b946259cbf272ab7a3a73bb190",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "b783ad29c4c38fb47e572d7c99a47d553df89f2d696e7aa90251eff5937d7f63",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "2eca29080c6c8e65ce5b4177769526a0696c0a92b198cc5bba47a7b1168bb17c",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "82631dd90df16838c941ffd39f0613b9f59d395512b34f9d1f019042d194f218",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "4d146fc9b25b55042acb6307b0604c0e5af6fdd715853d66e194e83d2513ca8f",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "66b8fdf4855bad4338168db9f7a87379db9a61a5b6ce0aeddfcd6caabd4c2bb2",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "4049b95297cbb9935ed853791ae330d8882688be6f6421b88d3e56ff0d45d319",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "6a6745d581fb5b47320532c35cf999d324790353b219bfe396ca059d3bc7ab84",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "b98c24ab5a8a929070ef6953888d7fc6ae7bed336e32c3db3d830f1975667f7d",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "69efc0cab64a4606fa900de6308d29b5261536c3787758086154692e95ab7ec0",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "d2abde8bef9769e8e697cb3d964e0a2040fee6e135c87bff099ea0ba10325c10",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "903cbda3353ac39a86a882a4403ca5e3832bd458770c32d299cb444f71d7c2b7",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "51eeabdb9bba49e1528dc46db521fed61030b00d468f358b61ceacdb047b1a52",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "579436b84dedc164939dc1ef66d16f473999a2c35f0bb2fe79ff858c65b55737",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "259a6631211060554e326f2697fdf294a8d2900ee36a78f84919b3c79b276b5f",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "3bea7d6140bf93a516bed38072f340c5f9a7edd2daf07eb5031f620e7c617e36",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "f2d2f4f5ec3a3be0425aed8705e7ad3a4a48652f2bfbd04e7d9d9059ef4bc6a9",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "f03c3acac3cd38eeabf1febd2d277af5fab2ae74b6400c2863d43e21bb08eb90",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "accepted": false,
+        "codes": [
+          "MODULE_REQUIRED"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "c3641f8544d7c02f3580b07c0f9887f0c6a27ff5ab1d4a3e29caf197cfc299ae",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "79c1a88c5b9d0d669881fbcb2f8bf408871424e8370e90b3d5117d56a1dbb94d",
+        "accepted": false,
+        "codes": [
+          "LEX_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "5ef230396601e993a553a462855d88ce7fec2a3e4066fd6585bfb36e5ea61d65",
+        "accepted": false,
+        "codes": [
+          "PARSE_ERROR"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "1c60d646b510fb597825af07f97a30f32b10d1997aa75c3102468c5f20c3e6a8",
+        "accepted": false,
+        "codes": [
+          "UNRESOLVED_NAME",
+          "TYPE_MISMATCH"
+        ],
+        "stable": true,
+        "consistent": true
+      },
+      {
+        "sha256": "9796bb86ee1857a6a74afe8bae703bb65e0f28d80b34e790f3978a3035b359ce",
+        "accepted": true,
+        "codes": [],
+        "stable": true,
+        "consistent": true
+      }
+    ],
+    "ok": true
+  },
+  "malformed": {
+    "ok": true,
+    "cases": 36,
+    "rows": [
+      {
+        "input": "manifest",
+        "case": 0,
+        "builder": "whole",
+        "error": "invalid_manifest",
+        "expected": "invalid_manifest",
+        "ok": true
+      },
+      {
+        "input": "manifest",
+        "case": 0,
+        "builder": "incremental",
+        "error": "invalid_manifest",
+        "expected": "invalid_manifest",
+        "ok": true
+      },
+      {
+        "input": "manifest",
+        "case": 1,
+        "builder": "whole",
+        "error": "invalid_manifest",
+        "expected": "invalid_manifest",
+        "ok": true
+      },
+      {
+        "input": "manifest",
+        "case": 1,
+        "builder": "incremental",
+        "error": "invalid_manifest",
+        "expected": "invalid_manifest",
+        "ok": true
+      },
+      {
+        "input": "manifest",
+        "case": 2,
+        "builder": "whole",
+        "error": "invalid_manifest",
+        "expected": "invalid_manifest",
+        "ok": true
+      },
+      {
+        "input": "manifest",
+        "case": 2,
+        "builder": "incremental",
+        "error": "invalid_manifest",
+        "expected": "invalid_manifest",
+        "ok": true
+      },
+      {
+        "input": "manifest",
+        "case": 3,
+        "builder": "whole",
+        "error": "invalid_manifest",
+        "expected": "invalid_manifest",
+        "ok": true
+      },
+      {
+        "input": "manifest",
+        "case": 3,
+        "builder": "incremental",
+        "error": "invalid_manifest",
+        "expected": "invalid_manifest",
+        "ok": true
+      },
+      {
+        "input": "manifest",
+        "case": 4,
+        "builder": "whole",
+        "error": "invalid_manifest",
+        "expected": "invalid_manifest",
+        "ok": true
+      },
+      {
+        "input": "manifest",
+        "case": 4,
+        "builder": "incremental",
+        "error": "invalid_manifest",
+        "expected": "invalid_manifest",
+        "ok": true
+      },
+      {
+        "input": "manifest",
+        "case": 5,
+        "builder": "whole",
+        "error": "invalid_manifest",
+        "expected": "invalid_manifest",
+        "ok": true
+      },
+      {
+        "input": "manifest",
+        "case": 5,
+        "builder": "incremental",
+        "error": "invalid_manifest",
+        "expected": "invalid_manifest",
+        "ok": true
+      },
+      {
+        "input": "manifest",
+        "case": 6,
+        "builder": "whole",
+        "error": "invalid_manifest",
+        "expected": "invalid_manifest",
+        "ok": true
+      },
+      {
+        "input": "manifest",
+        "case": 6,
+        "builder": "incremental",
+        "error": "invalid_manifest",
+        "expected": "invalid_manifest",
+        "ok": true
+      },
+      {
+        "input": "manifest",
+        "case": 7,
+        "builder": "whole",
+        "error": "invalid_manifest",
+        "expected": "invalid_manifest",
+        "ok": true
+      },
+      {
+        "input": "manifest",
+        "case": 7,
+        "builder": "incremental",
+        "error": "invalid_manifest",
+        "expected": "invalid_manifest",
+        "ok": true
+      },
+      {
+        "input": "manifest",
+        "case": 8,
+        "builder": "whole",
+        "error": "invalid_source_path",
+        "expected": "invalid_source_path",
+        "ok": true
+      },
+      {
+        "input": "manifest",
+        "case": 8,
+        "builder": "incremental",
+        "error": "invalid_source_path",
+        "expected": "invalid_source_path",
+        "ok": true
+      },
+      {
+        "input": "lockfile",
+        "case": 0,
+        "builder": "whole",
+        "error": "invalid_package_lock",
+        "expected": "invalid_package_lock",
+        "ok": true
+      },
+      {
+        "input": "lockfile",
+        "case": 0,
+        "builder": "incremental",
+        "error": "invalid_package_lock",
+        "expected": "invalid_package_lock",
+        "ok": true
+      },
+      {
+        "input": "lockfile",
+        "case": 1,
+        "builder": "whole",
+        "error": "invalid_package_lock",
+        "expected": "invalid_package_lock",
+        "ok": true
+      },
+      {
+        "input": "lockfile",
+        "case": 1,
+        "builder": "incremental",
+        "error": "invalid_package_lock",
+        "expected": "invalid_package_lock",
+        "ok": true
+      },
+      {
+        "input": "lockfile",
+        "case": 2,
+        "builder": "whole",
+        "error": "invalid_package_lock",
+        "expected": "invalid_package_lock",
+        "ok": true
+      },
+      {
+        "input": "lockfile",
+        "case": 2,
+        "builder": "incremental",
+        "error": "invalid_package_lock",
+        "expected": "invalid_package_lock",
+        "ok": true
+      },
+      {
+        "input": "lockfile",
+        "case": 3,
+        "builder": "whole",
+        "error": "invalid_package_lock",
+        "expected": "invalid_package_lock",
+        "ok": true
+      },
+      {
+        "input": "lockfile",
+        "case": 3,
+        "builder": "incremental",
+        "error": "invalid_package_lock",
+        "expected": "invalid_package_lock",
+        "ok": true
+      },
+      {
+        "input": "lockfile",
+        "case": 4,
+        "builder": "whole",
+        "error": "invalid_package_lock",
+        "expected": "invalid_package_lock",
+        "ok": true
+      },
+      {
+        "input": "lockfile",
+        "case": 4,
+        "builder": "incremental",
+        "error": "invalid_package_lock",
+        "expected": "invalid_package_lock",
+        "ok": true
+      },
+      {
+        "input": "lockfile",
+        "case": 5,
+        "builder": "whole",
+        "error": "invalid_package_lock",
+        "expected": "invalid_package_lock",
+        "ok": true
+      },
+      {
+        "input": "lockfile",
+        "case": 5,
+        "builder": "incremental",
+        "error": "invalid_package_lock",
+        "expected": "invalid_package_lock",
+        "ok": true
+      },
+      {
+        "input": "lockfile",
+        "case": 6,
+        "builder": "whole",
+        "error": "invalid_package_lock",
+        "expected": "invalid_package_lock",
+        "ok": true
+      },
+      {
+        "input": "lockfile",
+        "case": 6,
+        "builder": "incremental",
+        "error": "invalid_package_lock",
+        "expected": "invalid_package_lock",
+        "ok": true
+      },
+      {
+        "input": "lockfile",
+        "case": 7,
+        "builder": "whole",
+        "error": "invalid_package_lock",
+        "expected": "invalid_package_lock",
+        "ok": true
+      },
+      {
+        "input": "lockfile",
+        "case": 7,
+        "builder": "incremental",
+        "error": "invalid_package_lock",
+        "expected": "invalid_package_lock",
+        "ok": true
+      },
+      {
+        "input": "lockfile",
+        "case": 8,
+        "builder": "whole",
+        "error": "invalid_package_lock",
+        "expected": "invalid_package_lock",
+        "ok": true
+      },
+      {
+        "input": "lockfile",
+        "case": 8,
+        "builder": "incremental",
+        "error": "invalid_package_lock",
+        "expected": "invalid_package_lock",
+        "ok": true
+      }
+    ]
+  },
+  "matrix": {
+    "ok": true,
+    "host": {
+      "system": "Linux",
+      "machine": "x86_64",
+      "python": "3.13.5"
+    },
+    "versions": {
+      "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+      "clang": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+      "node": "v22.16.0"
+    },
+    "source_input_cases": 20,
+    "rows": [
+      {
+        "fixture": "arithmetic_calls",
+        "expected": [
+          -12,
+          0,
+          2,
+          8,
+          24
+        ],
+        "semantic_ok": true,
+        "native": {
+          "gcc": {
+            "results": [
+              -12,
+              0,
+              2,
+              8,
+              24
+            ],
+            "ok": true
+          },
+          "clang": {
+            "results": [
+              -12,
+              0,
+              2,
+              8,
+              24
+            ],
+            "ok": true
+          }
+        },
+        "wasm": {
+          "0": {
+            "results": [
+              -12,
+              0,
+              2,
+              8,
+              24
+            ],
+            "ok": true
+          },
+          "2": {
+            "results": [
+              -12,
+              0,
+              2,
+              8,
+              24
+            ],
+            "ok": true
+          }
+        }
+      },
+      {
+        "fixture": "loop_phi",
+        "expected": [
+          0,
+          0,
+          1,
+          10,
+          36
+        ],
+        "semantic_ok": true,
+        "native": {
+          "gcc": {
+            "results": [
+              0,
+              0,
+              1,
+              10,
+              36
+            ],
+            "ok": true
+          },
+          "clang": {
+            "results": [
+              0,
+              0,
+              1,
+              10,
+              36
+            ],
+            "ok": true
+          }
+        },
+        "wasm": {
+          "0": {
+            "results": [
+              0,
+              0,
+              1,
+              10,
+              36
+            ],
+            "ok": true
+          },
+          "2": {
+            "results": [
+              0,
+              0,
+              1,
+              10,
+              36
+            ],
+            "ok": true
+          }
+        }
+      },
+      {
+        "fixture": "cross_module_generic",
+        "expected": [
+          -9,
+          -1,
+          1,
+          11,
+          39
+        ],
+        "semantic_ok": true,
+        "native": {
+          "gcc": {
+            "results": [
+              -9,
+              -1,
+              1,
+              11,
+              39
+            ],
+            "ok": true
+          },
+          "clang": {
+            "results": [
+              -9,
+              -1,
+              1,
+              11,
+              39
+            ],
+            "ok": true
+          }
+        },
+        "wasm": {
+          "0": {
+            "results": [
+              -9,
+              -1,
+              1,
+              11,
+              39
+            ],
+            "ok": true
+          },
+          "2": {
+            "results": [
+              -9,
+              -1,
+              1,
+              11,
+              39
+            ],
+            "ok": true
+          }
+        }
+      },
+      {
+        "fixture": "bool_internal_branch",
+        "expected": [
+          5,
+          1,
+          0,
+          6,
+          24
+        ],
+        "semantic_ok": true,
+        "native": {
+          "gcc": {
+            "results": [
+              5,
+              1,
+              0,
+              6,
+              24
+            ],
+            "ok": true
+          },
+          "clang": {
+            "results": [
+              5,
+              1,
+              0,
+              6,
+              24
+            ],
+            "ok": true
+          }
+        },
+        "wasm": {
+          "0": {
+            "results": [
+              5,
+              1,
+              0,
+              6,
+              24
+            ],
+            "ok": true
+          },
+          "2": {
+            "results": [
+              5,
+              1,
+              0,
+              6,
+              24
+            ],
+            "ok": true
+          }
+        }
+      }
+    ]
+  },
+  "multi3": {
+    "ok": true,
+    "cases": 96,
+    "limb_executions": 192,
+    "mismatches": 0,
+    "imports": []
+  },
+  "scope": "Finite source mutation diagnostics, malformed manifest/lock rejections, GCC and Clang native plus freestanding wasm32 O0/O2 in Node on recorded host. No Windows/macOS, all-input robustness, arbitrary resource bounds, or full Wasm language guarantee."
+}

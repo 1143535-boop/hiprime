@@ -1,0 +1,204 @@
+{
+  "schema": "REVISION24_UNCHANGED_EVIDENCE_HASHES_R1",
+  "byte_identical_count": 48,
+  "byte_identical": [
+    {
+      "path": "compiler_lab/__init__.py",
+      "sha256": "4e355f0bbe802f02da3fda2d8c976b0284c7827e369ae871bec8ee6a079b2359"
+    },
+    {
+      "path": "compiler_lab/analyzer.py",
+      "sha256": "32d9d3e61274b26119a01bf9c70ca31bcf02957e6b8d19362e453d19a9774821"
+    },
+    {
+      "path": "compiler_lab/backend.py",
+      "sha256": "64da8dc313bcad759d4791b3b0afacf966755505d50e6fa92189bbf733e44e55"
+    },
+    {
+      "path": "compiler_lab/backend_validation.py",
+      "sha256": "c13eb6eb4999024ecb8b8b2961177d6a1501f8127318dd86c695f32cf4bd1d3e"
+    },
+    {
+      "path": "compiler_lab/canon.py",
+      "sha256": "8210249327107e7a32445966980db165c9d80fb2574fc26a62ba988bc56ae5da"
+    },
+    {
+      "path": "compiler_lab/canon_audit.py",
+      "sha256": "dc6168190696c7921adc8c0ba75e4e64f4e18f657687e5e24f1b289b8945cfed"
+    },
+    {
+      "path": "compiler_lab/cfg_validation.py",
+      "sha256": "4581acc1289b4c38bc24ce79f5e20e7f25a52bc896525a47ec8ea6e750dca4f1"
+    },
+    {
+      "path": "compiler_lab/cli.py",
+      "sha256": "f4abd8d5541f62e5ca86bb10fac2cd0084a959276b70dbd3247db199fc5a7a8c"
+    },
+    {
+      "path": "compiler_lab/dynamic_collections.py",
+      "sha256": "f5bf12bc3542c51af150a0fa6595adc3cdffddf69def137cc75da7940da08e31"
+    },
+    {
+      "path": "compiler_lab/effect.py",
+      "sha256": "18c45053277bd0514d04338570384ccb929c740826c3a8b22c6aa472b476c99d"
+    },
+    {
+      "path": "compiler_lab/effect_adapter.py",
+      "sha256": "ca08d0cb0eb2fca6bd20e93feac59c040fadf8646b3066a54df88a4ba7fc9824"
+    },
+    {
+      "path": "compiler_lab/effect_validation.py",
+      "sha256": "41eca410a079e62656ea0cc251645f4c527ef3c93699a26669fc7bbc7e4bdbd9"
+    },
+    {
+      "path": "compiler_lab/gpc02_validation.py",
+      "sha256": "a34f19908547edd4d5b7c1232c91ea2a658a2a307881b9b79fe7d831757dc7b6"
+    },
+    {
+      "path": "compiler_lab/gpc03_validation.py",
+      "sha256": "2656ecb0418754ac042e84da16504f48918b319d368fee914c9100bf6936e856"
+    },
+    {
+      "path": "compiler_lab/gpc04_validation.py",
+      "sha256": "45a0e8a21aa08e6a2825846b7bb8a5a454529651b312b83aca09f28ec0053cc2"
+    },
+    {
+      "path": "compiler_lab/gpc05_validation.py",
+      "sha256": "9d2986ab79655b4aa000742cd67c4c341c296816c780093c4183403a8dd6fbf0"
+    },
+    {
+      "path": "compiler_lab/gpc06_validation.py",
+      "sha256": "de97824bb7b5efbcee0a9c66fc31836421ad7baf1080383ceba5b02bd4ab4a2d"
+    },
+    {
+      "path": "compiler_lab/gpc07_validation.py",
+      "sha256": "a0544fa913b65b3912e64b5e41669eae5f9c2a8bec31e4dc68c87ddeece4729d"
+    },
+    {
+      "path": "compiler_lab/gpc08_validation.py",
+      "sha256": "a0307a07ffabc1b088ac9eb41b295b94a2727712874bdc40d51018d5db3d3e55"
+    },
+    {
+      "path": "compiler_lab/gpc09_validation.py",
+      "sha256": "c90ab85b868828a0ea5e389c520fee7f5bed4aa48a8ee1194c65e1eeb7540f9d"
+    },
+    {
+      "path": "compiler_lab/gpc10_validation.py",
+      "sha256": "54629b84fc9053865a8ac8a5fc1c11e4c48e69b9c45d19977aa4be93cf93f7cf"
+    },
+    {
+      "path": "compiler_lab/heterogeneous_runtime.py",
+      "sha256": "ebf36d350566fe86d590e9e24af6aec00f0e54ec3fe4aae33a953575e3409891"
+    },
+    {
+      "path": "compiler_lab/language_design.py",
+      "sha256": "402e247bce5d826a97f1c3c4cdd1de84ba215b5dc6dc44e060710a13d3bd56d8"
+    },
+    {
+      "path": "compiler_lab/language_semantics.py",
+      "sha256": "6978621c3d1683f6e89e10994707a3e5369761d82b8f4e6679646b41ffbc9796"
+    },
+    {
+      "path": "compiler_lab/lexer.py",
+      "sha256": "2f3bcddb0e08ae14485519e380b558fb92cec6ab883deae670b5b266465ccb47"
+    },
+    {
+      "path": "compiler_lab/model.py",
+      "sha256": "7ca414745231c40df427fc930c76902c3cebab4d613c771117ced57f47bbcbdf"
+    },
+    {
+      "path": "compiler_lab/optimizer.py",
+      "sha256": "c7255bf5fe7741dbf55afacdd7a2c9ece273fa5161b51d4d6339c627ddb4e45f"
+    },
+    {
+      "path": "compiler_lab/own_language_design.py",
+      "sha256": "8eb3fe1fd04358d6f0db1f02d4f62c44adf6921bfe63873fc3e127b9f39eceb1"
+    },
+    {
+      "path": "compiler_lab/own_language_e2e.py",
+      "sha256": "f56b6762528fd9f9e338de09ee2ab5f9c0e47eb52a71ae15df102d4715e625d1"
+    },
+    {
+      "path": "compiler_lab/own_language_e2e_validation.py",
+      "sha256": "33250f6b00ba7699461b0cf1cbae80b1ff7447d72e208965bd9e4797fc356b4a"
+    },
+    {
+      "path": "compiler_lab/own_language_validation.py",
+      "sha256": "a44aebb671f63680dbe4b415a04cc443a24a4553d2a54c045f8337370e043cb6"
+    },
+    {
+      "path": "compiler_lab/ownership.py",
+      "sha256": "8586fd2cd9b7e502c2836801a39456d57e6a2124dd63abdfe1df0ef41968a182"
+    },
+    {
+      "path": "compiler_lab/ownership_adapter.py",
+      "sha256": "3917950505b0ee7b1755da0e3c5e891e28ed797eeaa411998f7b6b6962b0eaa5"
+    },
+    {
+      "path": "compiler_lab/ownership_validation.py",
+      "sha256": "d66c25392cffd53cd5d282fb03454d023d85944923b9b767e893f5a33350aadd"
+    },
+    {
+      "path": "compiler_lab/pcr2_01_validation.py",
+      "sha256": "1b463ddd531fb7adca1096d6b8813d371b775986e68b4c49023354d11e3d703c"
+    },
+    {
+      "path": "compiler_lab/pcr2_02a_validation.py",
+      "sha256": "fb6661ab62c1eb953a94dfb7c764a43dd99d2d5b65085581912bb01d405a828a"
+    },
+    {
+      "path": "compiler_lab/pcr2_02b_validation.py",
+      "sha256": "ca16a80488f65c5d696b84ce089b94337dec14b29776f03e162a9e6a8ef81b6f"
+    },
+    {
+      "path": "compiler_lab/post_mvp_planning.py",
+      "sha256": "b9937f1ad9ed5f23d162991351e8e8c9cce48359f3f24cc80906000c4b542e54"
+    },
+    {
+      "path": "compiler_lab/post_mvp_validation.py",
+      "sha256": "b048295d468bf92e9e04ecde2d6c917d6bfb399e9e85c4c36c862b1259251632"
+    },
+    {
+      "path": "compiler_lab/probes.py",
+      "sha256": "c49bef51efdbdf6a6bc91fac4a0fead0fddb1dcc7b121802bb0940d348eb5db2"
+    },
+    {
+      "path": "compiler_lab/profiles.py",
+      "sha256": "ade76e6a11426eac62ac7accdaaf3214e886843d80058b49639990d7bd004e98"
+    },
+    {
+      "path": "compiler_lab/reference.py",
+      "sha256": "6ccb97a87085950c937c657d2fdc03c8a3ef08aaf625b69dbb240f798d17f7d8"
+    },
+    {
+      "path": "compiler_lab/scope.py",
+      "sha256": "2bb90fa0f4a6a2d1a98560e82a525270adba285866d9e91775933f1926d8c6a3"
+    },
+    {
+      "path": "compiler_lab/scope_validation.py",
+      "sha256": "53d8440c53ed44e27409fc59b91365532d76163c4f3bf145e73129a3114cb55d"
+    },
+    {
+      "path": "compiler_lab/self_audit.py",
+      "sha256": "93036a91a6609a2962db87476ba24fc1f5c879d60fe0a80bb0ac507194d5d3ae"
+    },
+    {
+      "path": "compiler_lab/type_validation.py",
+      "sha256": "257445aff30f91ecb6989a77963dad941532defb05f59bb7a44438de0c382461"
+    },
+    {
+      "path": "compiler_lab/typecheck.py",
+      "sha256": "a8793e7d844e5f9ade94e9b5a0caef08e515f210ba48b0182adedac50179638d"
+    },
+    {
+      "path": "compiler_lab/wasm_backend.py",
+      "sha256": "fa0ebe40f697a13f7584ced0d7bd950f872d705e071dcc12684f0f7327ea651f"
+    }
+  ],
+  "changed_or_new": [
+    "cfg_ssa.py",
+    "own_language.py",
+    "own_language_program.py",
+    "pcr2_02c_validation.py"
+  ]
+}

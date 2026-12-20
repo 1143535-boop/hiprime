@@ -1,0 +1,15 @@
+module batch
+fn total(batch:Vec<Int>)->Int { return batch.sum() }
+fn process(take batch:Vec<Int>)->Int { return total(batch) }
+fn submit(take batch:Vec<Int>)->Int { return process(batch) }
+export fn main(count:Int)->Int {
+    mut i:Int = 0
+    mut total_amount:Int = 0
+    while i<count {
+        i=i+1
+        batch:Vec<Int> = Vec(i)
+        amount:=submit(batch)
+        total_amount=total_amount+amount
+    }
+    return total_amount
+}

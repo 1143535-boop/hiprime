@@ -1,0 +1,53 @@
+{
+  "entry": "rolling_batch.main",
+  "runs": [
+    {
+      "mode": "normal",
+      "input": 0,
+      "expected": 0,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:0\n",
+      "stderr": ""
+    },
+    {
+      "mode": "normal",
+      "input": 12,
+      "expected": 90,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:90\n",
+      "stderr": ""
+    },
+    {
+      "mode": "normal",
+      "input": 1000,
+      "expected": 501500,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:501500\n",
+      "stderr": ""
+    },
+    {
+      "mode": "optimized",
+      "input": 0,
+      "expected": 0,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:0\n",
+      "stderr": ""
+    },
+    {
+      "mode": "optimized",
+      "input": 12,
+      "expected": 90,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:90\n",
+      "stderr": ""
+    },
+    {
+      "mode": "optimized",
+      "input": 1000,
+      "expected": 501500,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:501500\n",
+      "stderr": ""
+    }
+  ]
+}

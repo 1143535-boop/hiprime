@@ -1,0 +1,16 @@
+{
+  "status": "PROVED",
+  "checks": {
+    "installation": true,
+    "rollback": true,
+    "concurrent_floor": true,
+    "selection": true
+  },
+  "selected": [
+    "H_TRUSTED_STATE"
+  ],
+  "blockers": [],
+  "scope": "finite Linux trusted state; no external state restoration protection",
+  "targeted_tests": 20,
+  "tested_archive": "PRIME_REV64_REVISION_STATE.zip"
+}

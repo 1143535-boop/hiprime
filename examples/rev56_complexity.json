@@ -1,0 +1,37 @@
+{
+  "status": "PROVED",
+  "checks": {
+    "e_equivalence": true,
+    "e_boundary": true,
+    "e_selection": true
+  },
+  "comparisons": 134,
+  "timings": [
+    {
+      "n": 32,
+      "reference_ms": 1.089307999997402,
+      "quadratic_ms": 0.1590489999969691
+    },
+    {
+      "n": 64,
+      "reference_ms": 8.463906999999438,
+      "quadratic_ms": 0.6079340000013644
+    },
+    {
+      "n": 128,
+      "reference_ms": 69.72909800000338,
+      "quadratic_ms": 3.2882049999969354
+    },
+    {
+      "n": 256,
+      "reference_ms": 656.7613780000058,
+      "quadratic_ms": 19.676195999998924
+    }
+  ],
+  "selected": [
+    "H_QUADRATIC_EXACT"
+  ],
+  "blockers": [],
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda"
+}

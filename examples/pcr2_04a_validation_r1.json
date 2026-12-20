@@ -1,0 +1,82 @@
+{
+  "authority_effect": "NONE",
+  "blockers": [],
+  "bounded_trace_cases": 120,
+  "bounded_trace_mismatches": 0,
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "contract": "PCR2-04A_DETERMINISTIC_RESOURCE_FINALIZATION_R1",
+  "evidence": {
+    "e_all_scope_exits_finalize_reverse_order": true,
+    "e_design_selected": true,
+    "e_move_transfers_single_finalizer_obligation": true,
+    "e_no_gc_or_refcount_dependency": true,
+    "e_stale_and_finalized_handles_rejected": true,
+    "e_transition_oracle_agrees": true
+  },
+  "move_events": [
+    "acquire:fd",
+    "move:fd",
+    "scope_exit:return",
+    "adopt:fd",
+    "use:fd",
+    "scope_exit:normal",
+    "finalize:fd"
+  ],
+  "negative": {
+    "double_finalize": true,
+    "use_after_finalize": true,
+    "use_after_move": true
+  },
+  "next_microcycle": "PCR2-04B minimal file I/O + typed errors/effects",
+  "proved": true,
+  "schema": "PCR204A_VALIDATION_R1",
+  "scope": "Partial PCR2-04 subgate only: generic single-owner resources have ownership-attached infallible lexical finalizers, reverse-order finalization on normal/return/throw scope exits, and move transfers exactly one finalizer obligation. No file/socket API, OS I/O, async I/O, user-defined failing destructors or source syntax in this subgate.",
+  "scope_cases": {
+    "normal": {
+      "events": [
+        "acquire:outer",
+        "acquire:inner",
+        "use:outer",
+        "use:inner",
+        "scope_exit:normal",
+        "finalize:inner",
+        "finalize:outer"
+      ],
+      "ok": true
+    },
+    "return": {
+      "events": [
+        "acquire:outer",
+        "acquire:inner",
+        "use:outer",
+        "use:inner",
+        "scope_exit:return",
+        "finalize:inner",
+        "finalize:outer"
+      ],
+      "ok": true
+    },
+    "throw": {
+      "events": [
+        "acquire:outer",
+        "acquire:inner",
+        "use:outer",
+        "use:inner",
+        "scope_exit:throw",
+        "finalize:inner",
+        "finalize:outer"
+      ],
+      "ok": true
+    }
+  },
+  "selected": "H_OWNERSHIP_ATTACHED_LEXICAL_FINALIZER",
+  "selection_unique": true,
+  "status": "PROVED",
+  "status_by_hypothesis": {
+    "H_EXCEPTION_FINALLY_RESOURCE_MODEL": "DOMINATED",
+    "H_GC_FINALIZER": "DOMINATED",
+    "H_MANUAL_CLOSE_ONLY": "DOMINATED",
+    "H_OWNERSHIP_ATTACHED_LEXICAL_FINALIZER": "SURVIVES"
+  }
+}

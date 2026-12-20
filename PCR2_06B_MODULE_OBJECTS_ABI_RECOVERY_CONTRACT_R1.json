@@ -1,0 +1,14 @@
+{
+  "schema": "PCR2-06B_MODULE_OBJECTS_ABI_RECOVERY_CONTRACT_R1",
+  "status": "PROVED_FINITE_RECONSTRUCTION",
+  "historical_revision_recovered": false,
+  "object_cache_schema": "PRIME_MODULE_OBJECT_CACHE_R1",
+  "opt_in_flag": "--incremental",
+  "scalar_types": ["Int", "Bool", "Void"],
+  "build_semantics": "Full frontend+CFG validation on every build, object reuse by checked SHA-256 and imported exported ABI; always relink",
+  "unsupported": ["non-scalar runtime", "generic templates", "external C ABI", "async/task", "non-CPU", "cross-machine binary guarantee", "concurrent writers"],
+  "evidence": ["compiler_lab/module_objects.py", "compiler_lab/pcr2_06b_validation.py", "examples/pcr2_06b_recovery_evidence_r1.json", "tests/test_pcr2_06b_module_objects_recovered.py"],
+  "r2_parent_gate": "OPEN",
+  "r2_completed": 5,
+  "r2_total": 8
+}

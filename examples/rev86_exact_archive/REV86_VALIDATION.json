@@ -1,0 +1,21 @@
+{
+  "revision": 86,
+  "version": "0.1.0rc3.dev33",
+  "archive": "PRIME_REV86_CANON_LOCAL.zip",
+  "archive_sha256": "6035c55bcfb4d8e042f3557e0494a52cd2287088275ffb17f7557583fa601c21",
+  "test_command": "PYTHONPATH=. python -m pytest -q --junitxml=/mnt/data/REV86_FULL_REGRESSION.xml",
+  "execution_basis": "fresh extraction of exact archive",
+  "full_regression": {
+    "tests": 603,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "passed": 603,
+  "elapsed_seconds": 161.33,
+  "pytest_exit_code": 0,
+  "manifest_valid_after_regression": true,
+  "junit_sha256": "f1b9946e1df67dd3e4bbd184afe491dbe5b3249e8c25822529b164535a6016a1",
+  "log_sha256": "6fc9d17df85c406be4fb2edd2e8ad8c278c28ebd83fcccbfa10749d8485f6274",
+  "release_status": "local candidate; author acceptance, licensing, production signing, publication pending"
+}

@@ -1,0 +1,269 @@
+{
+  "schema": "PRODUCTION_CORE_R2_ROADMAP_R1",
+  "authority_effect": "NONE",
+  "status": "COMPLETE",
+  "completed": 8,
+  "total": 8,
+  "percent": 100.0,
+  "selection": {
+    "authority_effect": "NONE",
+    "c220_quality_ok": true,
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "details": {
+      "H_R2_BALANCED_VALUE_FIRST_8": {
+        "blockers": [],
+        "dependency_status": "PROVED",
+        "hard_falsifiers": [],
+        "hits": [],
+        "missing_attack_classes": [],
+        "unknown_attacks": []
+      },
+      "H_R2_METAPROGRAMMING_FIRST": {
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED",
+        "hard_falsifiers": [],
+        "hits": [
+          "manufacturing_or_scaling",
+          "evidence_quality"
+        ],
+        "missing_attack_classes": [],
+        "unknown_attacks": []
+      },
+      "H_R2_RUNTIME_FIRST": {
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED",
+        "hard_falsifiers": [],
+        "hits": [
+          "translation_failure",
+          "alternative_mechanism"
+        ],
+        "missing_attack_classes": [],
+        "unknown_attacks": []
+      },
+      "H_R2_TOOLING_FIRST": {
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED",
+        "hard_falsifiers": [],
+        "hits": [
+          "translation_failure"
+        ],
+        "missing_attack_classes": [],
+        "unknown_attacks": []
+      }
+    },
+    "expected": "H_R2_BALANCED_VALUE_FIRST_8",
+    "global_optimum_claim": false,
+    "production_r2_gates": [
+      {
+        "depends": [],
+        "goal": "ordinary aggregate data with value semantics, predictable inline layout and checked indexing",
+        "id": "PCR2-01",
+        "name": "value_records_fixed_arrays"
+      },
+      {
+        "depends": [
+          "PCR2-01"
+        ],
+        "goal": "growable collections and borrowed views with explicit allocation/ownership rules",
+        "id": "PCR2-02",
+        "name": "slices_dynamic_collections_allocator"
+      },
+      {
+        "depends": [
+          "PCR2-01",
+          "PCR2-02"
+        ],
+        "goal": "portable text/byte data without conflating bytes, scalars and user-visible characters",
+        "id": "PCR2-03",
+        "name": "utf8_text_bytes"
+      },
+      {
+        "depends": [
+          "PCR2-02"
+        ],
+        "goal": "deterministic files/sockets/resources integrated with ownership, effects and typed errors",
+        "id": "PCR2-04",
+        "name": "resource_finalizers_and_io"
+      },
+      {
+        "depends": [
+          "PCR2-01",
+          "PCR2-02"
+        ],
+        "goal": "one iterator law with for as syntax sugar rather than a second loop semantics",
+        "id": "PCR2-05",
+        "name": "iterators_for_and_collection_algorithms"
+      },
+      {
+        "depends": [
+          "PCR2-01"
+        ],
+        "goal": "reproducible packages, dependency graph and fast incremental builds",
+        "id": "PCR2-06",
+        "name": "package_build_incremental_compilation"
+      },
+      {
+        "depends": [
+          "PCR2-03",
+          "PCR2-06"
+        ],
+        "goal": "human-readable errors, source/debug metadata and stable tooling interfaces",
+        "id": "PCR2-07",
+        "name": "diagnostics_debug_metadata_tooling"
+      },
+      {
+        "depends": [
+          "PCR2-04",
+          "PCR2-05",
+          "PCR2-06",
+          "PCR2-07"
+        ],
+        "goal": "production hardening across native/Wasm targets with fuzzing and compatibility gates",
+        "id": "PCR2-08",
+        "name": "cross_platform_hardening_fuzzing_compatibility"
+      }
+    ],
+    "schema": "PRODUCTION_R2_ROADMAP_SELECTION_R1",
+    "scope": "bounded Production Core R2 roadmap selection under simplicity/understandability/speed/universality; not a production-completeness or global-optimum claim",
+    "selected": "H_R2_BALANCED_VALUE_FIRST_8",
+    "selection_unique": true,
+    "status_by_hypothesis": {
+      "H_R2_BALANCED_VALUE_FIRST_8": "SURVIVES",
+      "H_R2_METAPROGRAMMING_FIRST": "DOMINATED",
+      "H_R2_RUNTIME_FIRST": "DOMINATED",
+      "H_R2_TOOLING_FIRST": "DOMINATED"
+    }
+  },
+  "gates": [
+    {
+      "depends": [],
+      "goal": "ordinary aggregate data with value semantics, predictable inline layout and checked indexing",
+      "id": "PCR2-01",
+      "name": "value_records_fixed_arrays",
+      "status": "PROVED"
+    },
+    {
+      "depends": [
+        "PCR2-01"
+      ],
+      "goal": "growable collections and borrowed views with explicit allocation/ownership rules",
+      "id": "PCR2-02",
+      "name": "slices_dynamic_collections_allocator",
+      "status": "PROVED",
+      "proved_subgates": [
+        "PCR2-02A owned Vec + allocator contract",
+        "PCR2-02B borrowed Slice + aliasing/invalidation",
+        "PCR2-02C source-language/end-to-end Vec/Slice integration"
+      ]
+    },
+    {
+      "depends": [
+        "PCR2-01",
+        "PCR2-02"
+      ],
+      "goal": "portable text/byte data without conflating bytes, scalars and user-visible characters",
+      "id": "PCR2-03",
+      "name": "utf8_text_bytes",
+      "status": "PROVED",
+      "proved_subgates": [
+        "PCR2-03A bytes vs validated UTF-8 Text + explicit scalar indexing laws",
+        "PCR2-03B source-language/end-to-end Bytes/Text integration + explicit validation"
+      ]
+    },
+    {
+      "depends": [
+        "PCR2-02"
+      ],
+      "goal": "deterministic files/sockets/resources integrated with ownership, effects and typed errors",
+      "id": "PCR2-04",
+      "name": "resource_finalizers_and_io",
+      "status": "PROVED",
+      "proved_subgates": [
+        "PCR2-04A deterministic owned-resource finalization",
+        "PCR2-04B minimal File I/O + typed errors/effects",
+        "PCR2-04C source -> native File I/O + automatic lexical finalization"
+      ]
+    },
+    {
+      "depends": [
+        "PCR2-01",
+        "PCR2-02"
+      ],
+      "goal": "one iterator law with for as syntax sugar rather than a second loop semantics",
+      "id": "PCR2-05",
+      "name": "iterators_for_and_collection_algorithms",
+      "status": "PROVED",
+      "proved_subgates": [
+        "PCR2-05A",
+        "PCR2-05B-RECON",
+        "PCR2-05C-RECON"
+      ],
+      "note": "Finite named Vec<Int> contract. 05B/05C independently reconstructed; does not recover original historical REV31/32."
+    },
+    {
+      "depends": [
+        "PCR2-01"
+      ],
+      "goal": "reproducible packages, dependency graph and fast incremental builds",
+      "id": "PCR2-06",
+      "name": "package_build_incremental_compilation",
+      "status": "PROVED",
+      "proved_subgates": [
+        "PCR2-06A-RECON",
+        "PCR2-06B-RECON",
+        "PCR2-06C-RECON",
+        "PCR2-06D-RECON",
+        "PCR2-06E-RECON",
+        "PCR2-06F-RECON"
+      ],
+      "note": "Closed finite local reconstructed 06A/B/C/D/E/F: deterministic local DAG and whole-program cache, scalar C11 objects and ABI, POSIX cooperating writer exclusion, optional native compiler pin and source/toolchain/backend lockfile. Not hermetic or independent cross-platform proof and not historical REV38."
+    },
+    {
+      "depends": [
+        "PCR2-03",
+        "PCR2-06"
+      ],
+      "goal": "human-readable errors, source/debug metadata and stable tooling interfaces",
+      "id": "PCR2-07",
+      "name": "diagnostics_debug_metadata_tooling",
+      "status": "PROVED",
+      "proved_subgates": [
+        "PCR2-07A-RECON",
+        "PCR2-07B-RECON"
+      ],
+      "note": "Closed finite additive diagnostic code/known source span + unoptimized whole-program C11 function/CFG metadata/CLI. No complete source-level debugger, LSP or native DWARF."
+    },
+    {
+      "depends": [
+        "PCR2-04",
+        "PCR2-05",
+        "PCR2-06",
+        "PCR2-07"
+      ],
+      "goal": "production hardening across native/Wasm targets with fuzzing and compatibility gates",
+      "id": "PCR2-08",
+      "name": "cross_platform_hardening_fuzzing_compatibility",
+      "status": "PROVED",
+      "proved_subgates": [
+        "PCR2-08A-RECON"
+      ],
+      "note": "Linux x86_64 GCC 14.2 and Clang 17 native C11, freestanding wasm32-unknown-unknown Clang 17 O0/O2 in Node 22.16, frozen scalar fixtures only; bounded seeded malformed-source/JSON tests and specific __multi3 helper. No Windows/macOS, unrestricted fuzz proof, arbitrary resource limits, full Wasm language, all optimized runtime helpers, or commercial-release claim."
+    }
+  ],
+  "next_gate": null,
+  "next_selection": "RELEASE_CANDIDATE_CLEAN_INSTALL",
+  "scope": "Finite analyzer-defined production-foundation roadmap. Completion means all eight declared gates are proved, not that every possible language/library/platform feature exists.",
+  "in_progress": {
+    "gate": null,
+    "proved_subgates": [
+      "PCR2-08A-RECON"
+    ],
+    "remaining_subgates": []
+  }
+}

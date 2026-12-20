@@ -1,0 +1,50 @@
+{
+  "schema": "OWN_LANGUAGE_END_TO_END_CONTRACT_R1",
+  "status": "PROVED",
+  "authority_effect": "NONE",
+  "pipeline": [
+    "own-language source",
+    "lexer/parser/AST",
+    "Typed Semantic IR",
+    "CFG_SSA_SUBSET_R1",
+    "PORTABLE_C_BACKEND_SUBSET_R1",
+    "real C compiler",
+    "process executable"
+  ],
+  "executable_subset": {
+    "functions_per_program": 1,
+    "domain": "cpu",
+    "runtime_effects": [],
+    "runtime_capabilities": [],
+    "types": ["Int", "Bool", "Void"],
+    "control_flow": "acyclic if/else/return",
+    "operations": ["const", "binding", "assignment", "add", "sub", "mul", "eq"],
+    "ownership_parameter_metadata": ["read", "mut", "take"]
+  },
+  "observable_equivalence": [
+    "independent source AST evaluation",
+    "Typed Semantic IR evaluation",
+    "CFG/SSA evaluation",
+    "compiled executable return value"
+  ],
+  "validation": {
+    "source_fixtures": 5,
+    "semantic_input_cases": 20,
+    "host_toolchains": 2,
+    "compiled_executions": 40,
+    "mismatches": 0,
+    "runtime_boundary_rejections": 5,
+    "lowering_corruption_detected": true
+  },
+  "not_claimed": [
+    "async/io/effect runtime execution",
+    "capability runtime providers",
+    "gpu or quantum executable backend",
+    "cross-file module linking",
+    "generics/calls/loops",
+    "branch-local lifetime lowering",
+    "types outside Int/Bool/Void process ABI",
+    "unbounded signed-overflow equivalence",
+    "production optimizer or native ABI completeness"
+  ]
+}

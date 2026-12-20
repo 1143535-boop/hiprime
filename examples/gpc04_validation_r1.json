@@ -1,0 +1,360 @@
+{
+  "schema": "GPC04_VALIDATION_R1",
+  "contract": "GPC-04_CONSTRAINED_GENERICS_R1",
+  "authority_effect": "NONE",
+  "claim_scope": "one explicit type parameter per generic function; inline Value/Eq/Order/Number capability constraint; type inference from call arguments; Option<T> patterns over T=Int|Bool; pure read-only CPU templates; on-demand monomorphization; no runtime generic dispatch. Generic data families, generic entry ABI, multiple type params, nested generic-template calls, associated types and user-defined constraints remain deferred.",
+  "design_selection": {
+    "schema": "GPC04_GENERIC_DESIGN_SELECTION_R1",
+    "authority_effect": "NONE",
+    "scope": "bounded constrained-generic design selection under simplicity/understandability/speed/universality; not a global optimum claim",
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "selected": "H_INLINE_CAPABILITY_CONSTRAINT_MONOMORPHIZATION",
+    "expected": "H_INLINE_CAPABILITY_CONSTRAINT_MONOMORPHIZATION",
+    "selection_unique": true,
+    "status_by_hypothesis": {
+      "H_INLINE_CAPABILITY_CONSTRAINT_MONOMORPHIZATION": "SURVIVES",
+      "H_WHERE_TRAIT_MONOMORPHIZATION": "DOMINATED",
+      "H_RUNTIME_DICTIONARY_CONSTRAINTS": "DOMINATED",
+      "H_ERASED_ANY_DYNAMIC": "DOMINATED"
+    },
+    "details": {
+      "H_INLINE_CAPABILITY_CONSTRAINT_MONOMORPHIZATION": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [],
+        "unknown_attacks": [],
+        "blockers": [],
+        "dependency_status": "PROVED"
+      },
+      "H_WHERE_TRAIT_MONOMORPHIZATION": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "alternative_mechanism"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_RUNTIME_DICTIONARY_CONSTRAINTS": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "off_target_effects",
+          "manufacturing_or_scaling"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_ERASED_ANY_DYNAMIC": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "toxicity_or_safety",
+          "off_target_effects",
+          "alternative_mechanism"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      }
+    },
+    "global_optimum_claim": false,
+    "c220_quality_ok": true
+  },
+  "next_selection": {
+    "schema": "POST_GPC04_NEXT_SELECTION_R1",
+    "authority_effect": "NONE",
+    "scope": "bounded next-feasible gate selection after GPC-04 under project goals; not a global optimum claim",
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "selected_next": "H_TYPED_ERRORS_CLEANUP",
+    "expected_next": "H_TYPED_ERRORS_CLEANUP",
+    "selection_unique": true,
+    "status_by_hypothesis": {
+      "H_TYPED_ERRORS_CLEANUP": "SURVIVES",
+      "H_FFI_ABI_LAYOUT": "DOMINATED",
+      "H_WASM_PORTABLE_BACKEND": "DOMINATED",
+      "H_STRUCTURED_CONCURRENCY": "DOMINATED"
+    },
+    "details": {
+      "H_TYPED_ERRORS_CLEANUP": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [],
+        "unknown_attacks": [],
+        "blockers": [],
+        "dependency_status": "PROVED"
+      },
+      "H_FFI_ABI_LAYOUT": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "translation_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_WASM_PORTABLE_BACKEND": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "translation_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_STRUCTURED_CONCURRENCY": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "confounding",
+          "toxicity_or_safety"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      }
+    },
+    "global_optimum_claim": false
+  },
+  "available_compilers": [
+    "/usr/local/swift/usr/bin/clang",
+    "/usr/bin/cc"
+  ],
+  "fixture_count": 4,
+  "semantic_input_cases": 20,
+  "compiled_executions": 40,
+  "mismatches": [],
+  "specialization_count": 7,
+  "rows": [
+    {
+      "id": "identity_int_bool",
+      "accepted": true,
+      "diagnostics": [],
+      "unsupported": [],
+      "specializations": {
+        "app.id$g$Int": {
+          "origin": "app.id",
+          "type_args": {
+            "T": "Int"
+          },
+          "constraints": {
+            "T": "Value"
+          },
+          "strategy": "monomorphized",
+          "runtime_dispatch": false
+        },
+        "app.id$g$Bool": {
+          "origin": "app.id",
+          "type_args": {
+            "T": "Bool"
+          },
+          "constraints": {
+            "T": "Value"
+          },
+          "strategy": "monomorphized",
+          "runtime_dispatch": false
+        }
+      }
+    },
+    {
+      "id": "eq_constraint",
+      "accepted": true,
+      "diagnostics": [],
+      "unsupported": [],
+      "specializations": {
+        "app.same$g$Int": {
+          "origin": "app.same",
+          "type_args": {
+            "T": "Int"
+          },
+          "constraints": {
+            "T": "Eq"
+          },
+          "strategy": "monomorphized",
+          "runtime_dispatch": false
+        },
+        "app.same$g$Bool": {
+          "origin": "app.same",
+          "type_args": {
+            "T": "Bool"
+          },
+          "constraints": {
+            "T": "Eq"
+          },
+          "strategy": "monomorphized",
+          "runtime_dispatch": false
+        }
+      }
+    },
+    {
+      "id": "generic_option_algorithm",
+      "accepted": true,
+      "diagnostics": [],
+      "unsupported": [],
+      "specializations": {
+        "app.orElse$g$Int": {
+          "origin": "app.orElse",
+          "type_args": {
+            "T": "Int"
+          },
+          "constraints": {
+            "T": "Value"
+          },
+          "strategy": "monomorphized",
+          "runtime_dispatch": false
+        },
+        "app.orElse$g$Bool": {
+          "origin": "app.orElse",
+          "type_args": {
+            "T": "Bool"
+          },
+          "constraints": {
+            "T": "Value"
+          },
+          "strategy": "monomorphized",
+          "runtime_dispatch": false
+        }
+      }
+    },
+    {
+      "id": "cross_module_number",
+      "accepted": true,
+      "diagnostics": [],
+      "unsupported": [],
+      "specializations": {
+        "math.twice$g$Int": {
+          "origin": "math.twice",
+          "type_args": {
+            "T": "Int"
+          },
+          "constraints": {
+            "T": "Number"
+          },
+          "strategy": "monomorphized",
+          "runtime_dispatch": false
+        }
+      }
+    }
+  ],
+  "negative_cases": [
+    {
+      "id": "constraint_required",
+      "ok": true,
+      "expected": "GENERIC_CONSTRAINT_REQUIRED",
+      "codes": [
+        "GENERIC_CONSTRAINT_REQUIRED",
+        "GENERIC_CONSTRAINT_VIOLATION"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "unknown_constraint",
+      "ok": true,
+      "expected": "UNKNOWN_GENERIC_CONSTRAINT",
+      "codes": [
+        "UNKNOWN_GENERIC_CONSTRAINT",
+        "GENERIC_CONSTRAINT_VIOLATION"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "constraint_violation",
+      "ok": true,
+      "expected": "GENERIC_CONSTRAINT_VIOLATION",
+      "codes": [
+        "GENERIC_CONSTRAINT_VIOLATION"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "inference_conflict",
+      "ok": true,
+      "expected": "GENERIC_INFERENCE_CONFLICT",
+      "codes": [
+        "GENERIC_INFERENCE_CONFLICT"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "not_inferable",
+      "ok": true,
+      "expected": "GENERIC_TYPE_NOT_INFERABLE",
+      "codes": [
+        "GENERIC_TYPE_NOT_INFERABLE",
+        "GENERIC_TYPE_NOT_INFERRED"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "operation_exceeds_constraint",
+      "ok": true,
+      "expected": "GENERIC_OPERATION_NOT_ALLOWED",
+      "codes": [
+        "GENERIC_OPERATION_NOT_ALLOWED"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "generic_entry",
+      "ok": true,
+      "expected": "generic_entry",
+      "codes": [],
+      "unsupported": [
+        "generic_entry",
+        "entry_abi_type",
+        "entry_abi_type"
+      ]
+    },
+    {
+      "id": "generic_data_deferred",
+      "ok": true,
+      "expected": "generic_data_type",
+      "codes": [],
+      "unsupported": [
+        "generic_data_type",
+        "adt_payload_type"
+      ]
+    }
+  ],
+  "negative_cases_ok": true,
+  "mutation_test": {
+    "ok": true,
+    "source": 9,
+    "mutated_cfg": 6,
+    "before": "math.twice$g$Int",
+    "after": "math.inc"
+  },
+  "evidence": {
+    "e_gpc04_c220_inline_constraints_mono_selected": true,
+    "e_explicit_constraint_validation": true,
+    "e_deterministic_argument_inference": true,
+    "e_option_generic_algorithm": true,
+    "e_cross_module_generic_specialization": true,
+    "e_monomorphized_no_runtime_dispatch": true,
+    "e_generic_cfg_verification": true,
+    "e_four_way_generic_equivalence": true,
+    "e_negative_generic_boundaries": true,
+    "e_independent_specialization_corruption_detected": true,
+    "e_next_gate_selected_by_analyzer": true
+  },
+  "status": "PROVED",
+  "blockers": [],
+  "witness": [],
+  "proved": true
+}

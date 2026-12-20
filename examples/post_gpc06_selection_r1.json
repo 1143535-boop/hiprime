@@ -1,0 +1,63 @@
+{
+  "authority_effect": "NONE",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "details": {
+    "H_FFI_ABI_LAYOUT": {
+      "blockers": [],
+      "dependency_status": "PROVED",
+      "hard_falsifiers": [],
+      "hits": [],
+      "missing_attack_classes": [],
+      "unknown_attacks": []
+    },
+    "H_GPU_QUANTUM_RUNTIME": {
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED",
+      "hard_falsifiers": [],
+      "hits": [
+        "manufacturing_or_scaling",
+        "evidence_quality"
+      ],
+      "missing_attack_classes": [],
+      "unknown_attacks": []
+    },
+    "H_OPTIMIZER_PERF_PROOFS": {
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED",
+      "hard_falsifiers": [],
+      "hits": [
+        "confounding"
+      ],
+      "missing_attack_classes": [],
+      "unknown_attacks": []
+    },
+    "H_WASM_PORTABLE_BACKEND": {
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED",
+      "hard_falsifiers": [],
+      "hits": [
+        "translation_failure"
+      ],
+      "missing_attack_classes": [],
+      "unknown_attacks": []
+    }
+  },
+  "expected_next": "H_FFI_ABI_LAYOUT",
+  "global_optimum_claim": false,
+  "schema": "POST_GPC06_NEXT_SELECTION_R1",
+  "scope": "bounded next-feasible gate selection after GPC-06; not a global optimum claim",
+  "selected_next": "H_FFI_ABI_LAYOUT",
+  "selection_unique": true,
+  "status_by_hypothesis": {
+    "H_FFI_ABI_LAYOUT": "SURVIVES",
+    "H_GPU_QUANTUM_RUNTIME": "DOMINATED",
+    "H_OPTIMIZER_PERF_PROOFS": "DOMINATED",
+    "H_WASM_PORTABLE_BACKEND": "DOMINATED"
+  }
+}

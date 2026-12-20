@@ -1,0 +1,71 @@
+{
+  "schema": "REVISION17_TARGETED_REGRESSION_R1",
+  "date": "2026-10-15",
+  "strategy": "limit-safe targeted regression: rerun all language/GPC layers whose shared frontend/program linker or CLI changed; reuse older analyzer/reference evidence only when responsible modules remain byte-identical to Revision 16",
+  "pytest": {
+    "command": "python -m pytest -q tests/test_own_language_frontend_r1.py tests/test_own_language_e2e_r1.py tests/test_post_mvp_gpc01.py tests/test_gpc02_loops_lifetimes.py tests/test_gpc03_algebraic_data.py tests/test_gpc04_constrained_generics.py tests/test_gpc05_typed_errors_cleanup.py tests/test_gpc06_structured_concurrency.py tests/test_gpc07_ffi_abi_layout.py",
+    "passed": 28,
+    "failed": 0,
+    "duration_seconds": 24.2
+  },
+  "practical_cli_link": {
+    "command": "python -m compiler_lab.cli own-program-compile app.lang --entry app.main --exe app.out --emit-c app.c --link foreign.c",
+    "compile_ok": true,
+    "run_input": 5,
+    "expected_result": 12,
+    "observed": "RESULT:I:12",
+    "ok": true
+  },
+  "fresh_gpc07": {
+    "claim_status": "PROVED",
+    "cases": 20,
+    "compiled_executions": 40,
+    "mismatches": 0
+  },
+  "changed_existing_modules": [
+    "compiler_lab/cli.py",
+    "compiler_lab/own_language.py",
+    "compiler_lab/own_language_program.py",
+    "compiler_lab/post_mvp_planning.py"
+  ],
+  "unchanged_compiler_modules_count": 36,
+  "unchanged_compiler_modules_sha256": {
+    "compiler_lab/__init__.py": "4e355f0bbe802f02da3fda2d8c976b0284c7827e369ae871bec8ee6a079b2359",
+    "compiler_lab/analyzer.py": "32d9d3e61274b26119a01bf9c70ca31bcf02957e6b8d19362e453d19a9774821",
+    "compiler_lab/backend.py": "64da8dc313bcad759d4791b3b0afacf966755505d50e6fa92189bbf733e44e55",
+    "compiler_lab/backend_validation.py": "c13eb6eb4999024ecb8b8b2961177d6a1501f8127318dd86c695f32cf4bd1d3e",
+    "compiler_lab/canon.py": "8210249327107e7a32445966980db165c9d80fb2574fc26a62ba988bc56ae5da",
+    "compiler_lab/canon_audit.py": "dc6168190696c7921adc8c0ba75e4e64f4e18f657687e5e24f1b289b8945cfed",
+    "compiler_lab/cfg_ssa.py": "51cbc591415a4d7717aed7051721391e0aefd6b769ba1059ab196366be6f555d",
+    "compiler_lab/cfg_validation.py": "4581acc1289b4c38bc24ce79f5e20e7f25a52bc896525a47ec8ea6e750dca4f1",
+    "compiler_lab/effect.py": "18c45053277bd0514d04338570384ccb929c740826c3a8b22c6aa472b476c99d",
+    "compiler_lab/effect_adapter.py": "ca08d0cb0eb2fca6bd20e93feac59c040fadf8646b3066a54df88a4ba7fc9824",
+    "compiler_lab/effect_validation.py": "41eca410a079e62656ea0cc251645f4c527ef3c93699a26669fc7bbc7e4bdbd9",
+    "compiler_lab/gpc02_validation.py": "a34f19908547edd4d5b7c1232c91ea2a658a2a307881b9b79fe7d831757dc7b6",
+    "compiler_lab/gpc03_validation.py": "2656ecb0418754ac042e84da16504f48918b319d368fee914c9100bf6936e856",
+    "compiler_lab/gpc04_validation.py": "45a0e8a21aa08e6a2825846b7bb8a5a454529651b312b83aca09f28ec0053cc2",
+    "compiler_lab/gpc05_validation.py": "9d2986ab79655b4aa000742cd67c4c341c296816c780093c4183403a8dd6fbf0",
+    "compiler_lab/gpc06_validation.py": "de97824bb7b5efbcee0a9c66fc31836421ad7baf1080383ceba5b02bd4ab4a2d",
+    "compiler_lab/language_design.py": "402e247bce5d826a97f1c3c4cdd1de84ba215b5dc6dc44e060710a13d3bd56d8",
+    "compiler_lab/language_semantics.py": "6978621c3d1683f6e89e10994707a3e5369761d82b8f4e6679646b41ffbc9796",
+    "compiler_lab/lexer.py": "2f3bcddb0e08ae14485519e380b558fb92cec6ab883deae670b5b266465ccb47",
+    "compiler_lab/model.py": "7ca414745231c40df427fc930c76902c3cebab4d613c771117ced57f47bbcbdf",
+    "compiler_lab/own_language_design.py": "8eb3fe1fd04358d6f0db1f02d4f62c44adf6921bfe63873fc3e127b9f39eceb1",
+    "compiler_lab/own_language_e2e.py": "f56b6762528fd9f9e338de09ee2ab5f9c0e47eb52a71ae15df102d4715e625d1",
+    "compiler_lab/own_language_e2e_validation.py": "33250f6b00ba7699461b0cf1cbae80b1ff7447d72e208965bd9e4797fc356b4a",
+    "compiler_lab/own_language_validation.py": "a44aebb671f63680dbe4b415a04cc443a24a4553d2a54c045f8337370e043cb6",
+    "compiler_lab/ownership.py": "8586fd2cd9b7e502c2836801a39456d57e6a2124dd63abdfe1df0ef41968a182",
+    "compiler_lab/ownership_adapter.py": "3917950505b0ee7b1755da0e3c5e891e28ed797eeaa411998f7b6b6962b0eaa5",
+    "compiler_lab/ownership_validation.py": "d66c25392cffd53cd5d282fb03454d023d85944923b9b767e893f5a33350aadd",
+    "compiler_lab/post_mvp_validation.py": "b048295d468bf92e9e04ecde2d6c917d6bfb399e9e85c4c36c862b1259251632",
+    "compiler_lab/probes.py": "c49bef51efdbdf6a6bc91fac4a0fead0fddb1dcc7b121802bb0940d348eb5db2",
+    "compiler_lab/profiles.py": "ade76e6a11426eac62ac7accdaaf3214e886843d80058b49639990d7bd004e98",
+    "compiler_lab/reference.py": "6ccb97a87085950c937c657d2fdc03c8a3ef08aaf625b69dbb240f798d17f7d8",
+    "compiler_lab/scope.py": "2bb90fa0f4a6a2d1a98560e82a525270adba285866d9e91775933f1926d8c6a3",
+    "compiler_lab/scope_validation.py": "53d8440c53ed44e27409fc59b91365532d76163c4f3bf145e73129a3114cb55d",
+    "compiler_lab/self_audit.py": "93036a91a6609a2962db87476ba24fc1f5c879d60fe0a80bb0ac507194d5d3ae",
+    "compiler_lab/type_validation.py": "257445aff30f91ecb6989a77963dad941532defb05f59bb7a44438de0c382461",
+    "compiler_lab/typecheck.py": "a8793e7d844e5f9ade94e9b5a0caef08e515f210ba48b0182adedac50179638d"
+  },
+  "reuse_rule": "Prior proofs may be reused only for evidence owned by byte-identical modules; changed CLI/frontend/program linker/planner code is covered by fresh targeted regression and a real external-link CLI execution."
+}

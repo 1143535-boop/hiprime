@@ -1,0 +1,1688 @@
+{
+  "schema": "CFG_SSA_VALIDATION_R1",
+  "contract": {
+    "structured_typed_semantic_ir": true,
+    "basic_blocks": true,
+    "terminators": [
+      "jump",
+      "branch",
+      "return"
+    ],
+    "ssa_single_definition": true,
+    "branch_phi_join": true,
+    "iterative_dominance": true,
+    "use_before_def_check": true,
+    "type_annotation_preserved": true,
+    "ownership_annotation_preserved": true,
+    "effect_annotation_preserved": true,
+    "loops": false,
+    "exceptions_as_cfg_edges": false,
+    "memory_ssa": false
+  },
+  "fixture_count": 8,
+  "semantic_ok": true,
+  "phi_seen": true,
+  "annotation_preservation_ok": true,
+  "interpreter_equivalence": {
+    "cases": 10,
+    "mismatches": [],
+    "proved": true
+  },
+  "independent_dominance_oracle": "all simple entry-to-block path intersection",
+  "mutation_tests": [
+    {
+      "id": "phi_pred_removed",
+      "rejected": true,
+      "codes": [
+        "PHI_PREDECESSOR_MISMATCH"
+      ]
+    },
+    {
+      "id": "terminator_removed",
+      "rejected": true,
+      "codes": [
+        "MISSING_TERMINATOR",
+        "PHI_PREDECESSOR_MISMATCH"
+      ]
+    },
+    {
+      "id": "annotation_corrupt",
+      "rejected": true,
+      "codes": [
+        "ANNOTATION_LOSS"
+      ]
+    }
+  ],
+  "mutation_tests_ok": true,
+  "rows": [
+    {
+      "id": "straight",
+      "expected_accept": true,
+      "actual_accept": true,
+      "ok": true,
+      "codes": [],
+      "dominance_oracle_ok": true,
+      "lowering": {
+        "contract": "CFG_SSA_SUBSET_R1",
+        "accepted": true,
+        "function": {
+          "name": "f",
+          "params": [],
+          "return_type": "Int",
+          "function_effects": [],
+          "entry": "b0_entry",
+          "blocks": [
+            {
+              "id": "b0_entry",
+              "instructions": [
+                {
+                  "op": "const",
+                  "result": "v0",
+                  "args": [],
+                  "literal": 2,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "value",
+                    "effects": []
+                  },
+                  "phi_inputs": {}
+                },
+                {
+                  "op": "bind",
+                  "result": "v1",
+                  "args": [
+                    "v0"
+                  ],
+                  "literal": null,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "value",
+                    "effects": []
+                  },
+                  "phi_inputs": {}
+                }
+              ],
+              "terminator": {
+                "kind": "return",
+                "target": null,
+                "true": null,
+                "false": null,
+                "cond": null,
+                "value": "v1"
+              }
+            }
+          ],
+          "values": {
+            "v0": {
+              "id": "v0",
+              "source_name": null,
+              "type": "Int",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b0_entry",
+              "def_index": 0,
+              "kind": "instruction"
+            },
+            "v1": {
+              "id": "v1",
+              "source_name": "x",
+              "type": "Int",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b0_entry",
+              "def_index": 1,
+              "kind": "instruction"
+            }
+          },
+          "source_contract": "TYPED_SEMANTIC_IR_R1",
+          "cfg_contract": "CFG_SSA_SUBSET_R1"
+        },
+        "diagnostics": [],
+        "unsupported": []
+      },
+      "verification": {
+        "accepted": true,
+        "diagnostics": [],
+        "dominators": {
+          "b0_entry": [
+            "b0_entry"
+          ]
+        },
+        "predecessors": {
+          "b0_entry": []
+        },
+        "successors": {
+          "b0_entry": []
+        }
+      }
+    },
+    {
+      "id": "branch_phi",
+      "expected_accept": true,
+      "actual_accept": true,
+      "ok": true,
+      "codes": [],
+      "dominance_oracle_ok": true,
+      "lowering": {
+        "contract": "CFG_SSA_SUBSET_R1",
+        "accepted": true,
+        "function": {
+          "name": "f",
+          "params": [
+            "v0"
+          ],
+          "return_type": "Int",
+          "function_effects": [],
+          "entry": "b0_entry",
+          "blocks": [
+            {
+              "id": "b0_entry",
+              "instructions": [
+                {
+                  "op": "const",
+                  "result": "v1",
+                  "args": [],
+                  "literal": 1,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "value",
+                    "effects": []
+                  },
+                  "phi_inputs": {}
+                },
+                {
+                  "op": "bind",
+                  "result": "v2",
+                  "args": [
+                    "v1"
+                  ],
+                  "literal": null,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "value",
+                    "effects": []
+                  },
+                  "phi_inputs": {}
+                }
+              ],
+              "terminator": {
+                "kind": "branch",
+                "target": null,
+                "true": "b1_then",
+                "false": "b2_else",
+                "cond": "v0",
+                "value": null
+              }
+            },
+            {
+              "id": "b1_then",
+              "instructions": [
+                {
+                  "op": "const",
+                  "result": "v3",
+                  "args": [],
+                  "literal": 2,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "value",
+                    "effects": []
+                  },
+                  "phi_inputs": {}
+                },
+                {
+                  "op": "assign",
+                  "result": "v4",
+                  "args": [
+                    "v3"
+                  ],
+                  "literal": null,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "value",
+                    "effects": []
+                  },
+                  "phi_inputs": {}
+                }
+              ],
+              "terminator": {
+                "kind": "jump",
+                "target": "b3_merge",
+                "true": null,
+                "false": null,
+                "cond": null,
+                "value": null
+              }
+            },
+            {
+              "id": "b2_else",
+              "instructions": [
+                {
+                  "op": "const",
+                  "result": "v5",
+                  "args": [],
+                  "literal": 3,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "value",
+                    "effects": []
+                  },
+                  "phi_inputs": {}
+                },
+                {
+                  "op": "assign",
+                  "result": "v6",
+                  "args": [
+                    "v5"
+                  ],
+                  "literal": null,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "value",
+                    "effects": []
+                  },
+                  "phi_inputs": {}
+                }
+              ],
+              "terminator": {
+                "kind": "jump",
+                "target": "b3_merge",
+                "true": null,
+                "false": null,
+                "cond": null,
+                "value": null
+              }
+            },
+            {
+              "id": "b3_merge",
+              "instructions": [
+                {
+                  "op": "phi",
+                  "result": "v7",
+                  "args": [],
+                  "literal": null,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "value",
+                    "effects": []
+                  },
+                  "phi_inputs": {
+                    "b1_then": "v4",
+                    "b2_else": "v6"
+                  }
+                }
+              ],
+              "terminator": {
+                "kind": "return",
+                "target": null,
+                "true": null,
+                "false": null,
+                "cond": null,
+                "value": "v7"
+              }
+            }
+          ],
+          "values": {
+            "v0": {
+              "id": "v0",
+              "source_name": "c",
+              "type": "Bool",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b0_entry",
+              "def_index": -1,
+              "kind": "param"
+            },
+            "v1": {
+              "id": "v1",
+              "source_name": null,
+              "type": "Int",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b0_entry",
+              "def_index": 0,
+              "kind": "instruction"
+            },
+            "v2": {
+              "id": "v2",
+              "source_name": "x",
+              "type": "Int",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b0_entry",
+              "def_index": 1,
+              "kind": "instruction"
+            },
+            "v3": {
+              "id": "v3",
+              "source_name": null,
+              "type": "Int",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b1_then",
+              "def_index": 0,
+              "kind": "instruction"
+            },
+            "v4": {
+              "id": "v4",
+              "source_name": "x",
+              "type": "Int",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b1_then",
+              "def_index": 1,
+              "kind": "instruction"
+            },
+            "v5": {
+              "id": "v5",
+              "source_name": null,
+              "type": "Int",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b2_else",
+              "def_index": 0,
+              "kind": "instruction"
+            },
+            "v6": {
+              "id": "v6",
+              "source_name": "x",
+              "type": "Int",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b2_else",
+              "def_index": 1,
+              "kind": "instruction"
+            },
+            "v7": {
+              "id": "v7",
+              "source_name": "x",
+              "type": "Int",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b3_merge",
+              "def_index": 0,
+              "kind": "phi"
+            }
+          },
+          "source_contract": "TYPED_SEMANTIC_IR_R1",
+          "cfg_contract": "CFG_SSA_SUBSET_R1"
+        },
+        "diagnostics": [],
+        "unsupported": []
+      },
+      "verification": {
+        "accepted": true,
+        "diagnostics": [],
+        "dominators": {
+          "b0_entry": [
+            "b0_entry"
+          ],
+          "b1_then": [
+            "b0_entry",
+            "b1_then"
+          ],
+          "b2_else": [
+            "b0_entry",
+            "b2_else"
+          ],
+          "b3_merge": [
+            "b0_entry",
+            "b3_merge"
+          ]
+        },
+        "predecessors": {
+          "b0_entry": [],
+          "b1_then": [
+            "b0_entry"
+          ],
+          "b2_else": [
+            "b0_entry"
+          ],
+          "b3_merge": [
+            "b1_then",
+            "b2_else"
+          ]
+        },
+        "successors": {
+          "b0_entry": [
+            "b1_then",
+            "b2_else"
+          ],
+          "b1_then": [
+            "b3_merge"
+          ],
+          "b2_else": [
+            "b3_merge"
+          ],
+          "b3_merge": []
+        }
+      }
+    },
+    {
+      "id": "nested_phi",
+      "expected_accept": true,
+      "actual_accept": true,
+      "ok": true,
+      "codes": [],
+      "dominance_oracle_ok": true,
+      "lowering": {
+        "contract": "CFG_SSA_SUBSET_R1",
+        "accepted": true,
+        "function": {
+          "name": "f",
+          "params": [
+            "v0",
+            "v1"
+          ],
+          "return_type": "Int",
+          "function_effects": [],
+          "entry": "b0_entry",
+          "blocks": [
+            {
+              "id": "b0_entry",
+              "instructions": [
+                {
+                  "op": "const",
+                  "result": "v2",
+                  "args": [],
+                  "literal": 1,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "owned",
+                    "effects": [
+                      "io"
+                    ]
+                  },
+                  "phi_inputs": {}
+                },
+                {
+                  "op": "bind",
+                  "result": "v3",
+                  "args": [
+                    "v2"
+                  ],
+                  "literal": null,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "owned",
+                    "effects": [
+                      "io"
+                    ]
+                  },
+                  "phi_inputs": {}
+                }
+              ],
+              "terminator": {
+                "kind": "branch",
+                "target": null,
+                "true": "b1_then",
+                "false": "b2_else",
+                "cond": "v0",
+                "value": null
+              }
+            },
+            {
+              "id": "b1_then",
+              "instructions": [],
+              "terminator": {
+                "kind": "branch",
+                "target": null,
+                "true": "b4_then",
+                "false": "b5_else",
+                "cond": "v1",
+                "value": null
+              }
+            },
+            {
+              "id": "b2_else",
+              "instructions": [
+                {
+                  "op": "const",
+                  "result": "v9",
+                  "args": [],
+                  "literal": 9,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "owned",
+                    "effects": [
+                      "io"
+                    ]
+                  },
+                  "phi_inputs": {}
+                },
+                {
+                  "op": "assign",
+                  "result": "v10",
+                  "args": [
+                    "v9"
+                  ],
+                  "literal": null,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "owned",
+                    "effects": [
+                      "io"
+                    ]
+                  },
+                  "phi_inputs": {}
+                }
+              ],
+              "terminator": {
+                "kind": "jump",
+                "target": "b3_merge",
+                "true": null,
+                "false": null,
+                "cond": null,
+                "value": null
+              }
+            },
+            {
+              "id": "b3_merge",
+              "instructions": [
+                {
+                  "op": "phi",
+                  "result": "v11",
+                  "args": [],
+                  "literal": null,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "owned",
+                    "effects": [
+                      "io"
+                    ]
+                  },
+                  "phi_inputs": {
+                    "b6_merge": "v8",
+                    "b2_else": "v10"
+                  }
+                }
+              ],
+              "terminator": {
+                "kind": "return",
+                "target": null,
+                "true": null,
+                "false": null,
+                "cond": null,
+                "value": "v11"
+              }
+            },
+            {
+              "id": "b4_then",
+              "instructions": [
+                {
+                  "op": "const",
+                  "result": "v4",
+                  "args": [],
+                  "literal": 7,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "owned",
+                    "effects": [
+                      "io"
+                    ]
+                  },
+                  "phi_inputs": {}
+                },
+                {
+                  "op": "assign",
+                  "result": "v5",
+                  "args": [
+                    "v4"
+                  ],
+                  "literal": null,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "owned",
+                    "effects": [
+                      "io"
+                    ]
+                  },
+                  "phi_inputs": {}
+                }
+              ],
+              "terminator": {
+                "kind": "jump",
+                "target": "b6_merge",
+                "true": null,
+                "false": null,
+                "cond": null,
+                "value": null
+              }
+            },
+            {
+              "id": "b5_else",
+              "instructions": [
+                {
+                  "op": "const",
+                  "result": "v6",
+                  "args": [],
+                  "literal": 8,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "owned",
+                    "effects": [
+                      "io"
+                    ]
+                  },
+                  "phi_inputs": {}
+                },
+                {
+                  "op": "assign",
+                  "result": "v7",
+                  "args": [
+                    "v6"
+                  ],
+                  "literal": null,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "owned",
+                    "effects": [
+                      "io"
+                    ]
+                  },
+                  "phi_inputs": {}
+                }
+              ],
+              "terminator": {
+                "kind": "jump",
+                "target": "b6_merge",
+                "true": null,
+                "false": null,
+                "cond": null,
+                "value": null
+              }
+            },
+            {
+              "id": "b6_merge",
+              "instructions": [
+                {
+                  "op": "phi",
+                  "result": "v8",
+                  "args": [],
+                  "literal": null,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "owned",
+                    "effects": [
+                      "io"
+                    ]
+                  },
+                  "phi_inputs": {
+                    "b4_then": "v5",
+                    "b5_else": "v7"
+                  }
+                }
+              ],
+              "terminator": {
+                "kind": "jump",
+                "target": "b3_merge",
+                "true": null,
+                "false": null,
+                "cond": null,
+                "value": null
+              }
+            }
+          ],
+          "values": {
+            "v0": {
+              "id": "v0",
+              "source_name": "a",
+              "type": "Bool",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b0_entry",
+              "def_index": -1,
+              "kind": "param"
+            },
+            "v1": {
+              "id": "v1",
+              "source_name": "b",
+              "type": "Bool",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b0_entry",
+              "def_index": -1,
+              "kind": "param"
+            },
+            "v2": {
+              "id": "v2",
+              "source_name": null,
+              "type": "Int",
+              "ownership": "owned",
+              "effects": [
+                "io"
+              ],
+              "def_block": "b0_entry",
+              "def_index": 0,
+              "kind": "instruction"
+            },
+            "v3": {
+              "id": "v3",
+              "source_name": "x",
+              "type": "Int",
+              "ownership": "owned",
+              "effects": [
+                "io"
+              ],
+              "def_block": "b0_entry",
+              "def_index": 1,
+              "kind": "instruction"
+            },
+            "v4": {
+              "id": "v4",
+              "source_name": null,
+              "type": "Int",
+              "ownership": "owned",
+              "effects": [
+                "io"
+              ],
+              "def_block": "b4_then",
+              "def_index": 0,
+              "kind": "instruction"
+            },
+            "v5": {
+              "id": "v5",
+              "source_name": "x",
+              "type": "Int",
+              "ownership": "owned",
+              "effects": [
+                "io"
+              ],
+              "def_block": "b4_then",
+              "def_index": 1,
+              "kind": "instruction"
+            },
+            "v6": {
+              "id": "v6",
+              "source_name": null,
+              "type": "Int",
+              "ownership": "owned",
+              "effects": [
+                "io"
+              ],
+              "def_block": "b5_else",
+              "def_index": 0,
+              "kind": "instruction"
+            },
+            "v7": {
+              "id": "v7",
+              "source_name": "x",
+              "type": "Int",
+              "ownership": "owned",
+              "effects": [
+                "io"
+              ],
+              "def_block": "b5_else",
+              "def_index": 1,
+              "kind": "instruction"
+            },
+            "v8": {
+              "id": "v8",
+              "source_name": "x",
+              "type": "Int",
+              "ownership": "owned",
+              "effects": [
+                "io"
+              ],
+              "def_block": "b6_merge",
+              "def_index": 0,
+              "kind": "phi"
+            },
+            "v9": {
+              "id": "v9",
+              "source_name": null,
+              "type": "Int",
+              "ownership": "owned",
+              "effects": [
+                "io"
+              ],
+              "def_block": "b2_else",
+              "def_index": 0,
+              "kind": "instruction"
+            },
+            "v10": {
+              "id": "v10",
+              "source_name": "x",
+              "type": "Int",
+              "ownership": "owned",
+              "effects": [
+                "io"
+              ],
+              "def_block": "b2_else",
+              "def_index": 1,
+              "kind": "instruction"
+            },
+            "v11": {
+              "id": "v11",
+              "source_name": "x",
+              "type": "Int",
+              "ownership": "owned",
+              "effects": [
+                "io"
+              ],
+              "def_block": "b3_merge",
+              "def_index": 0,
+              "kind": "phi"
+            }
+          },
+          "source_contract": "TYPED_SEMANTIC_IR_R1",
+          "cfg_contract": "CFG_SSA_SUBSET_R1"
+        },
+        "diagnostics": [],
+        "unsupported": []
+      },
+      "verification": {
+        "accepted": true,
+        "diagnostics": [],
+        "dominators": {
+          "b0_entry": [
+            "b0_entry"
+          ],
+          "b1_then": [
+            "b0_entry",
+            "b1_then"
+          ],
+          "b2_else": [
+            "b0_entry",
+            "b2_else"
+          ],
+          "b3_merge": [
+            "b0_entry",
+            "b3_merge"
+          ],
+          "b4_then": [
+            "b0_entry",
+            "b1_then",
+            "b4_then"
+          ],
+          "b5_else": [
+            "b0_entry",
+            "b1_then",
+            "b5_else"
+          ],
+          "b6_merge": [
+            "b0_entry",
+            "b1_then",
+            "b6_merge"
+          ]
+        },
+        "predecessors": {
+          "b0_entry": [],
+          "b1_then": [
+            "b0_entry"
+          ],
+          "b2_else": [
+            "b0_entry"
+          ],
+          "b3_merge": [
+            "b2_else",
+            "b6_merge"
+          ],
+          "b4_then": [
+            "b1_then"
+          ],
+          "b5_else": [
+            "b1_then"
+          ],
+          "b6_merge": [
+            "b4_then",
+            "b5_else"
+          ]
+        },
+        "successors": {
+          "b0_entry": [
+            "b1_then",
+            "b2_else"
+          ],
+          "b1_then": [
+            "b4_then",
+            "b5_else"
+          ],
+          "b2_else": [
+            "b3_merge"
+          ],
+          "b3_merge": [],
+          "b4_then": [
+            "b6_merge"
+          ],
+          "b5_else": [
+            "b6_merge"
+          ],
+          "b6_merge": [
+            "b3_merge"
+          ]
+        }
+      }
+    },
+    {
+      "id": "arithmetic",
+      "expected_accept": true,
+      "actual_accept": true,
+      "ok": true,
+      "codes": [],
+      "dominance_oracle_ok": true,
+      "lowering": {
+        "contract": "CFG_SSA_SUBSET_R1",
+        "accepted": true,
+        "function": {
+          "name": "f",
+          "params": [
+            "v0"
+          ],
+          "return_type": "Int",
+          "function_effects": [],
+          "entry": "b0_entry",
+          "blocks": [
+            {
+              "id": "b0_entry",
+              "instructions": [
+                {
+                  "op": "const",
+                  "result": "v1",
+                  "args": [],
+                  "literal": 2,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "value",
+                    "effects": []
+                  },
+                  "phi_inputs": {}
+                },
+                {
+                  "op": "mul",
+                  "result": "v2",
+                  "args": [
+                    "v0",
+                    "v1"
+                  ],
+                  "literal": null,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "value",
+                    "effects": []
+                  },
+                  "phi_inputs": {}
+                },
+                {
+                  "op": "bind",
+                  "result": "v3",
+                  "args": [
+                    "v2"
+                  ],
+                  "literal": null,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "value",
+                    "effects": []
+                  },
+                  "phi_inputs": {}
+                },
+                {
+                  "op": "const",
+                  "result": "v4",
+                  "args": [],
+                  "literal": 1,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "value",
+                    "effects": []
+                  },
+                  "phi_inputs": {}
+                },
+                {
+                  "op": "add",
+                  "result": "v5",
+                  "args": [
+                    "v3",
+                    "v4"
+                  ],
+                  "literal": null,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "value",
+                    "effects": []
+                  },
+                  "phi_inputs": {}
+                }
+              ],
+              "terminator": {
+                "kind": "return",
+                "target": null,
+                "true": null,
+                "false": null,
+                "cond": null,
+                "value": "v5"
+              }
+            }
+          ],
+          "values": {
+            "v0": {
+              "id": "v0",
+              "source_name": "x",
+              "type": "Int",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b0_entry",
+              "def_index": -1,
+              "kind": "param"
+            },
+            "v1": {
+              "id": "v1",
+              "source_name": null,
+              "type": "Int",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b0_entry",
+              "def_index": 0,
+              "kind": "instruction"
+            },
+            "v2": {
+              "id": "v2",
+              "source_name": null,
+              "type": "Int",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b0_entry",
+              "def_index": 1,
+              "kind": "instruction"
+            },
+            "v3": {
+              "id": "v3",
+              "source_name": "y",
+              "type": "Int",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b0_entry",
+              "def_index": 2,
+              "kind": "instruction"
+            },
+            "v4": {
+              "id": "v4",
+              "source_name": null,
+              "type": "Int",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b0_entry",
+              "def_index": 3,
+              "kind": "instruction"
+            },
+            "v5": {
+              "id": "v5",
+              "source_name": null,
+              "type": "Int",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b0_entry",
+              "def_index": 4,
+              "kind": "instruction"
+            }
+          },
+          "source_contract": "TYPED_SEMANTIC_IR_R1",
+          "cfg_contract": "CFG_SSA_SUBSET_R1"
+        },
+        "diagnostics": [],
+        "unsupported": []
+      },
+      "verification": {
+        "accepted": true,
+        "diagnostics": [],
+        "dominators": {
+          "b0_entry": [
+            "b0_entry"
+          ]
+        },
+        "predecessors": {
+          "b0_entry": []
+        },
+        "successors": {
+          "b0_entry": []
+        }
+      }
+    },
+    {
+      "id": "use_before_def",
+      "expected_accept": false,
+      "actual_accept": false,
+      "ok": true,
+      "codes": [
+        "USE_BEFORE_DEF",
+        "RETURN_TYPE_MISMATCH"
+      ],
+      "dominance_oracle_ok": true,
+      "lowering": {
+        "contract": "CFG_SSA_SUBSET_R1",
+        "accepted": false,
+        "function": {
+          "name": "f",
+          "params": [],
+          "return_type": "Int",
+          "function_effects": [],
+          "entry": "b0_entry",
+          "blocks": [
+            {
+              "id": "b0_entry",
+              "instructions": [],
+              "terminator": {
+                "kind": "return",
+                "target": null,
+                "true": null,
+                "false": null,
+                "cond": null,
+                "value": null
+              }
+            }
+          ],
+          "values": {},
+          "source_contract": "TYPED_SEMANTIC_IR_R1",
+          "cfg_contract": "CFG_SSA_SUBSET_R1"
+        },
+        "diagnostics": [
+          {
+            "code": "USE_BEFORE_DEF",
+            "severity": "error",
+            "message": "x has no reaching definition",
+            "detail": {
+              "name": "x",
+              "block": "b0_entry"
+            }
+          },
+          {
+            "code": "RETURN_TYPE_MISMATCH",
+            "severity": "error",
+            "message": "return Void != Int",
+            "detail": {
+              "actual": "Void",
+              "expected": "Int"
+            }
+          }
+        ],
+        "unsupported": []
+      },
+      "verification": {
+        "accepted": true,
+        "diagnostics": [],
+        "dominators": {
+          "b0_entry": [
+            "b0_entry"
+          ]
+        },
+        "predecessors": {
+          "b0_entry": []
+        },
+        "successors": {
+          "b0_entry": []
+        }
+      }
+    },
+    {
+      "id": "partial_branch_def",
+      "expected_accept": false,
+      "actual_accept": false,
+      "ok": true,
+      "codes": [
+        "USE_BEFORE_DEF",
+        "RETURN_TYPE_MISMATCH"
+      ],
+      "dominance_oracle_ok": true,
+      "lowering": {
+        "contract": "CFG_SSA_SUBSET_R1",
+        "accepted": false,
+        "function": {
+          "name": "f",
+          "params": [
+            "v0"
+          ],
+          "return_type": "Int",
+          "function_effects": [],
+          "entry": "b0_entry",
+          "blocks": [
+            {
+              "id": "b0_entry",
+              "instructions": [],
+              "terminator": {
+                "kind": "branch",
+                "target": null,
+                "true": "b1_then",
+                "false": "b2_else",
+                "cond": "v0",
+                "value": null
+              }
+            },
+            {
+              "id": "b1_then",
+              "instructions": [
+                {
+                  "op": "const",
+                  "result": "v1",
+                  "args": [],
+                  "literal": 1,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "value",
+                    "effects": []
+                  },
+                  "phi_inputs": {}
+                },
+                {
+                  "op": "bind",
+                  "result": "v2",
+                  "args": [
+                    "v1"
+                  ],
+                  "literal": null,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "value",
+                    "effects": []
+                  },
+                  "phi_inputs": {}
+                }
+              ],
+              "terminator": {
+                "kind": "jump",
+                "target": "b3_merge",
+                "true": null,
+                "false": null,
+                "cond": null,
+                "value": null
+              }
+            },
+            {
+              "id": "b2_else",
+              "instructions": [],
+              "terminator": {
+                "kind": "jump",
+                "target": "b3_merge",
+                "true": null,
+                "false": null,
+                "cond": null,
+                "value": null
+              }
+            },
+            {
+              "id": "b3_merge",
+              "instructions": [],
+              "terminator": {
+                "kind": "return",
+                "target": null,
+                "true": null,
+                "false": null,
+                "cond": null,
+                "value": null
+              }
+            }
+          ],
+          "values": {
+            "v0": {
+              "id": "v0",
+              "source_name": "c",
+              "type": "Bool",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b0_entry",
+              "def_index": -1,
+              "kind": "param"
+            },
+            "v1": {
+              "id": "v1",
+              "source_name": null,
+              "type": "Int",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b1_then",
+              "def_index": 0,
+              "kind": "instruction"
+            },
+            "v2": {
+              "id": "v2",
+              "source_name": "x",
+              "type": "Int",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b1_then",
+              "def_index": 1,
+              "kind": "instruction"
+            }
+          },
+          "source_contract": "TYPED_SEMANTIC_IR_R1",
+          "cfg_contract": "CFG_SSA_SUBSET_R1"
+        },
+        "diagnostics": [
+          {
+            "code": "USE_BEFORE_DEF",
+            "severity": "error",
+            "message": "x has no reaching definition",
+            "detail": {
+              "name": "x",
+              "block": "b3_merge"
+            }
+          },
+          {
+            "code": "RETURN_TYPE_MISMATCH",
+            "severity": "error",
+            "message": "return Void != Int",
+            "detail": {
+              "actual": "Void",
+              "expected": "Int"
+            }
+          }
+        ],
+        "unsupported": []
+      },
+      "verification": {
+        "accepted": true,
+        "diagnostics": [],
+        "dominators": {
+          "b0_entry": [
+            "b0_entry"
+          ],
+          "b1_then": [
+            "b0_entry",
+            "b1_then"
+          ],
+          "b2_else": [
+            "b0_entry",
+            "b2_else"
+          ],
+          "b3_merge": [
+            "b0_entry",
+            "b3_merge"
+          ]
+        },
+        "predecessors": {
+          "b0_entry": [],
+          "b1_then": [
+            "b0_entry"
+          ],
+          "b2_else": [
+            "b0_entry"
+          ],
+          "b3_merge": [
+            "b1_then",
+            "b2_else"
+          ]
+        },
+        "successors": {
+          "b0_entry": [
+            "b1_then",
+            "b2_else"
+          ],
+          "b1_then": [
+            "b3_merge"
+          ],
+          "b2_else": [
+            "b3_merge"
+          ],
+          "b3_merge": []
+        }
+      }
+    },
+    {
+      "id": "return_type_mismatch",
+      "expected_accept": false,
+      "actual_accept": false,
+      "ok": true,
+      "codes": [
+        "RETURN_TYPE_MISMATCH"
+      ],
+      "dominance_oracle_ok": true,
+      "lowering": {
+        "contract": "CFG_SSA_SUBSET_R1",
+        "accepted": false,
+        "function": {
+          "name": "f",
+          "params": [],
+          "return_type": "Bool",
+          "function_effects": [],
+          "entry": "b0_entry",
+          "blocks": [
+            {
+              "id": "b0_entry",
+              "instructions": [
+                {
+                  "op": "const",
+                  "result": "v0",
+                  "args": [],
+                  "literal": 1,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "value",
+                    "effects": []
+                  },
+                  "phi_inputs": {}
+                }
+              ],
+              "terminator": {
+                "kind": "return",
+                "target": null,
+                "true": null,
+                "false": null,
+                "cond": null,
+                "value": "v0"
+              }
+            }
+          ],
+          "values": {
+            "v0": {
+              "id": "v0",
+              "source_name": null,
+              "type": "Int",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b0_entry",
+              "def_index": 0,
+              "kind": "instruction"
+            }
+          },
+          "source_contract": "TYPED_SEMANTIC_IR_R1",
+          "cfg_contract": "CFG_SSA_SUBSET_R1"
+        },
+        "diagnostics": [
+          {
+            "code": "RETURN_TYPE_MISMATCH",
+            "severity": "error",
+            "message": "return Int != Bool",
+            "detail": {
+              "actual": "Int",
+              "expected": "Bool"
+            }
+          }
+        ],
+        "unsupported": []
+      },
+      "verification": {
+        "accepted": true,
+        "diagnostics": [],
+        "dominators": {
+          "b0_entry": [
+            "b0_entry"
+          ]
+        },
+        "predecessors": {
+          "b0_entry": []
+        },
+        "successors": {
+          "b0_entry": []
+        }
+      }
+    },
+    {
+      "id": "non_bool_branch",
+      "expected_accept": false,
+      "actual_accept": false,
+      "ok": true,
+      "codes": [
+        "NON_BOOL_BRANCH"
+      ],
+      "dominance_oracle_ok": true,
+      "lowering": {
+        "contract": "CFG_SSA_SUBSET_R1",
+        "accepted": false,
+        "function": {
+          "name": "f",
+          "params": [],
+          "return_type": "Int",
+          "function_effects": [],
+          "entry": "b0_entry",
+          "blocks": [
+            {
+              "id": "b0_entry",
+              "instructions": [
+                {
+                  "op": "const",
+                  "result": "v0",
+                  "args": [],
+                  "literal": 1,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "value",
+                    "effects": []
+                  },
+                  "phi_inputs": {}
+                }
+              ],
+              "terminator": {
+                "kind": "branch",
+                "target": null,
+                "true": "b1_then",
+                "false": "b2_else",
+                "cond": "v0",
+                "value": null
+              }
+            },
+            {
+              "id": "b1_then",
+              "instructions": [
+                {
+                  "op": "const",
+                  "result": "v1",
+                  "args": [],
+                  "literal": 1,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "value",
+                    "effects": []
+                  },
+                  "phi_inputs": {}
+                }
+              ],
+              "terminator": {
+                "kind": "return",
+                "target": null,
+                "true": null,
+                "false": null,
+                "cond": null,
+                "value": "v1"
+              }
+            },
+            {
+              "id": "b2_else",
+              "instructions": [
+                {
+                  "op": "const",
+                  "result": "v2",
+                  "args": [],
+                  "literal": 2,
+                  "annotations": {
+                    "type": "Int",
+                    "ownership": "value",
+                    "effects": []
+                  },
+                  "phi_inputs": {}
+                }
+              ],
+              "terminator": {
+                "kind": "return",
+                "target": null,
+                "true": null,
+                "false": null,
+                "cond": null,
+                "value": "v2"
+              }
+            }
+          ],
+          "values": {
+            "v0": {
+              "id": "v0",
+              "source_name": null,
+              "type": "Int",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b0_entry",
+              "def_index": 0,
+              "kind": "instruction"
+            },
+            "v1": {
+              "id": "v1",
+              "source_name": null,
+              "type": "Int",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b1_then",
+              "def_index": 0,
+              "kind": "instruction"
+            },
+            "v2": {
+              "id": "v2",
+              "source_name": null,
+              "type": "Int",
+              "ownership": "value",
+              "effects": [],
+              "def_block": "b2_else",
+              "def_index": 0,
+              "kind": "instruction"
+            }
+          },
+          "source_contract": "TYPED_SEMANTIC_IR_R1",
+          "cfg_contract": "CFG_SSA_SUBSET_R1"
+        },
+        "diagnostics": [
+          {
+            "code": "NON_BOOL_BRANCH",
+            "severity": "error",
+            "message": "branch condition must be Bool",
+            "detail": {
+              "actual": "Int"
+            }
+          }
+        ],
+        "unsupported": []
+      },
+      "verification": {
+        "accepted": true,
+        "diagnostics": [],
+        "dominators": {
+          "b0_entry": [
+            "b0_entry"
+          ],
+          "b1_then": [
+            "b0_entry",
+            "b1_then"
+          ],
+          "b2_else": [
+            "b0_entry",
+            "b2_else"
+          ]
+        },
+        "predecessors": {
+          "b0_entry": [],
+          "b1_then": [
+            "b0_entry"
+          ],
+          "b2_else": [
+            "b0_entry"
+          ]
+        },
+        "successors": {
+          "b0_entry": [
+            "b1_then",
+            "b2_else"
+          ],
+          "b1_then": [],
+          "b2_else": []
+        }
+      }
+    }
+  ],
+  "proved": true,
+  "authority_effect": "NONE"
+}

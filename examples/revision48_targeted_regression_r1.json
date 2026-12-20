@@ -1,0 +1,37 @@
+{
+  "command": "python -m pytest -q tests/test_r3_symbolic_pauli.py tests/test_gpc10* tests/test_r3_research_math.py",
+  "passed": 17,
+  "output": ".................                                                        [100%]\n17 passed in 7.70s\n",
+  "canon_and_installer": {
+    "command": "python -m pytest -q tests/test_canon* tests/test_release_rc1.py",
+    "passed": 4,
+    "output": "4 passed in 5.27s"
+  },
+  "original_files": 358,
+  "removed_files": [],
+  "changed_existing_python_files": [
+    "compiler_lab/cli.py",
+    "prime.py"
+  ],
+  "changed_existing_files": [
+    "CANON/CANON.md",
+    "CANON/CLAIMS.jsonl",
+    "CANON/CURRENT_STATE.json",
+    "CANON/DECISIONS.jsonl",
+    "CANON/HANDOFF_PROMPT.md",
+    "CANON/MANIFEST.json",
+    "CANON/OPEN_BLOCKERS.json",
+    "CANON/REVISION_LOG.jsonl",
+    "CANON/SAVE_PROMPT.md",
+    "LAB_MANIFEST.json",
+    "NEXT_BLOCKERS.json",
+    "PRIME_TECHNICAL_POSITION_2026-12-19.md",
+    "README_RU.md",
+    "RECOVERY_PROVENANCE.md",
+    "VERIFIED_CORE_R3_ROADMAP_R1.json",
+    "compiler_lab/cli.py",
+    "prime.py"
+  ],
+  "append_only_history_verified": true,
+  "unchanged_vendor_snapshots": true
+}

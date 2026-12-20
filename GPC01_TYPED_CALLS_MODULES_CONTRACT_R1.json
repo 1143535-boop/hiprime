@@ -1,0 +1,384 @@
+{
+  "schema": "GPC01_TYPED_CALLS_MODULES_CONTRACT_R1",
+  "status": "PROVED",
+  "authority_effect": "NONE",
+  "goals": [
+    "simplicity",
+    "understandability",
+    "speed",
+    "universality"
+  ],
+  "selection": {
+    "schema": "POST_MVP_DESIGN_SELECTION_R1",
+    "authority_effect": "NONE",
+    "scope": "bounded next-feature ordering under explicit simplicity/understandability/speed/universality mapping; not a global optimum claim",
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "field_mapping": {
+      "evidence_maturity": "readiness of prerequisite compiler layers (higher is better)",
+      "translational_distance": "new implementation/conceptual machinery needed before useful programs (lower is better)",
+      "falsifiability": "how directly the feature can be verified by deterministic differential tests (higher is better)",
+      "toxicity_uncertainty": "risk of hidden semantics / user surprise / unsoundness (lower is better)",
+      "specificity": "cross-domain architectural leverage for general-purpose programs (higher is better)",
+      "critical_unknowns": "unresolved semantic/runtime assumptions (lower is better)"
+    },
+    "goal_mapping": {
+      "simplicity": [
+        "translational_distance",
+        "toxicity_uncertainty"
+      ],
+      "understandability": [
+        "falsifiability",
+        "toxicity_uncertainty"
+      ],
+      "speed": [
+        "evidence_maturity",
+        "specificity"
+      ],
+      "universality": [
+        "specificity",
+        "critical_unknowns"
+      ]
+    },
+    "selected_next": "H_TYPED_CALLS_MODULES",
+    "expected_next": "H_TYPED_CALLS_MODULES",
+    "selection_unique": true,
+    "status_by_hypothesis": {
+      "H_TYPED_CALLS_MODULES": "SURVIVES",
+      "H_LOOPS_BLOCK_LIFETIMES": "DOMINATED",
+      "H_ADT_OPTION_MATCH": "DOMINATED",
+      "H_CONSTRAINED_GENERICS": "DOMINATED",
+      "H_TYPED_ERRORS_CLEANUP": "DOMINATED",
+      "H_STRUCTURED_CONCURRENCY": "DOMINATED",
+      "H_FFI_ABI_LAYOUT": "DOMINATED",
+      "H_WASM_PORTABLE_BACKEND": "DOMINATED",
+      "H_OPTIMIZER_PERF_PROOFS": "DOMINATED",
+      "H_GPU_QUANTUM_RUNTIME": "DOMINATED"
+    },
+    "details": {
+      "H_TYPED_CALLS_MODULES": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [],
+        "unknown_attacks": [],
+        "blockers": [],
+        "dependency_status": "PROVED"
+      },
+      "H_LOOPS_BLOCK_LIFETIMES": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "alternative_mechanism"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_ADT_OPTION_MATCH": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "translation_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_CONSTRAINED_GENERICS": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "manufacturing_or_scaling",
+          "evidence_quality"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_TYPED_ERRORS_CLEANUP": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "alternative_mechanism"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_STRUCTURED_CONCURRENCY": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "confounding",
+          "toxicity_or_safety",
+          "replication_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_FFI_ABI_LAYOUT": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "translation_failure",
+          "off_target_effects",
+          "replication_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_WASM_PORTABLE_BACKEND": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "translation_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_OPTIMIZER_PERF_PROOFS": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "confounding",
+          "replication_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_GPU_QUANTUM_RUNTIME": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "translation_failure",
+          "delivery_failure",
+          "evidence_quality",
+          "replication_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      }
+    },
+    "dominance_engine": "PAIRWISE_EXACT",
+    "global_optimum_claim": false,
+    "general_purpose_core_gates": [
+      {
+        "id": "GPC-01",
+        "name": "typed_calls_and_modules",
+        "depends": [],
+        "goal": "program composition and libraries"
+      },
+      {
+        "id": "GPC-02",
+        "name": "loops_and_block_lifetimes",
+        "depends": [
+          "GPC-01"
+        ],
+        "goal": "iterative control without hidden lifetime rules"
+      },
+      {
+        "id": "GPC-03",
+        "name": "algebraic_data_option_match",
+        "depends": [
+          "GPC-01"
+        ],
+        "goal": "safe compact data modeling without null"
+      },
+      {
+        "id": "GPC-04",
+        "name": "constrained_generics",
+        "depends": [
+          "GPC-01",
+          "GPC-03"
+        ],
+        "goal": "zero-cost reusable abstractions"
+      },
+      {
+        "id": "GPC-05",
+        "name": "typed_errors_and_cleanup",
+        "depends": [
+          "GPC-01",
+          "GPC-03"
+        ],
+        "goal": "explicit failure/resource semantics"
+      },
+      {
+        "id": "GPC-06",
+        "name": "structured_concurrency",
+        "depends": [
+          "GPC-01",
+          "GPC-05"
+        ],
+        "goal": "safe scalable async parallelism"
+      },
+      {
+        "id": "GPC-07",
+        "name": "ffi_abi_layout",
+        "depends": [
+          "GPC-01",
+          "GPC-03"
+        ],
+        "goal": "systems interoperability and stable data layout"
+      },
+      {
+        "id": "GPC-08",
+        "name": "portable_wasm_backend",
+        "depends": [
+          "GPC-01"
+        ],
+        "goal": "portable execution beyond host C"
+      },
+      {
+        "id": "GPC-09",
+        "name": "optimizer_performance_proofs",
+        "depends": [
+          "GPC-02",
+          "GPC-04",
+          "GPC-07"
+        ],
+        "goal": "speed without semantic drift"
+      },
+      {
+        "id": "GPC-10",
+        "name": "gpu_quantum_runtime_contracts",
+        "depends": [
+          "GPC-05",
+          "GPC-06",
+          "GPC-07"
+        ],
+        "goal": "replaceable heterogeneous future backends"
+      }
+    ],
+    "c220_quality": {
+      "total": 13,
+      "passed": 13,
+      "failed": []
+    },
+    "c220_quality_ok": true
+  },
+  "next_selection": {
+    "schema": "POST_GPC01_NEXT_SELECTION_R1",
+    "authority_effect": "NONE",
+    "scope": "bounded next-feasible gate selection after GPC-01; not a global optimum claim",
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "selected_next": "H_LOOPS_BLOCK_LIFETIMES",
+    "expected_next": "H_LOOPS_BLOCK_LIFETIMES",
+    "selection_unique": true,
+    "status_by_hypothesis": {
+      "H_LOOPS_BLOCK_LIFETIMES": "SURVIVES",
+      "H_ADT_OPTION_MATCH": "DOMINATED",
+      "H_TYPED_ERRORS_CLEANUP": "DOMINATED",
+      "H_WASM_PORTABLE_BACKEND": "DOMINATED"
+    },
+    "details": {
+      "H_LOOPS_BLOCK_LIFETIMES": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [],
+        "unknown_attacks": [],
+        "blockers": [],
+        "dependency_status": "PROVED"
+      },
+      "H_ADT_OPTION_MATCH": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "translation_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_TYPED_ERRORS_CLEANUP": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "alternative_mechanism"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_WASM_PORTABLE_BACKEND": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "translation_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      }
+    },
+    "global_optimum_claim": false
+  },
+  "finite_subset": {
+    "abi_types": [
+      "Int",
+      "Bool",
+      "Void"
+    ],
+    "execution": "pure synchronous cpu",
+    "argument_typing": "exact",
+    "call_ownership": [
+      "read"
+    ],
+    "call_graph": "acyclic",
+    "cross_module_calls": "qualified and explicitly imported",
+    "visibility": "private-default / export explicit"
+  },
+  "deferred": [
+    "recursive calls",
+    "mut/take call transfer",
+    "runtime effects/capabilities/device calls",
+    "overloads",
+    "generic instantiation",
+    "re-exports/aliases/package discovery",
+    "closures/member dispatch"
+  ],
+  "validation_summary": {
+    "status": "PROVED",
+    "proved": true,
+    "fixture_count": 4,
+    "semantic_input_cases": 20,
+    "compiled_executions": 40,
+    "mismatches": [],
+    "negative_cases_ok": true,
+    "mutation_test": {
+      "ok": true,
+      "detail": {
+        "changed": true,
+        "source": 10,
+        "mutated_semantic": "KeyError('__corrupt__.missing')"
+      }
+    }
+  }
+}

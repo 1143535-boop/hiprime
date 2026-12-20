@@ -1,0 +1,163 @@
+{
+  "schema": "COMPILER_LAB_NEXT_BLOCKERS_RECON_R48",
+  "authority_effect": "NONE",
+  "priority": [
+    {
+      "id": "rev88",
+      "next": "Author acceptance on target machine, license, trusted signature, publication; only reproduced defects before acceptance."
+    },
+    {
+      "id": "rev87",
+      "next": "Use frozen REV87 scope and exact archive validation; author-side acceptance, licensing, signature and publication. Only reproduced defects before acceptance."
+    },
+    {
+      "id": "rev86",
+      "next": "REV86: resolve remaining general scalar effect and multi-argument ownership contexts or explicitly scope release, then full exact release regression and acceptance."
+    },
+    {
+      "id": "rev85",
+      "next": "REV85: remaining bounded ownership and effect contexts (live Vec replacement and nested arguments), then exact full release regression and acceptance."
+    },
+    {
+      "id": "rev84",
+      "next": "REV84: collection returns and remaining bounded ownership/effect contexts, followed by exact full release regression and acceptance."
+    },
+    {
+      "id": "rev83",
+      "next": "REV83: address remaining ownership reinitialization and effectful argument contexts within independently validated contracts; exact final regression and release acceptance."
+    },
+    {
+      "id": "rev82",
+      "next": "REV82: complete bounded take/move state and cleanup semantics, remaining effectful argument contexts; exact final regression and release acceptance."
+    },
+    {
+      "id": "rev54_semantic_evidence",
+      "next": "Fresh finite root replay PROVED in REV79 working tree; universal proof and exact final regression remain open."
+    },
+    {
+      "id": "rev55_57",
+      "next": "Complexity, proof-chain and release hardening; author license and publication acceptance."
+    }
+  ],
+  "readiness_counter": {
+    "policy": "Binary proof gates; a gate counts only when deterministic evidence is PROVED/VALID for an explicit finite contract.",
+    "analyzer_core": {
+      "completed": 7,
+      "total": 7,
+      "percent": 100.0,
+      "remaining": []
+    },
+    "first_compilable_language_mvp": {
+      "completed": 10,
+      "total": 10,
+      "percent": 100.0,
+      "remaining": []
+    },
+    "post_mvp_language": {
+      "name": "General-Purpose Core R1",
+      "completed": 10,
+      "total": 10,
+      "percent": 100.0,
+      "policy": "Analyzer-defined deterministic gates. This counter measures the declared General-Purpose Core R1 roadmap, not full production completeness.",
+      "completed_gates": [
+        "GPC-01 typed calls + multi-function + explicit modules",
+        "GPC-02 while loops + lexical block lifetimes + loop-header SSA phi",
+        "GPC-03 closed algebraic data + Option<T> + exhaustive match",
+        "GPC-04 constrained generic functions + argument inference + monomorphization",
+        "GPC-05 typed errors + explicit attempt/outcome handling + lexical cleanup schedule",
+        "GPC-06 structured concurrency + native C11 tasks + isolated copied arguments",
+        "GPC-07 explicit C FFI + exact Int/int64_t scalar ABI + unsafe capability boundary",
+        "GPC-08 independent freestanding WebAssembly backend",
+        "GPC-09 verified SSA optimizer + deterministic performance/work proofs",
+        "GPC-10 unified explicit heterogeneous runtime contract + GPU/quantum reference adapters"
+      ],
+      "remaining": []
+    },
+    "production_core_r2": {
+      "name": "Production Core R2",
+      "completed": 8,
+      "total": 8,
+      "percent": 100.0,
+      "policy": "Analyzer-defined finite proof gates frozen in Revision 21. Completion means all declared R2 production-foundation gates are PROVED, not that language evolution is finished.",
+      "completed_gates": [
+        "PCR2-01 value records + fixed inline arrays",
+        "PCR2-02 Vec + borrowed slices + allocator/OOM",
+        "PCR2-03 UTF-8 Text + Bytes + strict validation",
+        "PCR2-04 deterministic resource finalizers + typed File I/O",
+        "PCR2-05 iterators + for + collection algorithms",
+        "PCR2-06 finite local deterministic package graph + object cache + ABI + guarded toolchain and lockfile",
+        "PCR2-07 finite structured diagnostics + function/CFG-block C11 debug map and tooling",
+        "PCR2-08 finite native/Wasm compatibility + bounded hardening/fuzzing"
+      ],
+      "remaining": []
+    },
+    "verified_core_r3": {
+      "name": "Verified Core R3",
+      "completed": 6,
+      "total": 6,
+      "percent": 100,
+      "proved_subgates": [
+        "R3-01A",
+        "R3-01B",
+        "R3-02A",
+        "R3-03A",
+        "R3-04A",
+        "R3-05A",
+        "R3-06A",
+        "R3-05B"
+      ],
+      "remaining": [],
+      "proved_gates": [
+        "R3-01",
+        "R3-02",
+        "R3-03",
+        "R3-04",
+        "R3-06",
+        "R3-05"
+      ]
+    }
+  },
+  "notes": [
+    "RECON 06A deterministic local package graph and whole-program checksum cache proved.",
+    "RECON 06B per-module scalar C11 object cache with imported public ABI invalidation proved.",
+    "RECON 06C deterministic C11 public header/ABI manifest and backward compatibility baseline proved.",
+    "RECON 06D POSIX cooperating incremental cache writer exclusion and timeout/crash release proved.",
+    "At RECON REV37, original historical REV31..39 were unavailable and 06F/parent 06 were still OPEN (now closed in RECON REV38 finite scope).",
+    "RECON 06E explicit native C11 compiler profile pin and drift rejection PROVED; original historical REV37 bytes not recovered.",
+    "RECON PCR2-06F lockfile PROVED in finite same-host contract; parent 06 closed in finite scope. Original historical REV38/39 bytes unavailable.",
+    "RECON PCR2-07A/B: stable machine-readable lexer/parser/unique-name source spans and unoptimized C11 function/CFG block mapping with SHA-256; native debug symbols/LSP not claimed. Parent 07 PROVED only finite subset. Historical REV39/40 unavailable.",
+    "RECON PCR2-08A finite native/Wasm compatibility and hardening PROVED. Windows/macOS and unrestricted fuzzing not certified; release candidate remains open.",
+    "RECON REV42 / Prime 0.1.0rc1: offline full-source installation into isolated no-pip venv, prime CLI launcher, quickstart and real installed native/package/diagnostic/Wasm smoke. 15 finite C220/C217 evidence conditions passed. Compiler and vendored analyzers byte-identical to RECON REV41. R2 8/8 unchanged. Local RC1 complete; public publication, licensing and author-side acceptance remain open.",
+    "RECON REV43: begin Verified Core R3; additive finite scalar sidecar contracts, non-vacuous exhaustive checking, normalized predicate IR and exact counterexamples. Existing capability requires and compiler semantics unchanged. R3-01A PROVED only; six parent gates remain open. RC1 REV42 preserved. Development version 0.1.0rc2.dev1; no public publication.",
+    "RECON REV44: R3-01B compatible opt-in sidecar API and R3-02 finite typed path verification conditions PROVED in initial pure scalar loop-free fragment; explicit Int64 definedness, branch guards, typed returns and postconditions, exact source-bound plan replay, per-input result crosscheck. Parent R3-01/02 closed only for finite API/fragment; R3-03 independent proof kernel and R3-04/05/06 open. Development 0.1.0rc2.dev2; no publication.",
+    "RECON REV45: R3-03A independent stdlib-only finite path certificate replay PROVED for externally trusted plan digest; complete admitted tuple coverage, exact typed rows, overflow/nonvacuity/postconditions and tamper rejection. Source adapter regenerates trusted plan; source-to-plan and native preservation remain open. R3 3/6 finite; development 0.1.0rc2.dev3; no publication.",
+    "RECON REV46: R3-04A finite extensional translation validation PROVED for admitted scalar tuples: checked source AST, independent certificate, AST/Semantic IR/CFG and real C11 O0 UBSan output agree. 417 native invocations and 11 evidence conditions; universal lowering theorem remains open. R3 4/6 finite; development 0.1.0rc2.dev4; no publication.",
+    "RECON REV47: R3-05A standard exact host arithmetic baseline and native Q4 module PROVED in finite evidence: 112 cube vectors, 127 spectral characters, 31 deletion-neighbor cases, 540 CRT and 87 direct tower comparisons, 90 suffix cases, 648 native Q4 invocations, 9 C220/C217 evidence conditions; 62 targeted pytest PASS. Specific Hinkulov math manuscripts unavailable; R3-05 remains OPEN, R3 4/6, development 0.1.0rc2.dev5. No publication.",
+    "RECON REV48: R3-06A and parent R3-06 PROVED for exact host Pauli algebra and fixed BCC abstract class replay, 1,003,104 checks, exact operator multiset agreement, 4,352 matrix pairs, 80 adjoints, C220/C217 9/9; 17 targeted pytest PASS. R3-05B remains blocked on original math manuscripts. R3 5/6 finite; development 0.1.0rc2.dev6; no public publication.",
+    "REV76: R3 finite gates already closed in REV52; collection extensions remain bounded. Older notes describe historical states.",
+    "REV77: bounded Int/Bool local scalar argument order and Int64 trap parity fixed; 49 targeted tests.",
+    "REV78: 395/395 exact REV77 evidence retained; 60 targeted/adjacent checks on REV78. See REV78_RECOVERY_AUDIT.md; no full REV78 regression claim.",
+    "REV79: 82 targeted tests; while and scalar contexts implemented; analyzer root PROVED with five reference languages. See REV79_RELEASE_STATUS.md.",
+    "REV80: local ordered scalar mutation/read and local method operands implemented; 105 targeted tests. See REV80_RELEASE_STATUS.md.",
+    "REV81: bounded read/mut Vec<Int> calls implemented, 138 targeted tests. See REV81_RELEASE_STATUS.md.",
+    "REV82: bounded take Vec<Int> transfer, native cleanup and conservative move checks; 128 targeted tests. See REV82_RELEASE_STATUS.md.",
+    "REV83: bounded post-take Vec reinit and scalar assignment; 122 tests. See REV83_RELEASE_STATUS.md.",
+    "REV84: bounded owned Vec returns and inference/reinit; 157 tests. See REV84_RELEASE_STATUS.md.",
+    "REV85: bounded live replacement and single fresh take; 110 targeted tests. See REV85_RELEASE_STATUS.md.",
+    "REV86: multiple independent fresh take arguments and direct composed scalar arguments; 178 targeted/adjacent tests, 24 new, CLI and ASan/UBSan 12/12.",
+    "REV87: freeze bounded release scope, reject CLI output alias collisions before dispatch, retain exact REV86 603/603 evidence and add installed multi-module warehouse example."
+  ],
+  "next_gate": "AUTHOR_ACCEPTANCE",
+  "next_selection": "author_acceptance_license_signature_publication",
+  "in_progress": {
+    "gate": "AUTHOR_ACCEPTANCE",
+    "blocked": "author decisions and target environment required",
+    "remaining": [
+      "author-side acceptance on target machine",
+      "author licensing/distribution rights, production signing and public publication",
+      "general nested resource transfers and effects, temporary read/mut, generic/aggregate ownership; outside frozen local release scope",
+      "Wasm collection parity and general external resource ABI; outside frozen local release scope",
+      "historical missing work not represented by available archives"
+    ]
+  }
+}

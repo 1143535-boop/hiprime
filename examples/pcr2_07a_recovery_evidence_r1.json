@@ -1,0 +1,22 @@
+{
+  "blockers": [],
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "evidence": {
+    "e_accepted_program_preserved": true,
+    "e_design": true,
+    "e_import_token_location": true,
+    "e_legacy_schema_stays_exact": true,
+    "e_lexical_exact_location": true,
+    "e_no_fabricated_semantic_span": true,
+    "e_parser_exact_location": true,
+    "e_unique_unresolved_name_location": true
+  },
+  "proved": true,
+  "schema": "PCR207A_DIAGNOSTIC_RECON_VALIDATION_R1",
+  "scope": "Additive parser/lexer/import/unresolved-name structured locations, stable codes, read-only JSON CLI. Other semantic and type errors may have span=null. No debug info in native/Wasm, no IDE/LSP protocol and no change to legacy compiler schema. Historical REV39 not recovered.",
+  "selected": [
+    "H_ADDITIVE_STRUCTURED_SOURCE_DIAGNOSTICS"
+  ],
+  "status": "PROVED"
+}

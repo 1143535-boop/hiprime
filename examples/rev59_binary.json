@@ -1,0 +1,19 @@
+{
+  "status": "PROVED",
+  "checks": {
+    "gcc_proved": true,
+    "gcc_identity": true,
+    "gcc_report_tamper": true,
+    "gcc_binary_tamper": true,
+    "clang_proved": true,
+    "clang_identity": true,
+    "clang_report_tamper": true,
+    "clang_binary_tamper": true,
+    "selection": true
+  },
+  "blockers": [],
+  "selected": [
+    "H_FRESH_BINARY_IDENTITY"
+  ],
+  "scope": "local finite GCC/Clang binary identity, not publisher authentication"
+}

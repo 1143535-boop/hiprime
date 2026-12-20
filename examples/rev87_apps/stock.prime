@@ -1,0 +1,11 @@
+module stock
+export fn make(amount:Int)->Vec<Int> {
+    return Vec(amount,2)
+}
+export fn add(mut items:Vec<Int>,amount:Int)->Int {
+    items.push(amount)
+    return items.sum()
+}
+export fn settle(take first:Vec<Int>,take second:Vec<Int>)->Int {
+    return first.sum()+second.sum()
+}

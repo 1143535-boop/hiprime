@@ -1,0 +1,248 @@
+{
+  "authority_effect": "NONE",
+  "blockers": [],
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "cases": [
+    {
+      "accepted": true,
+      "cfg_file_finalize_ops": 2,
+      "finalizations": [
+        1,
+        1,
+        1
+      ],
+      "name": "write_abc",
+      "native": [
+        {
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "files": {
+            "a.bin": [
+              65,
+              66,
+              67
+            ]
+          },
+          "ok": true,
+          "result": 3
+        },
+        {
+          "compiler": "/usr/bin/cc",
+          "files": {
+            "a.bin": [
+              65,
+              66,
+              67
+            ]
+          },
+          "ok": true,
+          "result": 3
+        }
+      ],
+      "ok": true,
+      "values": [
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "cfg_file_finalize_ops": 2,
+      "finalizations": [
+        1,
+        1,
+        1
+      ],
+      "name": "write_binary",
+      "native": [
+        {
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "files": {
+            "b.bin": [
+              0,
+              255,
+              42
+            ]
+          },
+          "ok": true,
+          "result": 3
+        },
+        {
+          "compiler": "/usr/bin/cc",
+          "files": {
+            "b.bin": [
+              0,
+              255,
+              42
+            ]
+          },
+          "ok": true,
+          "result": 3
+        }
+      ],
+      "ok": true,
+      "values": [
+        3,
+        3,
+        3
+      ]
+    },
+    {
+      "accepted": true,
+      "cfg_file_finalize_ops": 2,
+      "finalizations": [
+        1,
+        1,
+        1
+      ],
+      "name": "read_abc",
+      "native": [
+        {
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "files": {
+            "a.bin": [
+              65,
+              66,
+              67
+            ]
+          },
+          "ok": true,
+          "result": 66
+        },
+        {
+          "compiler": "/usr/bin/cc",
+          "files": {
+            "a.bin": [
+              65,
+              66,
+              67
+            ]
+          },
+          "ok": true,
+          "result": 66
+        }
+      ],
+      "ok": true,
+      "values": [
+        66,
+        66,
+        66
+      ]
+    },
+    {
+      "accepted": true,
+      "cfg_file_finalize_ops": 2,
+      "finalizations": [
+        1,
+        1,
+        1
+      ],
+      "name": "read_binary",
+      "native": [
+        {
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "files": {
+            "b.bin": [
+              0,
+              255,
+              42
+            ]
+          },
+          "ok": true,
+          "result": 255
+        },
+        {
+          "compiler": "/usr/bin/cc",
+          "files": {
+            "b.bin": [
+              0,
+              255,
+              42
+            ]
+          },
+          "ok": true,
+          "result": 255
+        }
+      ],
+      "ok": true,
+      "values": [
+        255,
+        255,
+        255
+      ]
+    },
+    {
+      "accepted": true,
+      "cfg_file_finalize_ops": 2,
+      "finalizations": [
+        0,
+        0,
+        0
+      ],
+      "name": "missing",
+      "native": [
+        {
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "files": {},
+          "ok": true,
+          "result": -20
+        },
+        {
+          "compiler": "/usr/bin/cc",
+          "files": {},
+          "ok": true,
+          "result": -20
+        }
+      ],
+      "ok": true,
+      "values": [
+        -20,
+        -20,
+        -20
+      ]
+    }
+  ],
+  "combined_status": "PROVED",
+  "compilers": [
+    "/usr/local/swift/usr/bin/clang",
+    "/usr/bin/cc"
+  ],
+  "contract": "PCR2-04C_FILE_SOURCE_NATIVE_E2E_R1",
+  "corruption_detected": true,
+  "evidence": {
+    "e_ast_semantic_cfg_native_equivalence": true,
+    "e_corrupted_file_lowering_detected": true,
+    "e_design_selected": true,
+    "e_lexical_file_finalizer_reaches_cfg_and_native": true,
+    "e_missing_file_is_typed_not_found_path": true,
+    "e_source_authority_and_single_owner_rules_enforced": true,
+    "e_source_file_surface_and_typed_outcomes": true
+  },
+  "native_runs": 10,
+  "negative_cases": {
+    "file_copy": true,
+    "file_signature": true,
+    "missing_capability": true,
+    "missing_io": true,
+    "missing_throw": true,
+    "path_type": true,
+    "unknown_method": true,
+    "wrong_write_type": true
+  },
+  "next_microcycle": "PCR2-05A iterator semantic law + manual next() before adding for syntax",
+  "next_selected": "H_ITERATORS_FOR_COLLECTION_ALGORITHMS",
+  "next_selection_unique": true,
+  "proved": true,
+  "schema": "PCR204C_VALIDATION_R1",
+  "scope": "PCR2-04C finite source/native integration: File.openRead/openWrite, readAll/writeAll, Outcome<...,FileError>, explicit filesystem+io+throw:FileError authority, function-local single-owner File, automatic lexical fclose on all proven exits, bounded Bytes<=64 and host C11 stdio. No directories, seek, streaming, sockets, async I/O, File transfer across functions, Wasm filesystem or cross-platform path semantics.",
+  "selected": "H_TYPED_FILE_BUILTINS_LEXICAL_FINALIZER",
+  "selection_unique": true,
+  "status": "PROVED",
+  "status_by_hypothesis": {
+    "H_GC_FILE_OBJECT_SOURCE_API": "DOMINATED",
+    "H_MANUAL_CLOSE_FILE_API": "DOMINATED",
+    "H_RAW_FD_SOURCE_API": "DOMINATED",
+    "H_TYPED_FILE_BUILTINS_LEXICAL_FINALIZER": "SURVIVES"
+  }
+}

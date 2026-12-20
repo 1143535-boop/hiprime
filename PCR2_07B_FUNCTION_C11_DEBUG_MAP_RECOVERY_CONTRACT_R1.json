@@ -1,0 +1,46 @@
+{
+  "schema": "PCR2_07B_FUNCTION_C11_DEBUG_METADATA_RECOVERY_R1",
+  "revision": 40,
+  "provenance": "Independent RECON REV40 from verified RECON REV39; does not reproduce original historical REV40.",
+  "scope": "Opt-in function declaration -> generated unoptimized whole-program C11 function definition and CFG-block label mapping; exact source and C SHA-256; read-only CLI with optional C emission. No statement-level source/line maps, native DWARF, LSP, Wasm/optimized mapping or FFI debug ABI guarantees.",
+  "api": {
+    "python": "compiler_lab.own_debug_map.build_own_debug_map(sources: dict[str, str], entry: str) -> dict[str, Any]",
+    "cli": "python -m compiler_lab.cli own-debug-map FILE [FILE ...] --entry MODULE.FUNCTION [--emit-c PROGRAM.C] [--out JSON_PATH]",
+    "schema": "PRIME_C11_FUNCTION_DEBUG_MAP_R1",
+    "top_level": [
+      "schema",
+      "entry",
+      "accepted",
+      "complete",
+      "generated_c_sha256",
+      "functions",
+      "diagnostics",
+      "unsupported"
+    ],
+    "function_keys": [
+      "canonical",
+      "source",
+      "source_sha256",
+      "source_declaration_span",
+      "c_symbol",
+      "c_definition_line",
+      "cfg_blocks"
+    ],
+    "span_convention": "1-based Python codepoint columns, exclusive end; source_declaration_span covers only the fn name declaration tokens",
+    "c_line_convention": "1-based lines in the exact unoptimized C11 source; verified by generated_c_sha256; no executable emitted",
+    "metadata_complete_rule": "only true when every emitted function has source fn declaration and C definition plus all CFG block labels matched uniquely"
+  },
+  "compatibility": {
+    "changes_to_original_backend": false,
+    "changes_to_legacy_compile_report": false,
+    "changes_to_package_build": false,
+    "changes_to_old_compilation_commands": false,
+    "no_automatic_blocking": true
+  },
+  "evidence": [
+    "tests/test_pcr2_07b_debug_metadata_recovered.py",
+    "compiler_lab/pcr2_07b_validation.py",
+    "examples/pcr2_07b_recovery_evidence_r1.json"
+  ],
+  "parent_gate": "PCR2-07 finite subgate 07A+07B; not a claim of full production debugger support"
+}

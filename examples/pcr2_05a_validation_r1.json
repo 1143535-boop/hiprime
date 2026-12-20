@@ -1,0 +1,37 @@
+{
+  "authority_effect": "NONE",
+  "blockers": [],
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "contract": "PCR2-05A_ITERATOR_SEMANTIC_LAW_MANUAL_NEXT_R1",
+  "evidence": {
+    "e_active_iterator_is_shared_read_borrow": true,
+    "e_design_selected": true,
+    "e_independent_state_machine_differential": true,
+    "e_multiple_read_iterators_coexist": true,
+    "e_next_short_cycle_selected": true,
+    "e_option_next_and_sticky_exhaustion": true,
+    "e_zero_allocation_iterator_view": true
+  },
+  "mismatches": [],
+  "next_selected": "H_FOR_DESUGAR_TO_NEXT",
+  "next_status_by_hypothesis": {
+    "H_COLLECTION_ALGORITHMS_FIRST": "DOMINATED",
+    "H_FOR_DESUGAR_TO_NEXT": "SURVIVES",
+    "H_LAZY_CHAIN_FIRST": "DOMINATED",
+    "H_MUT_ITERATOR_FIRST": "DOMINATED"
+  },
+  "proved": true,
+  "schema": "PCR205A_VALIDATION_R1",
+  "scope": "Partial PCR2-05 subgate only: one read-iterator law over existing owned Vec storage; next() returns Option-like some/none, active iterator holds a shared read borrow, first exhausted next releases that borrow, repeated exhausted next stays none, explicit early release invalidates the iterator, and iterator creation allocates no collection storage. Int/Bool copyable element behavior only. No for syntax, mut iterator, iterator adapters, lazy chains, or source-to-native iterator syntax.",
+  "selected": "H_BORROWED_ITERATOR_OPTION_NEXT",
+  "selection_unique": true,
+  "state_machine_cases": 340,
+  "status": "PROVED",
+  "status_by_hypothesis": {
+    "H_BORROWED_ITERATOR_OPTION_NEXT": "SURVIVES",
+    "H_EXPOSED_INDEX_CURSOR_PAIR": "DOMINATED",
+    "H_OWNING_COPY_ITERATOR": "DOMINATED",
+    "H_SENTINEL_NEXT": "DOMINATED"
+  }
+}

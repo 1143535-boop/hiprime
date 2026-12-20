@@ -1,0 +1,2 @@
+# REV57 finite resource contract
+Bounded LRU caches (8192 residues, 1024 factorizations) replace unbounded caches in the independent mathematical oracle. No input domain or result format changes. C220 selects bounded exact cache; C217 checks nine finite obligations. Evidence: examples/rev57_resource.json. Targeted regression: 35 passed. Measurements use tracemalloc, not process RSS; they are not worst-case bounds. The previous radial implementation remains available. Full regression and general termination proof are not claimed. Next: source/IR/certificate/backend binding.

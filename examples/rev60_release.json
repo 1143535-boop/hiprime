@@ -1,0 +1,15 @@
+{
+  "status": "PROVED",
+  "checks": {
+    "valid": true,
+    "archive_tamper": true,
+    "signature_tamper": true,
+    "wrong_key": true,
+    "selection": true
+  },
+  "blockers": [],
+  "selected": [
+    "H_PINNED_SIGNATURE"
+  ],
+  "scope": "finite disposable-key authentication; no publisher identity established"
+}

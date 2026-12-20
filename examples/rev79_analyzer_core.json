@@ -1,0 +1,107 @@
+{
+  "root": "r_compiler_grade_language_understanding",
+  "status": "PROVED",
+  "blockers": [],
+  "reference_languages": 5,
+  "reasoner_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "nodes": [
+    {
+      "id": "e_tokenizer",
+      "kind": "evidence",
+      "state": "VALID"
+    },
+    {
+      "id": "e_balanced_structure",
+      "kind": "evidence",
+      "state": "VALID"
+    },
+    {
+      "id": "e_decl_extraction",
+      "kind": "evidence",
+      "state": "VALID"
+    },
+    {
+      "id": "e_common_ir",
+      "kind": "evidence",
+      "state": "VALID"
+    },
+    {
+      "id": "e_reference_differential",
+      "kind": "evidence",
+      "state": "VALID"
+    },
+    {
+      "id": "e_symbol_resolution",
+      "kind": "evidence",
+      "state": "VALID"
+    },
+    {
+      "id": "e_type_checker",
+      "kind": "evidence",
+      "state": "VALID"
+    },
+    {
+      "id": "e_ownership_checker",
+      "kind": "evidence",
+      "state": "VALID"
+    },
+    {
+      "id": "e_effect_checker",
+      "kind": "evidence",
+      "state": "VALID"
+    },
+    {
+      "id": "e_cfg_ssa",
+      "kind": "evidence",
+      "state": "VALID"
+    },
+    {
+      "id": "e_backend_equivalence",
+      "kind": "evidence",
+      "state": "VALID"
+    },
+    {
+      "id": "r_frontend_surface",
+      "kind": "claim",
+      "deps": [
+        "e_tokenizer",
+        "e_balanced_structure",
+        "e_decl_extraction",
+        "e_common_ir"
+      ],
+      "rule_valid": true
+    },
+    {
+      "id": "r_reference_grounded_semantics",
+      "kind": "claim",
+      "deps": [
+        "r_frontend_surface",
+        "e_reference_differential"
+      ],
+      "rule_valid": true
+    },
+    {
+      "id": "r_semantic_compiler",
+      "kind": "claim",
+      "deps": [
+        "r_frontend_surface",
+        "e_symbol_resolution",
+        "e_type_checker",
+        "e_ownership_checker",
+        "e_effect_checker"
+      ],
+      "rule_valid": true
+    },
+    {
+      "id": "r_compiler_grade_language_understanding",
+      "kind": "claim",
+      "deps": [
+        "r_semantic_compiler",
+        "e_cfg_ssa",
+        "e_backend_equivalence",
+        "e_reference_differential"
+      ],
+      "rule_valid": true
+    }
+  ]
+}

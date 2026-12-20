@@ -1,0 +1,14 @@
+{
+  "revision": 77,
+  "archive": "PRIME_REV77_CANON_LOCAL.zip",
+  "archive_sha256": "aa979865e9ed90ff9ec9225c09dbfeed2bd68baeddae5f77e71c533d690f7e3b",
+  "regression_from_fresh_extraction": true,
+  "tests": 395,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "duration_seconds": 139.635,
+  "junit_sha256": "d86102789a0c49842970ca44fa6feb4d450fee98c76e95de3732b33fa8ce7c69",
+  "exit_code": 0,
+  "scope": "local regression, not unrestricted formal proof or public release"
+}

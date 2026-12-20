@@ -1,0 +1,147 @@
+{
+  "schema": "REVISION15_TARGETED_REGRESSION_R1",
+  "authority_effect": "NONE",
+  "strategy": "fresh tests for all directly affected own-language/GPC layers; expensive older reference-language proofs reused only when responsible modules are byte-identical to Revision 14",
+  "fresh_pytest": {
+    "tests": 23,
+    "passed": 23,
+    "failed": 0,
+    "selection": [
+      "test_own_language_frontend_r1.py",
+      "test_own_language_e2e_r1.py",
+      "test_post_mvp_gpc01.py",
+      "test_gpc02_loops_lifetimes.py",
+      "test_gpc03_algebraic_data.py",
+      "test_gpc04_constrained_generics.py",
+      "test_gpc05_typed_errors_cleanup.py"
+    ]
+  },
+  "unchanged_reference_responsibility_modules": {
+    "checked": 20,
+    "identical": 20,
+    "rows": [
+      {
+        "path": "compiler_lab/analyzer.py",
+        "rev14_sha256": "32d9d3e61274b26119a01bf9c70ca31bcf02957e6b8d19362e453d19a9774821",
+        "rev15_sha256": "32d9d3e61274b26119a01bf9c70ca31bcf02957e6b8d19362e453d19a9774821",
+        "identical": true
+      },
+      {
+        "path": "compiler_lab/backend.py",
+        "rev14_sha256": "64da8dc313bcad759d4791b3b0afacf966755505d50e6fa92189bbf733e44e55",
+        "rev15_sha256": "64da8dc313bcad759d4791b3b0afacf966755505d50e6fa92189bbf733e44e55",
+        "identical": true
+      },
+      {
+        "path": "compiler_lab/backend_validation.py",
+        "rev14_sha256": "c13eb6eb4999024ecb8b8b2961177d6a1501f8127318dd86c695f32cf4bd1d3e",
+        "rev15_sha256": "c13eb6eb4999024ecb8b8b2961177d6a1501f8127318dd86c695f32cf4bd1d3e",
+        "identical": true
+      },
+      {
+        "path": "compiler_lab/cfg_ssa.py",
+        "rev14_sha256": "b1e7d2437478cf24ccb3ee064023f65ddea9edd654ea218c22eec4aa62c67cda",
+        "rev15_sha256": "b1e7d2437478cf24ccb3ee064023f65ddea9edd654ea218c22eec4aa62c67cda",
+        "identical": true
+      },
+      {
+        "path": "compiler_lab/cfg_validation.py",
+        "rev14_sha256": "4581acc1289b4c38bc24ce79f5e20e7f25a52bc896525a47ec8ea6e750dca4f1",
+        "rev15_sha256": "4581acc1289b4c38bc24ce79f5e20e7f25a52bc896525a47ec8ea6e750dca4f1",
+        "identical": true
+      },
+      {
+        "path": "compiler_lab/effect.py",
+        "rev14_sha256": "18c45053277bd0514d04338570384ccb929c740826c3a8b22c6aa472b476c99d",
+        "rev15_sha256": "18c45053277bd0514d04338570384ccb929c740826c3a8b22c6aa472b476c99d",
+        "identical": true
+      },
+      {
+        "path": "compiler_lab/effect_adapter.py",
+        "rev14_sha256": "ca08d0cb0eb2fca6bd20e93feac59c040fadf8646b3066a54df88a4ba7fc9824",
+        "rev15_sha256": "ca08d0cb0eb2fca6bd20e93feac59c040fadf8646b3066a54df88a4ba7fc9824",
+        "identical": true
+      },
+      {
+        "path": "compiler_lab/effect_validation.py",
+        "rev14_sha256": "41eca410a079e62656ea0cc251645f4c527ef3c93699a26669fc7bbc7e4bdbd9",
+        "rev15_sha256": "41eca410a079e62656ea0cc251645f4c527ef3c93699a26669fc7bbc7e4bdbd9",
+        "identical": true
+      },
+      {
+        "path": "compiler_lab/ownership.py",
+        "rev14_sha256": "8586fd2cd9b7e502c2836801a39456d57e6a2124dd63abdfe1df0ef41968a182",
+        "rev15_sha256": "8586fd2cd9b7e502c2836801a39456d57e6a2124dd63abdfe1df0ef41968a182",
+        "identical": true
+      },
+      {
+        "path": "compiler_lab/ownership_adapter.py",
+        "rev14_sha256": "3917950505b0ee7b1755da0e3c5e891e28ed797eeaa411998f7b6b6962b0eaa5",
+        "rev15_sha256": "3917950505b0ee7b1755da0e3c5e891e28ed797eeaa411998f7b6b6962b0eaa5",
+        "identical": true
+      },
+      {
+        "path": "compiler_lab/ownership_validation.py",
+        "rev14_sha256": "d66c25392cffd53cd5d282fb03454d023d85944923b9b767e893f5a33350aadd",
+        "rev15_sha256": "d66c25392cffd53cd5d282fb03454d023d85944923b9b767e893f5a33350aadd",
+        "identical": true
+      },
+      {
+        "path": "compiler_lab/scope.py",
+        "rev14_sha256": "2bb90fa0f4a6a2d1a98560e82a525270adba285866d9e91775933f1926d8c6a3",
+        "rev15_sha256": "2bb90fa0f4a6a2d1a98560e82a525270adba285866d9e91775933f1926d8c6a3",
+        "identical": true
+      },
+      {
+        "path": "compiler_lab/scope_validation.py",
+        "rev14_sha256": "53d8440c53ed44e27409fc59b91365532d76163c4f3bf145e73129a3114cb55d",
+        "rev15_sha256": "53d8440c53ed44e27409fc59b91365532d76163c4f3bf145e73129a3114cb55d",
+        "identical": true
+      },
+      {
+        "path": "compiler_lab/typecheck.py",
+        "rev14_sha256": "a8793e7d844e5f9ade94e9b5a0caef08e515f210ba48b0182adedac50179638d",
+        "rev15_sha256": "a8793e7d844e5f9ade94e9b5a0caef08e515f210ba48b0182adedac50179638d",
+        "identical": true
+      },
+      {
+        "path": "compiler_lab/type_validation.py",
+        "rev14_sha256": "257445aff30f91ecb6989a77963dad941532defb05f59bb7a44438de0c382461",
+        "rev15_sha256": "257445aff30f91ecb6989a77963dad941532defb05f59bb7a44438de0c382461",
+        "identical": true
+      },
+      {
+        "path": "compiler_lab/language_semantics.py",
+        "rev14_sha256": "6978621c3d1683f6e89e10994707a3e5369761d82b8f4e6679646b41ffbc9796",
+        "rev15_sha256": "6978621c3d1683f6e89e10994707a3e5369761d82b8f4e6679646b41ffbc9796",
+        "identical": true
+      },
+      {
+        "path": "compiler_lab/vendor/c217_dependency_reasoner.py",
+        "rev14_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+        "rev15_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+        "identical": true
+      },
+      {
+        "path": "compiler_lab/vendor/c220_poly_scientific_solver.py",
+        "rev14_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+        "rev15_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+        "identical": true
+      },
+      {
+        "path": "compiler_lab/reference.py",
+        "rev14_sha256": "6ccb97a87085950c937c657d2fdc03c8a3ef08aaf625b69dbb240f798d17f7d8",
+        "rev15_sha256": "6ccb97a87085950c937c657d2fdc03c8a3ef08aaf625b69dbb240f798d17f7d8",
+        "identical": true
+      },
+      {
+        "path": "compiler_lab/probes.py",
+        "rev14_sha256": "c49bef51efdbdf6a6bc91fac4a0fead0fddb1dcc7b121802bb0940d348eb5db2",
+        "rev15_sha256": "c49bef51efdbdf6a6bc91fac4a0fead0fddb1dcc7b121802bb0940d348eb5db2",
+        "identical": true
+      }
+    ]
+  },
+  "gpc05_validation": "examples/gpc05_validation_r1.json",
+  "result": "PASS"
+}

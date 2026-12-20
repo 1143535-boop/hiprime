@@ -1,0 +1,267 @@
+{
+  "contract": "GPC-07_FFI_ABI_LAYOUT_R1",
+  "scope": "finite explicit C-ABI FFI subset: source-level extern c symbol declarations, exact-width signed Int/int64_t scalar by-value parameters/results, direct caller-side requires unsafe authority, native link against external C object; no pointers, structs, callbacks, varargs, ownership transfer, C header import, or cross-platform aggregate-layout claim",
+  "design_selection": {
+    "schema": "GPC07_FFI_DESIGN_SELECTION_R1",
+    "authority_effect": "NONE",
+    "scope": "bounded FFI/ABI boundary selection under simplicity/understandability/speed/universality; finite R1 proves explicit C ABI Int/int64_t by-value calls only, not general C interoperability",
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "selected": "H_EXPLICIT_EXTERN_C_EXACT_SCALARS_UNSAFE",
+    "expected": "H_EXPLICIT_EXTERN_C_EXACT_SCALARS_UNSAFE",
+    "selection_unique": true,
+    "status_by_hypothesis": {
+      "H_EXPLICIT_EXTERN_C_EXACT_SCALARS_UNSAFE": "SURVIVES",
+      "H_IMPLICIT_C_HEADER_IMPORT": "DOMINATED",
+      "H_AUTOMATIC_ABI_COERCION": "DOMINATED",
+      "H_DYNAMIC_UNIVERSAL_FFI": "DOMINATED"
+    },
+    "details": {
+      "H_EXPLICIT_EXTERN_C_EXACT_SCALARS_UNSAFE": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [],
+        "unknown_attacks": [],
+        "blockers": [],
+        "dependency_status": "PROVED"
+      },
+      "H_IMPLICIT_C_HEADER_IMPORT": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "translation_failure",
+          "alternative_mechanism"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_AUTOMATIC_ABI_COERCION": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "confounding",
+          "toxicity_or_safety",
+          "off_target_effects"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_DYNAMIC_UNIVERSAL_FFI": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "manufacturing_or_scaling",
+          "evidence_quality",
+          "replication_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      }
+    },
+    "global_optimum_claim": false,
+    "c220_quality_ok": true
+  },
+  "next_selection": {
+    "schema": "POST_GPC07_NEXT_SELECTION_R1",
+    "authority_effect": "NONE",
+    "scope": "bounded next-feasible gate selection after GPC-07; not a global optimum claim",
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "selected_next": "H_WASM_PORTABLE_BACKEND",
+    "expected_next": "H_WASM_PORTABLE_BACKEND",
+    "selection_unique": true,
+    "status_by_hypothesis": {
+      "H_WASM_PORTABLE_BACKEND": "SURVIVES",
+      "H_OPTIMIZER_PERF_PROOFS": "DOMINATED",
+      "H_GPU_QUANTUM_RUNTIME": "DOMINATED"
+    },
+    "details": {
+      "H_WASM_PORTABLE_BACKEND": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [],
+        "unknown_attacks": [],
+        "blockers": [],
+        "dependency_status": "PROVED"
+      },
+      "H_OPTIMIZER_PERF_PROOFS": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "confounding"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_GPU_QUANTUM_RUNTIME": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "manufacturing_or_scaling",
+          "evidence_quality"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      }
+    },
+    "global_optimum_claim": false
+  },
+  "compilers": [
+    "/usr/local/swift/usr/bin/clang",
+    "/usr/bin/cc"
+  ],
+  "fixtures": [
+    {
+      "id": "direct_add",
+      "accepted": true,
+      "diagnostics": [],
+      "unsupported": []
+    },
+    {
+      "id": "cross_module_ffi",
+      "accepted": true,
+      "diagnostics": [],
+      "unsupported": []
+    },
+    {
+      "id": "two_foreign_calls",
+      "accepted": true,
+      "diagnostics": [],
+      "unsupported": []
+    },
+    {
+      "id": "argument_order",
+      "accepted": true,
+      "diagnostics": [],
+      "unsupported": []
+    }
+  ],
+  "negative": [
+    {
+      "id": "missing_unsafe",
+      "ok": true,
+      "expected": "FFI_REQUIRES_UNSAFE",
+      "codes": [
+        "FFI_REQUIRES_UNSAFE"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "unsupported_abi",
+      "ok": true,
+      "expected": "PARSE_ERROR",
+      "codes": [
+        "PARSE_ERROR"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "bool_ffi_type",
+      "ok": true,
+      "expected": "ffi_abi_type",
+      "codes": [
+        "UNUSED_UNSAFE_CAPABILITY"
+      ],
+      "unsupported": [
+        "ffi_abi_type"
+      ]
+    },
+    {
+      "id": "mut_ffi_param",
+      "ok": true,
+      "expected": "ffi_ownership_mode",
+      "codes": [],
+      "unsupported": [
+        "ffi_ownership_mode",
+        "ffi_ownership_mode"
+      ]
+    },
+    {
+      "id": "generic_extern",
+      "ok": true,
+      "expected": "generic_extern",
+      "codes": [
+        "UNUSED_UNSAFE_CAPABILITY"
+      ],
+      "unsupported": [
+        "generic_extern",
+        "ffi_abi_type",
+        "ffi_abi_type"
+      ]
+    },
+    {
+      "id": "invalid_symbol",
+      "ok": true,
+      "expected": "INVALID_EXTERN_SYMBOL",
+      "codes": [
+        "INVALID_EXTERN_SYMBOL"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "attempt_extern",
+      "ok": true,
+      "expected": "FFI_ATTEMPT_UNSUPPORTED",
+      "codes": [
+        "FFI_ATTEMPT_UNSUPPORTED"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "extern_entry",
+      "ok": true,
+      "expected": "extern_entry",
+      "codes": [],
+      "unsupported": [
+        "extern_entry"
+      ]
+    }
+  ],
+  "layout_probes": [
+    {
+      "ok": true,
+      "size": 8,
+      "align": 8,
+      "signed": true
+    },
+    {
+      "ok": true,
+      "size": 8,
+      "align": 8,
+      "signed": true
+    }
+  ],
+  "cases": 20,
+  "compiled_executions": 40,
+  "mismatches": [],
+  "mutation": {
+    "missing_symbol_detected": true
+  },
+  "evidence": {
+    "e_gpc07_c220_explicit_ffi_selected": true,
+    "e_extern_c_source_frontend_and_manifest": true,
+    "e_explicit_unsafe_authority_boundary": true,
+    "e_exact_width_int64_layout_cross_toolchain": true,
+    "e_ffi_cfg_verification": true,
+    "e_native_foreign_link_and_execution": true,
+    "e_negative_ffi_boundaries": true,
+    "e_foreign_symbol_corruption_detected_by_linker": true,
+    "e_next_gate_selected_by_analyzer": true
+  },
+  "claim_status": "PROVED",
+  "blockers": [],
+  "witness": []
+}

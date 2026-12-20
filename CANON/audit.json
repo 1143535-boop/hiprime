@@ -1,0 +1,52 @@
+{
+  "schema": "LANGUAGE_PROJECT_CANON_AUDIT_V1",
+  "authority_effect": "NONE",
+  "prime_source_mode": "READ_ONLY_IMPORT",
+  "prime_reasoner_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "structural_checks": {
+    "required_files": true,
+    "parseable_state": true,
+    "revision_positive": true,
+    "revision_log_monotonic": true,
+    "revision_consistent": true,
+    "stable_unique_ids": true,
+    "supersedes_resolves": true,
+    "claim_states_valid": true,
+    "decision_states_valid": true,
+    "chat_independent": true,
+    "prime_read_only": true,
+    "next_task_present": true,
+    "authority_order_present": true,
+    "save_prompt_enforces_append_only": true,
+    "handoff_prompt_has_read_order": true,
+    "manifest_integrity": true,
+    "manifest_problems": []
+  },
+  "results": {
+    "r_state_reconstructable": {
+      "status": "PROVED",
+      "blockers": [],
+      "witness": []
+    },
+    "r_history_append_protocol": {
+      "status": "PROVED",
+      "blockers": [],
+      "witness": []
+    },
+    "r_transfer_integrity": {
+      "status": "PROVED",
+      "blockers": [],
+      "witness": []
+    },
+    "r_cross_chat_continuity": {
+      "status": "PROVED",
+      "blockers": [],
+      "witness": []
+    },
+    "r_canonical_save": {
+      "status": "PROVED",
+      "blockers": [],
+      "witness": []
+    }
+  }
+}

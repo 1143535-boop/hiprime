@@ -1,0 +1,67 @@
+{
+  "authority_effect": "NONE",
+  "c220_quality_ok": true,
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "details": {
+    "H_DYNAMIC_MAP_AS_UNIVERSAL_RECORD": {
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED",
+      "hard_falsifiers": [],
+      "hits": [
+        "confounding",
+        "evidence_quality",
+        "replication_failure"
+      ],
+      "missing_attack_classes": [],
+      "unknown_attacks": []
+    },
+    "H_HEAP_VECTOR_FIRST": {
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED",
+      "hard_falsifiers": [],
+      "hits": [
+        "manufacturing_or_scaling",
+        "alternative_mechanism"
+      ],
+      "missing_attack_classes": [],
+      "unknown_attacks": []
+    },
+    "H_REFERENCE_OBJECT_RECORDS": {
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED",
+      "hard_falsifiers": [],
+      "hits": [
+        "toxicity_or_safety",
+        "alternative_mechanism"
+      ],
+      "missing_attack_classes": [],
+      "unknown_attacks": []
+    },
+    "H_VALUE_RECORDS_FIXED_INLINE_ARRAYS": {
+      "blockers": [],
+      "dependency_status": "PROVED",
+      "hard_falsifiers": [],
+      "hits": [],
+      "missing_attack_classes": [],
+      "unknown_attacks": []
+    }
+  },
+  "expected": "H_VALUE_RECORDS_FIXED_INLINE_ARRAYS",
+  "global_optimum_claim": false,
+  "schema": "PCR201_DATA_DESIGN_SELECTION_R1",
+  "scope": "bounded first Production Core R2 data-foundation selection; value records plus fixed inline checked arrays, not dynamic allocation or a global optimum claim",
+  "selected": "H_VALUE_RECORDS_FIXED_INLINE_ARRAYS",
+  "selection_unique": true,
+  "status_by_hypothesis": {
+    "H_DYNAMIC_MAP_AS_UNIVERSAL_RECORD": "DOMINATED",
+    "H_HEAP_VECTOR_FIRST": "DOMINATED",
+    "H_REFERENCE_OBJECT_RECORDS": "DOMINATED",
+    "H_VALUE_RECORDS_FIXED_INLINE_ARRAYS": "SURVIVES"
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "entry": "multi_batch.main",
+  "runs": [
+    {
+      "mode": "normal",
+      "check": "cli",
+      "input": 0,
+      "expected": 0,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:0\n",
+      "stderr": ""
+    },
+    {
+      "mode": "normal",
+      "check": "cli",
+      "input": 12,
+      "expected": 240,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:240\n",
+      "stderr": ""
+    },
+    {
+      "mode": "normal",
+      "check": "cli",
+      "input": 1000,
+      "expected": 1008000,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:1008000\n",
+      "stderr": ""
+    },
+    {
+      "mode": "normal",
+      "check": "asan_ubsan",
+      "input": 0,
+      "expected": 0,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:0\n",
+      "stderr": ""
+    },
+    {
+      "mode": "normal",
+      "check": "asan_ubsan",
+      "input": 12,
+      "expected": 240,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:240\n",
+      "stderr": ""
+    },
+    {
+      "mode": "normal",
+      "check": "asan_ubsan",
+      "input": 1000,
+      "expected": 1008000,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:1008000\n",
+      "stderr": ""
+    },
+    {
+      "mode": "optimized",
+      "check": "cli",
+      "input": 0,
+      "expected": 0,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:0\n",
+      "stderr": ""
+    },
+    {
+      "mode": "optimized",
+      "check": "cli",
+      "input": 12,
+      "expected": 240,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:240\n",
+      "stderr": ""
+    },
+    {
+      "mode": "optimized",
+      "check": "cli",
+      "input": 1000,
+      "expected": 1008000,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:1008000\n",
+      "stderr": ""
+    },
+    {
+      "mode": "optimized",
+      "check": "asan_ubsan",
+      "input": 0,
+      "expected": 0,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:0\n",
+      "stderr": ""
+    },
+    {
+      "mode": "optimized",
+      "check": "asan_ubsan",
+      "input": 12,
+      "expected": 240,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:240\n",
+      "stderr": ""
+    },
+    {
+      "mode": "optimized",
+      "check": "asan_ubsan",
+      "input": 1000,
+      "expected": 1008000,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:1008000\n",
+      "stderr": ""
+    }
+  ]
+}

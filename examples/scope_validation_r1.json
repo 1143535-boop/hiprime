@@ -1,0 +1,345 @@
+{
+  "schema": "SCOPE_GRAPH_VALIDATION_R1",
+  "supported_subset": [
+    "swift",
+    "cpp",
+    "go",
+    "typescript"
+  ],
+  "semantic_contract": {
+    "nested_lexical_scopes": true,
+    "shadowing": true,
+    "imports_as_dependency_symbols": true,
+    "overload_sets_name_level_only": true,
+    "unresolved_names": true,
+    "overload_argument_selection": false,
+    "cross_module_export_lookup": false
+  },
+  "reference_available_fixtures": 11,
+  "semantic_ok": true,
+  "differential_ok": true,
+  "proved": true,
+  "rows": [
+    {
+      "fixture": {
+        "id": "swift_shadow",
+        "language": "swift",
+        "source": "let x = 1\nfunc f() {\n  let x = 2\n  print(x)\n}\n",
+        "expected_reference_accept": true,
+        "check": "shadow"
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "x_symbols": 2,
+        "inner_resolutions": 1
+      },
+      "reference": {
+        "language": "swift",
+        "available": true,
+        "accepted": true,
+        "command": [
+          "/usr/local/swift/usr/bin/swiftc",
+          "-typecheck",
+          "/tmp/compiler_lab_ref_tj8mi9zc/swift_shadow.swift"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "swift_unresolved",
+        "language": "swift",
+        "source": "func f() {\n  print(missing)\n}\n",
+        "expected_reference_accept": false,
+        "check": "unresolved"
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "unresolved_missing": 1
+      },
+      "reference": {
+        "language": "swift",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/usr/local/swift/usr/bin/swiftc",
+          "-typecheck",
+          "/tmp/compiler_lab_ref_7id17ctc/swift_unresolved.swift"
+        ],
+        "stdout": "",
+        "stderr": "/tmp/compiler_lab_ref_7id17ctc/swift_unresolved.swift:2:9: error: cannot find 'missing' in scope\n1 | func f() {\n2 |   print(missing)\n  |         `- error: cannot find 'missing' in scope\n3 | }\n4 | \n",
+        "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "swift_overload",
+        "language": "swift",
+        "source": "func pick(_ x: Int) -> Int { x }\nfunc pick(_ x: String) -> String { x }\nlet y = pick(1)\n",
+        "expected_reference_accept": true,
+        "check": "overload"
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "overload_refs": 1,
+        "candidate_counts": [
+          2
+        ]
+      },
+      "reference": {
+        "language": "swift",
+        "available": true,
+        "accepted": true,
+        "command": [
+          "/usr/local/swift/usr/bin/swiftc",
+          "-typecheck",
+          "/tmp/compiler_lab_ref_oxza79yl/swift_overload.swift"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "swift_import",
+        "language": "swift",
+        "source": "import Foundation\nlet x = 1\n",
+        "expected_reference_accept": true,
+        "check": "import"
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "imports": [
+          "Foundation"
+        ]
+      },
+      "reference": {
+        "language": "swift",
+        "available": true,
+        "accepted": true,
+        "command": [
+          "/usr/local/swift/usr/bin/swiftc",
+          "-typecheck",
+          "/tmp/compiler_lab_ref_0rgvw8uh/swift_import.swift"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "cpp_shadow",
+        "language": "cpp",
+        "source": "int x=1;\nint f(){ int x=2; return x; }\n",
+        "expected_reference_accept": true,
+        "check": "shadow"
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "x_symbols": 2,
+        "inner_resolutions": 1
+      },
+      "reference": {
+        "language": "cpp",
+        "available": true,
+        "accepted": true,
+        "command": [
+          "/usr/local/swift/usr/bin/clang++",
+          "-std=c++23",
+          "-fsyntax-only",
+          "/tmp/compiler_lab_ref_avoiyl1m/cpp_shadow.cpp"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "version": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "cpp_unresolved",
+        "language": "cpp",
+        "source": "int f(){ return missing; }\n",
+        "expected_reference_accept": false,
+        "check": "unresolved"
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "unresolved_missing": 1
+      },
+      "reference": {
+        "language": "cpp",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/usr/local/swift/usr/bin/clang++",
+          "-std=c++23",
+          "-fsyntax-only",
+          "/tmp/compiler_lab_ref_7ir1640v/cpp_unresolved.cpp"
+        ],
+        "stdout": "",
+        "stderr": "/tmp/compiler_lab_ref_7ir1640v/cpp_unresolved.cpp:1:17: error: use of undeclared identifier 'missing'; did you mean 'using'?\n    1 | int f(){ return missing; }\n      |                 ^~~~~~~\n      |                 using\n/tmp/compiler_lab_ref_7ir1640v/cpp_unresolved.cpp:1:17: error: expected expression\n2 errors generated.\n",
+        "version": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "cpp_overload",
+        "language": "cpp",
+        "source": "int pick(int x){return x;}\ndouble pick(double x){return x;}\nint main(){return pick(1);}\n",
+        "expected_reference_accept": true,
+        "check": "overload"
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "overload_refs": 1,
+        "candidate_counts": [
+          2
+        ]
+      },
+      "reference": {
+        "language": "cpp",
+        "available": true,
+        "accepted": true,
+        "command": [
+          "/usr/local/swift/usr/bin/clang++",
+          "-std=c++23",
+          "-fsyntax-only",
+          "/tmp/compiler_lab_ref_lxuf95q1/cpp_overload.cpp"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "version": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "go_shadow",
+        "language": "go",
+        "source": "package p\nvar x int = 1\nfunc f(){ var x int = 2; println(x) }\n",
+        "expected_reference_accept": true,
+        "check": "shadow"
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "x_symbols": 2,
+        "inner_resolutions": 1
+      },
+      "reference": {
+        "language": "go",
+        "available": true,
+        "accepted": true,
+        "command": [
+          "/usr/local/go/bin/go",
+          "tool",
+          "compile",
+          "/tmp/compiler_lab_ref__tuktgkx/go_shadow.go"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "version": "flag provided but not defined: -version"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "go_unresolved",
+        "language": "go",
+        "source": "package p\nfunc f(){ println(missing) }\n",
+        "expected_reference_accept": false,
+        "check": "unresolved"
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "unresolved_missing": 1
+      },
+      "reference": {
+        "language": "go",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/usr/local/go/bin/go",
+          "tool",
+          "compile",
+          "/tmp/compiler_lab_ref_pxx7jpln/go_unresolved.go"
+        ],
+        "stdout": "/tmp/compiler_lab_ref_pxx7jpln/go_unresolved.go:2:19: undefined: missing\n",
+        "stderr": "",
+        "version": "flag provided but not defined: -version"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "ts_shadow",
+        "language": "typescript",
+        "source": "const x:number=1; function f(){ const x:number=2; console.log(x); }\n",
+        "expected_reference_accept": true,
+        "check": "shadow"
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "x_symbols": 2,
+        "inner_resolutions": 1
+      },
+      "reference": {
+        "language": "typescript",
+        "available": true,
+        "accepted": true,
+        "command": [
+          "/opt/nvm/versions/node/v22.16.0/bin/tsc",
+          "--noEmit",
+          "--strict",
+          "--target",
+          "ES2022",
+          "/tmp/compiler_lab_ref_7id6_vjh/ts_shadow.ts"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "version": "Version 5.8.3"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "ts_unresolved",
+        "language": "typescript",
+        "source": "function f(){ return missing; }\n",
+        "expected_reference_accept": false,
+        "check": "unresolved"
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "unresolved_missing": 1
+      },
+      "reference": {
+        "language": "typescript",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/opt/nvm/versions/node/v22.16.0/bin/tsc",
+          "--noEmit",
+          "--strict",
+          "--target",
+          "ES2022",
+          "/tmp/compiler_lab_ref_ofi2kck8/ts_unresolved.ts"
+        ],
+        "stdout": "ts_unresolved.ts(1,22): error TS2304: Cannot find name 'missing'.\n",
+        "stderr": "",
+        "version": "Version 5.8.3"
+      },
+      "differential_ok": true
+    }
+  ],
+  "authority_effect": "NONE"
+}

@@ -1,0 +1,53 @@
+{
+  "entry": "reusable_batch.main",
+  "runs": [
+    {
+      "mode": "normal",
+      "input": 0,
+      "expected": 0,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:0\n",
+      "stderr": ""
+    },
+    {
+      "mode": "normal",
+      "input": 12,
+      "expected": 78,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:78\n",
+      "stderr": ""
+    },
+    {
+      "mode": "normal",
+      "input": 1000,
+      "expected": 500500,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:500500\n",
+      "stderr": ""
+    },
+    {
+      "mode": "optimized",
+      "input": 0,
+      "expected": 0,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:0\n",
+      "stderr": ""
+    },
+    {
+      "mode": "optimized",
+      "input": 12,
+      "expected": 78,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:78\n",
+      "stderr": ""
+    },
+    {
+      "mode": "optimized",
+      "input": 1000,
+      "expected": 500500,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:500500\n",
+      "stderr": ""
+    }
+  ]
+}

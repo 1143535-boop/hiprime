@@ -1,0 +1,27 @@
+{
+  "authority_effect": "NONE",
+  "blockers": [],
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "contract": "PCR2-02B_BORROWED_SLICE_ALIASING_R1",
+  "evidence": {
+    "e_design_selected": true,
+    "e_exclusive_mut_alias_law": true,
+    "e_owner_restored_after_release": true,
+    "e_shared_read_alias_law": true,
+    "e_slice_bounds_and_release_invalidation": true,
+    "e_zero_allocation_borrow_view": true
+  },
+  "proved": true,
+  "schema": "PCR202B_VALIDATION_R1",
+  "scope": "partial PCR2-02 subgate only: non-owning Slice<T>-style views over proved Vec storage, many-read/one-mut alias law, deterministic range checks, no owner resize/move/destroy while borrowed, release invalidation, zero allocation. No source-language Vec/Slice syntax or end-to-end backend integration.",
+  "selected": "H_BORROWED_SLICE_OVER_OWNED_VEC",
+  "selection_unique": true,
+  "status": "PROVED",
+  "status_by_hypothesis": {
+    "H_BORROWED_SLICE_OVER_OWNED_VEC": "SURVIVES",
+    "H_COPY_ON_SLICE": "DOMINATED",
+    "H_RAW_POINTER_VIEW": "DOMINATED",
+    "H_REFCOUNT_SLICE": "DOMINATED"
+  }
+}

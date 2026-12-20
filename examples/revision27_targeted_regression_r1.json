@@ -1,0 +1,7 @@
+{
+  "schema": "REVISION27_TARGETED_REGRESSION_R1",
+  "tests": "PCR2-04A + PCR2-03A/B",
+  "passed": 7,
+  "total": 7,
+  "result": "PASS"
+}

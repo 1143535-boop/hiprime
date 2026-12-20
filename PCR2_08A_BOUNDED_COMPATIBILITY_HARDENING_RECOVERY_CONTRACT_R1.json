@@ -1,0 +1,54 @@
+{
+  "schema": "PCR208A_BOUNDED_COMPATIBILITY_HARDENING_RECOVERY_CONTRACT_R1",
+  "status": "PROVED",
+  "scope": "Linux x86_64 GCC 14.2 and Clang 17 native C11, freestanding wasm32-unknown-unknown Clang 17 O0/O2 in Node 22.16, frozen scalar fixtures only; bounded seeded malformed-source/JSON tests and specific __multi3 helper. No Windows/macOS, unrestricted fuzz proof, arbitrary resource limits, full Wasm language, all optimized runtime helpers, or commercial-release claim.",
+  "metrics": {
+    "source_fuzz_cases": 166,
+    "source_fuzz_seed": 22008,
+    "source_cases_accepted": 5,
+    "malformed_package_rejections": 36,
+    "scalar_source_input_cases": 20,
+    "native_executions": 40,
+    "wasm_executions": 40,
+    "multi3_oracle_cases": 96,
+    "multi3_limb_executions": 192,
+    "mismatches": 0,
+    "targeted_pytest_passed": 20
+  },
+  "host": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.13.5"
+  },
+  "versions": {
+    "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+    "clang": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+    "node": "v22.16.0"
+  },
+  "checks": {
+    "e_design": true,
+    "e_fuzz": true,
+    "e_malformed_package": true,
+    "e_native_wasm_matrix": true,
+    "e_multi3_oracle": true
+  },
+  "evidence": [
+    "compiler_lab/pcr2_08a_validation.py",
+    "compiler_lab/own_language.py",
+    "compiler_lab/package_build.py",
+    "compiler_lab/package_lock.py",
+    "compiler_lab/wasm_backend.py",
+    "tests/test_pcr2_08a_compatibility_recovered.py",
+    "examples/pcr2_08a_recovery_evidence_r1.json"
+  ],
+  "design": [
+    "H_BOUNDED_NATIVE_WASM_FUZZ_MATRIX"
+  ],
+  "replay": "python -m compiler_lab.pcr2_08a_validation",
+  "regression_command": "python -m pytest -q tests/test_pcr2_08a_compatibility_recovered.py tests/test_gpc08_wasm_backend.py tests/test_pcr2_06f_package_lock_recovered.py tests/test_pcr2_07a_diagnostics_recovered.py tests/test_own_language_frontend_r1.py",
+  "changes": [
+    "Catch parser recursion overflow at both syntax entrypoints as PARSE_ERROR with unknown span; no new arbitrary nesting limit.",
+    "Malformed package/lock JSON ValueError and RecursionError retain stable package error codes; reject embedded NUL source path. Preserve existing PackageError handling.",
+    "Retry optimized freestanding Wasm link only for explicit missing __multi3 with separate unsigned 32/64-bit limb helper, no undefined imports. Existing successful compile path unchanged."
+  ]
+}

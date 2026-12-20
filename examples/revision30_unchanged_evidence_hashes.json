@@ -1,0 +1,11 @@
+{
+  "schema": "REVISION30_UNCHANGED_EVIDENCE_HASHES_R1",
+  "base_revision": 29,
+  "byte_identical_old_python_modules": 62,
+  "changed_old_python_modules": [],
+  "new_python_modules": [
+    "iterator_semantics.py",
+    "pcr2_05a_validation.py"
+  ],
+  "policy": "Old expensive proofs are not re-run when their responsible Python modules are byte-identical; new PCR2-05A modules are freshly tested."
+}

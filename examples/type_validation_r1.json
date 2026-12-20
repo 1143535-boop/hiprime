@@ -1,0 +1,1948 @@
+{
+  "schema": "TYPE_CONSTRAINT_VALIDATION_R1",
+  "supported_subset": [
+    "swift",
+    "cpp",
+    "go",
+    "typescript"
+  ],
+  "semantic_contract": {
+    "primitive_annotations": true,
+    "literal_constraints": true,
+    "simple_variable_initializers": true,
+    "function_call_constraints": true,
+    "finite_overload_ranking": true,
+    "type_directed_overload_selection": true,
+    "simple_return_constraints": true,
+    "generics": false,
+    "protocols_concepts_interfaces": false,
+    "full_language_coercion_rules": false,
+    "member_lookup": false,
+    "cross_module_types": false
+  },
+  "reference_available_fixtures": 21,
+  "semantic_ok": true,
+  "differential_ok": true,
+  "proved": true,
+  "rows": [
+    {
+      "fixture": {
+        "id": "swift_literal_ok",
+        "language": "swift",
+        "source": "let x: Int = 1\n",
+        "expected_reference_accept": true,
+        "expected_lab_accept": true,
+        "check": "accept",
+        "selected_param": null
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "errors": []
+      },
+      "lab": {
+        "language": "Swift",
+        "source_name": "swift_literal_ok",
+        "contract": "TYPE_CONSTRAINT_SUBSET_R1",
+        "symbol_types": {
+          "Y0": "Int"
+        },
+        "expressions": [
+          {
+            "start_token": 5,
+            "end_token": 6,
+            "kind": "literal",
+            "inferred_type": "IntLiteral",
+            "detail": {
+              "text": "1"
+            }
+          }
+        ],
+        "calls": [],
+        "diagnostics": [],
+        "constraints": [
+          {
+            "kind": "assign",
+            "symbol": "Y0",
+            "actual": "IntLiteral",
+            "expected": "Int",
+            "satisfied": true
+          }
+        ],
+        "unsupported": [],
+        "accepted": true
+      },
+      "reference": {
+        "language": "swift",
+        "available": true,
+        "accepted": true,
+        "command": [
+          "/usr/local/swift/usr/bin/swiftc",
+          "-typecheck",
+          "/tmp/compiler_lab_ref_7je3tx_j/swift_literal_ok.swift"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "swift_literal_bad",
+        "language": "swift",
+        "source": "let x: Int = \"no\"\n",
+        "expected_reference_accept": false,
+        "expected_lab_accept": false,
+        "check": "mismatch",
+        "selected_param": null
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "type_mismatch": 1
+      },
+      "lab": {
+        "language": "Swift",
+        "source_name": "swift_literal_bad",
+        "contract": "TYPE_CONSTRAINT_SUBSET_R1",
+        "symbol_types": {
+          "Y0": "Int"
+        },
+        "expressions": [
+          {
+            "start_token": 5,
+            "end_token": 6,
+            "kind": "literal",
+            "inferred_type": "String",
+            "detail": {
+              "text": "\"no\""
+            }
+          }
+        ],
+        "calls": [],
+        "diagnostics": [
+          {
+            "code": "TYPE_MISMATCH",
+            "severity": "error",
+            "message": "cannot initialize x: expected Int, got String",
+            "token_index": 1,
+            "detail": {
+              "symbol": "Y0"
+            }
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "assign",
+            "symbol": "Y0",
+            "actual": "String",
+            "expected": "Int",
+            "satisfied": false
+          }
+        ],
+        "unsupported": [],
+        "accepted": false
+      },
+      "reference": {
+        "language": "swift",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/usr/local/swift/usr/bin/swiftc",
+          "-typecheck",
+          "/tmp/compiler_lab_ref_dt_ecwd1/swift_literal_bad.swift"
+        ],
+        "stdout": "",
+        "stderr": "/tmp/compiler_lab_ref_dt_ecwd1/swift_literal_bad.swift:1:14: error: cannot convert value of type 'String' to specified type 'Int'\n1 | let x: Int = \"no\"\n  |              `- error: cannot convert value of type 'String' to specified type 'Int'\n2 | \n",
+        "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "swift_overload_int",
+        "language": "swift",
+        "source": "func pick(_ x: Int) -> Int { return x }\nfunc pick(_ x: String) -> String { return x }\nlet y = pick(1)\n",
+        "expected_reference_accept": true,
+        "expected_lab_accept": true,
+        "check": "selected",
+        "selected_param": "Int"
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "selected": "Y0",
+        "params": [
+          "Int"
+        ],
+        "argument_types": [
+          "IntLiteral"
+        ]
+      },
+      "lab": {
+        "language": "Swift",
+        "source_name": "swift_overload_int",
+        "contract": "TYPE_CONSTRAINT_SUBSET_R1",
+        "symbol_types": {
+          "Y3": "Int",
+          "Y4": "String",
+          "Y2": "Int"
+        },
+        "expressions": [
+          {
+            "start_token": 35,
+            "end_token": 36,
+            "kind": "literal",
+            "inferred_type": "IntLiteral",
+            "detail": {
+              "text": "1"
+            }
+          },
+          {
+            "start_token": 12,
+            "end_token": 13,
+            "kind": "name",
+            "inferred_type": "Int",
+            "detail": {
+              "symbol": "Y3",
+              "name": "x"
+            }
+          },
+          {
+            "start_token": 27,
+            "end_token": 28,
+            "kind": "name",
+            "inferred_type": "String",
+            "detail": {
+              "symbol": "Y4",
+              "name": "x"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "reference_id": "R2",
+            "name": "pick",
+            "argument_types": [
+              "IntLiteral"
+            ],
+            "status": "SELECTED",
+            "selected_symbol": "Y0",
+            "candidate_symbols": [
+              "Y0",
+              "Y1"
+            ],
+            "ranked": [
+              {
+                "symbol": "Y0",
+                "viable": true,
+                "score": 0,
+                "params": [
+                  "Int"
+                ],
+                "result": "Int"
+              },
+              {
+                "symbol": "Y1",
+                "viable": false,
+                "score": null,
+                "params": [
+                  "String"
+                ],
+                "result": "String"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "constraints": [
+          {
+            "kind": "call",
+            "reference": "R2",
+            "arguments": [
+              "IntLiteral"
+            ],
+            "selected": "Y0",
+            "result": "Int"
+          },
+          {
+            "kind": "infer_variable",
+            "symbol": "Y2",
+            "from": "Int",
+            "inferred": "Int"
+          },
+          {
+            "kind": "return",
+            "function": "Y0",
+            "actual": "Int",
+            "expected": "Int",
+            "satisfied": true
+          },
+          {
+            "kind": "return",
+            "function": "Y1",
+            "actual": "String",
+            "expected": "String",
+            "satisfied": true
+          }
+        ],
+        "unsupported": [],
+        "accepted": true
+      },
+      "reference": {
+        "language": "swift",
+        "available": true,
+        "accepted": true,
+        "command": [
+          "/usr/local/swift/usr/bin/swiftc",
+          "-typecheck",
+          "/tmp/compiler_lab_ref_aalt19re/swift_overload_int.swift"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "swift_call_bad",
+        "language": "swift",
+        "source": "func inc(_ x: Int) -> Int { return x }\nlet y = inc(\"no\")\n",
+        "expected_reference_accept": false,
+        "expected_lab_accept": false,
+        "check": "no_match",
+        "selected_param": null
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "no_match": 1
+      },
+      "lab": {
+        "language": "Swift",
+        "source_name": "swift_call_bad",
+        "contract": "TYPE_CONSTRAINT_SUBSET_R1",
+        "symbol_types": {
+          "Y2": "Int"
+        },
+        "expressions": [
+          {
+            "start_token": 20,
+            "end_token": 21,
+            "kind": "literal",
+            "inferred_type": "String",
+            "detail": {
+              "text": "\"no\""
+            }
+          },
+          {
+            "start_token": 12,
+            "end_token": 13,
+            "kind": "name",
+            "inferred_type": "Int",
+            "detail": {
+              "symbol": "Y2",
+              "name": "x"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "reference_id": "R1",
+            "name": "inc",
+            "argument_types": [
+              "String"
+            ],
+            "status": "NO_MATCH",
+            "selected_symbol": null,
+            "candidate_symbols": [
+              "Y0"
+            ],
+            "ranked": [
+              {
+                "symbol": "Y0",
+                "viable": false,
+                "score": null,
+                "params": [
+                  "Int"
+                ],
+                "result": "Int"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "NO_MATCHING_OVERLOAD",
+            "severity": "error",
+            "message": "no matching function candidate for inc(String)",
+            "token_index": 18,
+            "detail": {
+              "candidates": [
+                "Y0"
+              ]
+            }
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "infer_variable",
+            "symbol": "Y1",
+            "from": "Unknown",
+            "inferred": "Unknown"
+          },
+          {
+            "kind": "return",
+            "function": "Y0",
+            "actual": "Int",
+            "expected": "Int",
+            "satisfied": true
+          }
+        ],
+        "unsupported": [],
+        "accepted": false
+      },
+      "reference": {
+        "language": "swift",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/usr/local/swift/usr/bin/swiftc",
+          "-typecheck",
+          "/tmp/compiler_lab_ref_uzc8i0c3/swift_call_bad.swift"
+        ],
+        "stdout": "",
+        "stderr": "/tmp/compiler_lab_ref_uzc8i0c3/swift_call_bad.swift:2:13: error: cannot convert value of type 'String' to expected argument type 'Int'\n1 | func inc(_ x: Int) -> Int { return x }\n2 | let y = inc(\"no\")\n  |             `- error: cannot convert value of type 'String' to expected argument type 'Int'\n3 | \n",
+        "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "swift_return_bad",
+        "language": "swift",
+        "source": "func bad() -> Int { return \"x\" }\n",
+        "expected_reference_accept": false,
+        "expected_lab_accept": false,
+        "check": "return_mismatch",
+        "selected_param": null
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "return_mismatch": 1
+      },
+      "lab": {
+        "language": "Swift",
+        "source_name": "swift_return_bad",
+        "contract": "TYPE_CONSTRAINT_SUBSET_R1",
+        "symbol_types": {},
+        "expressions": [
+          {
+            "start_token": 8,
+            "end_token": 9,
+            "kind": "literal",
+            "inferred_type": "String",
+            "detail": {
+              "text": "\"x\""
+            }
+          }
+        ],
+        "calls": [],
+        "diagnostics": [
+          {
+            "code": "RETURN_TYPE_MISMATCH",
+            "severity": "error",
+            "message": "return type mismatch: expected Int, got String",
+            "token_index": 7,
+            "detail": {
+              "function": "Y0"
+            }
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "return",
+            "function": "Y0",
+            "actual": "String",
+            "expected": "Int",
+            "satisfied": false
+          }
+        ],
+        "unsupported": [],
+        "accepted": false
+      },
+      "reference": {
+        "language": "swift",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/usr/local/swift/usr/bin/swiftc",
+          "-typecheck",
+          "/tmp/compiler_lab_ref_aww6664q/swift_return_bad.swift"
+        ],
+        "stdout": "",
+        "stderr": "/tmp/compiler_lab_ref_aww6664q/swift_return_bad.swift:1:28: error: cannot convert return expression of type 'String' to return type 'Int'\n1 | func bad() -> Int { return \"x\" }\n  |                            `- error: cannot convert return expression of type 'String' to return type 'Int'\n2 | \n",
+        "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "cpp_literal_ok",
+        "language": "cpp",
+        "source": "int x = 1;\n",
+        "expected_reference_accept": true,
+        "expected_lab_accept": true,
+        "check": "accept",
+        "selected_param": null
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "errors": []
+      },
+      "lab": {
+        "language": "C++",
+        "source_name": "cpp_literal_ok",
+        "contract": "TYPE_CONSTRAINT_SUBSET_R1",
+        "symbol_types": {
+          "Y0": "Int"
+        },
+        "expressions": [
+          {
+            "start_token": 3,
+            "end_token": 4,
+            "kind": "literal",
+            "inferred_type": "IntLiteral",
+            "detail": {
+              "text": "1"
+            }
+          }
+        ],
+        "calls": [],
+        "diagnostics": [],
+        "constraints": [
+          {
+            "kind": "assign",
+            "symbol": "Y0",
+            "actual": "IntLiteral",
+            "expected": "Int",
+            "satisfied": true
+          }
+        ],
+        "unsupported": [],
+        "accepted": true
+      },
+      "reference": {
+        "language": "cpp",
+        "available": true,
+        "accepted": true,
+        "command": [
+          "/usr/local/swift/usr/bin/clang++",
+          "-std=c++23",
+          "-fsyntax-only",
+          "/tmp/compiler_lab_ref_ejny8fc4/cpp_literal_ok.cpp"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "version": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "cpp_literal_bad",
+        "language": "cpp",
+        "source": "int x = \"no\";\n",
+        "expected_reference_accept": false,
+        "expected_lab_accept": false,
+        "check": "mismatch",
+        "selected_param": null
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "type_mismatch": 1
+      },
+      "lab": {
+        "language": "C++",
+        "source_name": "cpp_literal_bad",
+        "contract": "TYPE_CONSTRAINT_SUBSET_R1",
+        "symbol_types": {
+          "Y0": "Int"
+        },
+        "expressions": [
+          {
+            "start_token": 3,
+            "end_token": 4,
+            "kind": "literal",
+            "inferred_type": "String",
+            "detail": {
+              "text": "\"no\""
+            }
+          }
+        ],
+        "calls": [],
+        "diagnostics": [
+          {
+            "code": "TYPE_MISMATCH",
+            "severity": "error",
+            "message": "cannot initialize x: expected Int, got String",
+            "token_index": 1,
+            "detail": {
+              "symbol": "Y0"
+            }
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "assign",
+            "symbol": "Y0",
+            "actual": "String",
+            "expected": "Int",
+            "satisfied": false
+          }
+        ],
+        "unsupported": [],
+        "accepted": false
+      },
+      "reference": {
+        "language": "cpp",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/usr/local/swift/usr/bin/clang++",
+          "-std=c++23",
+          "-fsyntax-only",
+          "/tmp/compiler_lab_ref_xiazsuvg/cpp_literal_bad.cpp"
+        ],
+        "stdout": "",
+        "stderr": "/tmp/compiler_lab_ref_xiazsuvg/cpp_literal_bad.cpp:1:5: error: cannot initialize a variable of type 'int' with an lvalue of type 'const char[3]'\n    1 | int x = \"no\";\n      |     ^   ~~~~\n1 error generated.\n",
+        "version": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "cpp_overload_int",
+        "language": "cpp",
+        "source": "int pick(int x){return x;}\ndouble pick(double x){return x;}\nint main(){ return pick(1); }\n",
+        "expected_reference_accept": true,
+        "expected_lab_accept": true,
+        "check": "selected",
+        "selected_param": "Int"
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "selected": "Y0",
+        "params": [
+          "Int"
+        ],
+        "argument_types": [
+          "IntLiteral"
+        ]
+      },
+      "lab": {
+        "language": "C++",
+        "source_name": "cpp_overload_int",
+        "contract": "TYPE_CONSTRAINT_SUBSET_R1",
+        "symbol_types": {
+          "Y3": "Int",
+          "Y4": "Float"
+        },
+        "expressions": [
+          {
+            "start_token": 8,
+            "end_token": 9,
+            "kind": "name",
+            "inferred_type": "Int",
+            "detail": {
+              "symbol": "Y3",
+              "name": "x"
+            }
+          },
+          {
+            "start_token": 20,
+            "end_token": 21,
+            "kind": "name",
+            "inferred_type": "Float",
+            "detail": {
+              "symbol": "Y4",
+              "name": "x"
+            }
+          },
+          {
+            "start_token": 32,
+            "end_token": 33,
+            "kind": "literal",
+            "inferred_type": "IntLiteral",
+            "detail": {
+              "text": "1"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "reference_id": "R2",
+            "name": "pick",
+            "argument_types": [
+              "IntLiteral"
+            ],
+            "status": "SELECTED",
+            "selected_symbol": "Y0",
+            "candidate_symbols": [
+              "Y0",
+              "Y1"
+            ],
+            "ranked": [
+              {
+                "symbol": "Y0",
+                "viable": true,
+                "score": 0,
+                "params": [
+                  "Int"
+                ],
+                "result": "Int"
+              },
+              {
+                "symbol": "Y1",
+                "viable": true,
+                "score": 1,
+                "params": [
+                  "Float"
+                ],
+                "result": "Float"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "constraints": [
+          {
+            "kind": "return",
+            "function": "Y0",
+            "actual": "Int",
+            "expected": "Int",
+            "satisfied": true
+          },
+          {
+            "kind": "return",
+            "function": "Y1",
+            "actual": "Float",
+            "expected": "Float",
+            "satisfied": true
+          },
+          {
+            "kind": "call",
+            "reference": "R2",
+            "arguments": [
+              "IntLiteral"
+            ],
+            "selected": "Y0",
+            "result": "Int"
+          },
+          {
+            "kind": "return",
+            "function": "Y2",
+            "actual": "Int",
+            "expected": "Int",
+            "satisfied": true
+          }
+        ],
+        "unsupported": [],
+        "accepted": true
+      },
+      "reference": {
+        "language": "cpp",
+        "available": true,
+        "accepted": true,
+        "command": [
+          "/usr/local/swift/usr/bin/clang++",
+          "-std=c++23",
+          "-fsyntax-only",
+          "/tmp/compiler_lab_ref_9m83yh4j/cpp_overload_int.cpp"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "version": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "cpp_call_bad",
+        "language": "cpp",
+        "source": "int inc(int x){return x;}\nint main(){ return inc(\"no\"); }\n",
+        "expected_reference_accept": false,
+        "expected_lab_accept": false,
+        "check": "no_match",
+        "selected_param": null
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "no_match": 1
+      },
+      "lab": {
+        "language": "C++",
+        "source_name": "cpp_call_bad",
+        "contract": "TYPE_CONSTRAINT_SUBSET_R1",
+        "symbol_types": {
+          "Y2": "Int"
+        },
+        "expressions": [
+          {
+            "start_token": 8,
+            "end_token": 9,
+            "kind": "name",
+            "inferred_type": "Int",
+            "detail": {
+              "symbol": "Y2",
+              "name": "x"
+            }
+          },
+          {
+            "start_token": 20,
+            "end_token": 21,
+            "kind": "literal",
+            "inferred_type": "String",
+            "detail": {
+              "text": "\"no\""
+            }
+          }
+        ],
+        "calls": [
+          {
+            "reference_id": "R1",
+            "name": "inc",
+            "argument_types": [
+              "String"
+            ],
+            "status": "NO_MATCH",
+            "selected_symbol": null,
+            "candidate_symbols": [
+              "Y0"
+            ],
+            "ranked": [
+              {
+                "symbol": "Y0",
+                "viable": false,
+                "score": null,
+                "params": [
+                  "Int"
+                ],
+                "result": "Int"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "NO_MATCHING_OVERLOAD",
+            "severity": "error",
+            "message": "no matching function candidate for inc(String)",
+            "token_index": 18,
+            "detail": {
+              "candidates": [
+                "Y0"
+              ]
+            }
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "return",
+            "function": "Y0",
+            "actual": "Int",
+            "expected": "Int",
+            "satisfied": true
+          }
+        ],
+        "unsupported": [],
+        "accepted": false
+      },
+      "reference": {
+        "language": "cpp",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/usr/local/swift/usr/bin/clang++",
+          "-std=c++23",
+          "-fsyntax-only",
+          "/tmp/compiler_lab_ref_2ff0nu3k/cpp_call_bad.cpp"
+        ],
+        "stdout": "",
+        "stderr": "/tmp/compiler_lab_ref_2ff0nu3k/cpp_call_bad.cpp:2:20: error: no matching function for call to 'inc'\n    2 | int main(){ return inc(\"no\"); }\n      |                    ^~~\n/tmp/compiler_lab_ref_2ff0nu3k/cpp_call_bad.cpp:1:5: note: candidate function not viable: no known conversion from 'const char[3]' to 'int' for 1st argument\n    1 | int inc(int x){return x;}\n      |     ^   ~~~~~\n1 error generated.\n",
+        "version": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "cpp_return_bad",
+        "language": "cpp",
+        "source": "int bad(){ return \"x\"; }\n",
+        "expected_reference_accept": false,
+        "expected_lab_accept": false,
+        "check": "return_mismatch",
+        "selected_param": null
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "return_mismatch": 1
+      },
+      "lab": {
+        "language": "C++",
+        "source_name": "cpp_return_bad",
+        "contract": "TYPE_CONSTRAINT_SUBSET_R1",
+        "symbol_types": {},
+        "expressions": [
+          {
+            "start_token": 6,
+            "end_token": 7,
+            "kind": "literal",
+            "inferred_type": "String",
+            "detail": {
+              "text": "\"x\""
+            }
+          }
+        ],
+        "calls": [],
+        "diagnostics": [
+          {
+            "code": "RETURN_TYPE_MISMATCH",
+            "severity": "error",
+            "message": "return type mismatch: expected Int, got String",
+            "token_index": 5,
+            "detail": {
+              "function": "Y0"
+            }
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "return",
+            "function": "Y0",
+            "actual": "String",
+            "expected": "Int",
+            "satisfied": false
+          }
+        ],
+        "unsupported": [],
+        "accepted": false
+      },
+      "reference": {
+        "language": "cpp",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/usr/local/swift/usr/bin/clang++",
+          "-std=c++23",
+          "-fsyntax-only",
+          "/tmp/compiler_lab_ref__4stbzul/cpp_return_bad.cpp"
+        ],
+        "stdout": "",
+        "stderr": "/tmp/compiler_lab_ref__4stbzul/cpp_return_bad.cpp:1:19: error: cannot initialize return object of type 'int' with an lvalue of type 'const char[2]'\n    1 | int bad(){ return \"x\"; }\n      |                   ^~~\n1 error generated.\n",
+        "version": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "go_literal_ok",
+        "language": "go",
+        "source": "package p\nvar x int = 1\n",
+        "expected_reference_accept": true,
+        "expected_lab_accept": true,
+        "check": "accept",
+        "selected_param": null
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "errors": []
+      },
+      "lab": {
+        "language": "Go",
+        "source_name": "go_literal_ok",
+        "contract": "TYPE_CONSTRAINT_SUBSET_R1",
+        "symbol_types": {
+          "Y0": "Int"
+        },
+        "expressions": [
+          {
+            "start_token": 7,
+            "end_token": 8,
+            "kind": "literal",
+            "inferred_type": "IntLiteral",
+            "detail": {
+              "text": "1"
+            }
+          }
+        ],
+        "calls": [],
+        "diagnostics": [],
+        "constraints": [
+          {
+            "kind": "assign",
+            "symbol": "Y0",
+            "actual": "IntLiteral",
+            "expected": "Int",
+            "satisfied": true
+          }
+        ],
+        "unsupported": [],
+        "accepted": true
+      },
+      "reference": {
+        "language": "go",
+        "available": true,
+        "accepted": true,
+        "command": [
+          "/usr/local/go/bin/go",
+          "tool",
+          "compile",
+          "/tmp/compiler_lab_ref_3r0pz77v/go_literal_ok.go"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "version": "flag provided but not defined: -version"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "go_literal_bad",
+        "language": "go",
+        "source": "package p\nvar x int = \"no\"\n",
+        "expected_reference_accept": false,
+        "expected_lab_accept": false,
+        "check": "mismatch",
+        "selected_param": null
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "type_mismatch": 1
+      },
+      "lab": {
+        "language": "Go",
+        "source_name": "go_literal_bad",
+        "contract": "TYPE_CONSTRAINT_SUBSET_R1",
+        "symbol_types": {
+          "Y0": "Int"
+        },
+        "expressions": [
+          {
+            "start_token": 7,
+            "end_token": 8,
+            "kind": "literal",
+            "inferred_type": "String",
+            "detail": {
+              "text": "\"no\""
+            }
+          }
+        ],
+        "calls": [],
+        "diagnostics": [
+          {
+            "code": "TYPE_MISMATCH",
+            "severity": "error",
+            "message": "cannot initialize x: expected Int, got String",
+            "token_index": 4,
+            "detail": {
+              "symbol": "Y0"
+            }
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "assign",
+            "symbol": "Y0",
+            "actual": "String",
+            "expected": "Int",
+            "satisfied": false
+          }
+        ],
+        "unsupported": [],
+        "accepted": false
+      },
+      "reference": {
+        "language": "go",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/usr/local/go/bin/go",
+          "tool",
+          "compile",
+          "/tmp/compiler_lab_ref_kkcmp6qx/go_literal_bad.go"
+        ],
+        "stdout": "/tmp/compiler_lab_ref_kkcmp6qx/go_literal_bad.go:2:13: cannot use \"no\" (untyped string constant) as int value in variable declaration\n",
+        "stderr": "",
+        "version": "flag provided but not defined: -version"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "go_call_ok",
+        "language": "go",
+        "source": "package p\nfunc inc(x int) int { return x }\nvar y int = inc(1)\n",
+        "expected_reference_accept": true,
+        "expected_lab_accept": true,
+        "check": "selected",
+        "selected_param": "Int"
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "selected": "Y0",
+        "params": [
+          "Int"
+        ],
+        "argument_types": [
+          "IntLiteral"
+        ]
+      },
+      "lab": {
+        "language": "Go",
+        "source_name": "go_call_ok",
+        "contract": "TYPE_CONSTRAINT_SUBSET_R1",
+        "symbol_types": {
+          "Y1": "Int",
+          "Y2": "Int"
+        },
+        "expressions": [
+          {
+            "start_token": 21,
+            "end_token": 22,
+            "kind": "literal",
+            "inferred_type": "IntLiteral",
+            "detail": {
+              "text": "1"
+            }
+          },
+          {
+            "start_token": 12,
+            "end_token": 13,
+            "kind": "name",
+            "inferred_type": "Int",
+            "detail": {
+              "symbol": "Y2",
+              "name": "x"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "reference_id": "R1",
+            "name": "inc",
+            "argument_types": [
+              "IntLiteral"
+            ],
+            "status": "SELECTED",
+            "selected_symbol": "Y0",
+            "candidate_symbols": [
+              "Y0"
+            ],
+            "ranked": [
+              {
+                "symbol": "Y0",
+                "viable": true,
+                "score": 0,
+                "params": [
+                  "Int"
+                ],
+                "result": "Int"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "constraints": [
+          {
+            "kind": "call",
+            "reference": "R1",
+            "arguments": [
+              "IntLiteral"
+            ],
+            "selected": "Y0",
+            "result": "Int"
+          },
+          {
+            "kind": "assign",
+            "symbol": "Y1",
+            "actual": "Int",
+            "expected": "Int",
+            "satisfied": true
+          },
+          {
+            "kind": "return",
+            "function": "Y0",
+            "actual": "Int",
+            "expected": "Int",
+            "satisfied": true
+          }
+        ],
+        "unsupported": [],
+        "accepted": true
+      },
+      "reference": {
+        "language": "go",
+        "available": true,
+        "accepted": true,
+        "command": [
+          "/usr/local/go/bin/go",
+          "tool",
+          "compile",
+          "/tmp/compiler_lab_ref_a9f9cj1y/go_call_ok.go"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "version": "flag provided but not defined: -version"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "go_call_bad",
+        "language": "go",
+        "source": "package p\nfunc inc(x int) int { return x }\nvar y int = inc(\"no\")\n",
+        "expected_reference_accept": false,
+        "expected_lab_accept": false,
+        "check": "no_match",
+        "selected_param": null
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "no_match": 1
+      },
+      "lab": {
+        "language": "Go",
+        "source_name": "go_call_bad",
+        "contract": "TYPE_CONSTRAINT_SUBSET_R1",
+        "symbol_types": {
+          "Y1": "Int",
+          "Y2": "Int"
+        },
+        "expressions": [
+          {
+            "start_token": 21,
+            "end_token": 22,
+            "kind": "literal",
+            "inferred_type": "String",
+            "detail": {
+              "text": "\"no\""
+            }
+          },
+          {
+            "start_token": 12,
+            "end_token": 13,
+            "kind": "name",
+            "inferred_type": "Int",
+            "detail": {
+              "symbol": "Y2",
+              "name": "x"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "reference_id": "R1",
+            "name": "inc",
+            "argument_types": [
+              "String"
+            ],
+            "status": "NO_MATCH",
+            "selected_symbol": null,
+            "candidate_symbols": [
+              "Y0"
+            ],
+            "ranked": [
+              {
+                "symbol": "Y0",
+                "viable": false,
+                "score": null,
+                "params": [
+                  "Int"
+                ],
+                "result": "Int"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "NO_MATCHING_OVERLOAD",
+            "severity": "error",
+            "message": "no matching function candidate for inc(String)",
+            "token_index": 19,
+            "detail": {
+              "candidates": [
+                "Y0"
+              ]
+            }
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "assign",
+            "symbol": "Y1",
+            "actual": "Unknown",
+            "expected": "Int",
+            "satisfied": false
+          },
+          {
+            "kind": "return",
+            "function": "Y0",
+            "actual": "Int",
+            "expected": "Int",
+            "satisfied": true
+          }
+        ],
+        "unsupported": [],
+        "accepted": false
+      },
+      "reference": {
+        "language": "go",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/usr/local/go/bin/go",
+          "tool",
+          "compile",
+          "/tmp/compiler_lab_ref_30k76x7y/go_call_bad.go"
+        ],
+        "stdout": "/tmp/compiler_lab_ref_30k76x7y/go_call_bad.go:3:17: cannot use \"no\" (untyped string constant) as int value in argument to inc\n",
+        "stderr": "",
+        "version": "flag provided but not defined: -version"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "go_return_bad",
+        "language": "go",
+        "source": "package p\nfunc bad() int { return \"x\" }\n",
+        "expected_reference_accept": false,
+        "expected_lab_accept": false,
+        "check": "return_mismatch",
+        "selected_param": null
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "return_mismatch": 1
+      },
+      "lab": {
+        "language": "Go",
+        "source_name": "go_return_bad",
+        "contract": "TYPE_CONSTRAINT_SUBSET_R1",
+        "symbol_types": {},
+        "expressions": [
+          {
+            "start_token": 10,
+            "end_token": 11,
+            "kind": "literal",
+            "inferred_type": "String",
+            "detail": {
+              "text": "\"x\""
+            }
+          }
+        ],
+        "calls": [],
+        "diagnostics": [
+          {
+            "code": "RETURN_TYPE_MISMATCH",
+            "severity": "error",
+            "message": "return type mismatch: expected Int, got String",
+            "token_index": 9,
+            "detail": {
+              "function": "Y0"
+            }
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "return",
+            "function": "Y0",
+            "actual": "String",
+            "expected": "Int",
+            "satisfied": false
+          }
+        ],
+        "unsupported": [],
+        "accepted": false
+      },
+      "reference": {
+        "language": "go",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/usr/local/go/bin/go",
+          "tool",
+          "compile",
+          "/tmp/compiler_lab_ref_m2ivzlkt/go_return_bad.go"
+        ],
+        "stdout": "/tmp/compiler_lab_ref_m2ivzlkt/go_return_bad.go:2:25: cannot use \"x\" (untyped string constant) as int value in return statement\n",
+        "stderr": "",
+        "version": "flag provided but not defined: -version"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "ts_literal_ok",
+        "language": "typescript",
+        "source": "const x: number = 1;\n",
+        "expected_reference_accept": true,
+        "expected_lab_accept": true,
+        "check": "accept",
+        "selected_param": null
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "errors": []
+      },
+      "lab": {
+        "language": "TypeScript",
+        "source_name": "ts_literal_ok",
+        "contract": "TYPE_CONSTRAINT_SUBSET_R1",
+        "symbol_types": {
+          "Y0": "Number"
+        },
+        "expressions": [
+          {
+            "start_token": 5,
+            "end_token": 6,
+            "kind": "literal",
+            "inferred_type": "NumberLiteral",
+            "detail": {
+              "text": "1"
+            }
+          }
+        ],
+        "calls": [],
+        "diagnostics": [],
+        "constraints": [
+          {
+            "kind": "assign",
+            "symbol": "Y0",
+            "actual": "NumberLiteral",
+            "expected": "Number",
+            "satisfied": true
+          }
+        ],
+        "unsupported": [],
+        "accepted": true
+      },
+      "reference": {
+        "language": "typescript",
+        "available": true,
+        "accepted": true,
+        "command": [
+          "/opt/nvm/versions/node/v22.16.0/bin/tsc",
+          "--noEmit",
+          "--strict",
+          "--target",
+          "ES2022",
+          "/tmp/compiler_lab_ref_42ac01yb/ts_literal_ok.ts"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "version": "Version 5.8.3"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "ts_literal_bad",
+        "language": "typescript",
+        "source": "const x: number = \"no\";\n",
+        "expected_reference_accept": false,
+        "expected_lab_accept": false,
+        "check": "mismatch",
+        "selected_param": null
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "type_mismatch": 1
+      },
+      "lab": {
+        "language": "TypeScript",
+        "source_name": "ts_literal_bad",
+        "contract": "TYPE_CONSTRAINT_SUBSET_R1",
+        "symbol_types": {
+          "Y0": "Number"
+        },
+        "expressions": [
+          {
+            "start_token": 5,
+            "end_token": 6,
+            "kind": "literal",
+            "inferred_type": "String",
+            "detail": {
+              "text": "\"no\""
+            }
+          }
+        ],
+        "calls": [],
+        "diagnostics": [
+          {
+            "code": "TYPE_MISMATCH",
+            "severity": "error",
+            "message": "cannot initialize x: expected Number, got String",
+            "token_index": 1,
+            "detail": {
+              "symbol": "Y0"
+            }
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "assign",
+            "symbol": "Y0",
+            "actual": "String",
+            "expected": "Number",
+            "satisfied": false
+          }
+        ],
+        "unsupported": [],
+        "accepted": false
+      },
+      "reference": {
+        "language": "typescript",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/opt/nvm/versions/node/v22.16.0/bin/tsc",
+          "--noEmit",
+          "--strict",
+          "--target",
+          "ES2022",
+          "/tmp/compiler_lab_ref_2hlzqin5/ts_literal_bad.ts"
+        ],
+        "stdout": "ts_literal_bad.ts(1,7): error TS2322: Type 'string' is not assignable to type 'number'.\n",
+        "stderr": "",
+        "version": "Version 5.8.3"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "ts_call_ok",
+        "language": "typescript",
+        "source": "function inc(x: number): number { return x; }\nconst y: number = inc(1);\n",
+        "expected_reference_accept": true,
+        "expected_lab_accept": true,
+        "check": "selected",
+        "selected_param": "Number"
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "selected": "Y0",
+        "params": [
+          "Number"
+        ],
+        "argument_types": [
+          "NumberLiteral"
+        ]
+      },
+      "lab": {
+        "language": "TypeScript",
+        "source_name": "ts_call_ok",
+        "contract": "TYPE_CONSTRAINT_SUBSET_R1",
+        "symbol_types": {
+          "Y1": "Number",
+          "Y2": "Number"
+        },
+        "expressions": [
+          {
+            "start_token": 22,
+            "end_token": 23,
+            "kind": "literal",
+            "inferred_type": "NumberLiteral",
+            "detail": {
+              "text": "1"
+            }
+          },
+          {
+            "start_token": 11,
+            "end_token": 12,
+            "kind": "name",
+            "inferred_type": "Number",
+            "detail": {
+              "symbol": "Y2",
+              "name": "x"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "reference_id": "R1",
+            "name": "inc",
+            "argument_types": [
+              "NumberLiteral"
+            ],
+            "status": "SELECTED",
+            "selected_symbol": "Y0",
+            "candidate_symbols": [
+              "Y0"
+            ],
+            "ranked": [
+              {
+                "symbol": "Y0",
+                "viable": true,
+                "score": 0,
+                "params": [
+                  "Number"
+                ],
+                "result": "Number"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "constraints": [
+          {
+            "kind": "call",
+            "reference": "R1",
+            "arguments": [
+              "NumberLiteral"
+            ],
+            "selected": "Y0",
+            "result": "Number"
+          },
+          {
+            "kind": "assign",
+            "symbol": "Y1",
+            "actual": "Number",
+            "expected": "Number",
+            "satisfied": true
+          },
+          {
+            "kind": "return",
+            "function": "Y0",
+            "actual": "Number",
+            "expected": "Number",
+            "satisfied": true
+          }
+        ],
+        "unsupported": [],
+        "accepted": true
+      },
+      "reference": {
+        "language": "typescript",
+        "available": true,
+        "accepted": true,
+        "command": [
+          "/opt/nvm/versions/node/v22.16.0/bin/tsc",
+          "--noEmit",
+          "--strict",
+          "--target",
+          "ES2022",
+          "/tmp/compiler_lab_ref_cvk0eioz/ts_call_ok.ts"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "version": "Version 5.8.3"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "ts_call_bad",
+        "language": "typescript",
+        "source": "function inc(x: number): number { return x; }\nconst y: number = inc(\"no\");\n",
+        "expected_reference_accept": false,
+        "expected_lab_accept": false,
+        "check": "no_match",
+        "selected_param": null
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "no_match": 1
+      },
+      "lab": {
+        "language": "TypeScript",
+        "source_name": "ts_call_bad",
+        "contract": "TYPE_CONSTRAINT_SUBSET_R1",
+        "symbol_types": {
+          "Y1": "Number",
+          "Y2": "Number"
+        },
+        "expressions": [
+          {
+            "start_token": 22,
+            "end_token": 23,
+            "kind": "literal",
+            "inferred_type": "String",
+            "detail": {
+              "text": "\"no\""
+            }
+          },
+          {
+            "start_token": 11,
+            "end_token": 12,
+            "kind": "name",
+            "inferred_type": "Number",
+            "detail": {
+              "symbol": "Y2",
+              "name": "x"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "reference_id": "R1",
+            "name": "inc",
+            "argument_types": [
+              "String"
+            ],
+            "status": "NO_MATCH",
+            "selected_symbol": null,
+            "candidate_symbols": [
+              "Y0"
+            ],
+            "ranked": [
+              {
+                "symbol": "Y0",
+                "viable": false,
+                "score": null,
+                "params": [
+                  "Number"
+                ],
+                "result": "Number"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "NO_MATCHING_OVERLOAD",
+            "severity": "error",
+            "message": "no matching function candidate for inc(String)",
+            "token_index": 20,
+            "detail": {
+              "candidates": [
+                "Y0"
+              ]
+            }
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "assign",
+            "symbol": "Y1",
+            "actual": "Unknown",
+            "expected": "Number",
+            "satisfied": false
+          },
+          {
+            "kind": "return",
+            "function": "Y0",
+            "actual": "Number",
+            "expected": "Number",
+            "satisfied": true
+          }
+        ],
+        "unsupported": [],
+        "accepted": false
+      },
+      "reference": {
+        "language": "typescript",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/opt/nvm/versions/node/v22.16.0/bin/tsc",
+          "--noEmit",
+          "--strict",
+          "--target",
+          "ES2022",
+          "/tmp/compiler_lab_ref_dulyj7fe/ts_call_bad.ts"
+        ],
+        "stdout": "ts_call_bad.ts(2,23): error TS2345: Argument of type 'string' is not assignable to parameter of type 'number'.\n",
+        "stderr": "",
+        "version": "Version 5.8.3"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "ts_overload_number",
+        "language": "typescript",
+        "source": "declare function pick(x: number): number;\ndeclare function pick(x: string): string;\nconst y: number = pick(1);\n",
+        "expected_reference_accept": true,
+        "expected_lab_accept": true,
+        "check": "selected",
+        "selected_param": "Number"
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "selected": "Y0",
+        "params": [
+          "Number"
+        ],
+        "argument_types": [
+          "NumberLiteral"
+        ]
+      },
+      "lab": {
+        "language": "TypeScript",
+        "source_name": "ts_overload_number",
+        "contract": "TYPE_CONSTRAINT_SUBSET_R1",
+        "symbol_types": {
+          "Y2": "Number"
+        },
+        "expressions": [
+          {
+            "start_token": 31,
+            "end_token": 32,
+            "kind": "literal",
+            "inferred_type": "NumberLiteral",
+            "detail": {
+              "text": "1"
+            }
+          }
+        ],
+        "calls": [
+          {
+            "reference_id": "R0",
+            "name": "pick",
+            "argument_types": [
+              "NumberLiteral"
+            ],
+            "status": "SELECTED",
+            "selected_symbol": "Y0",
+            "candidate_symbols": [
+              "Y0",
+              "Y1"
+            ],
+            "ranked": [
+              {
+                "symbol": "Y0",
+                "viable": true,
+                "score": 0,
+                "params": [
+                  "Number"
+                ],
+                "result": "Number"
+              },
+              {
+                "symbol": "Y1",
+                "viable": false,
+                "score": null,
+                "params": [
+                  "String"
+                ],
+                "result": "String"
+              }
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "constraints": [
+          {
+            "kind": "call",
+            "reference": "R0",
+            "arguments": [
+              "NumberLiteral"
+            ],
+            "selected": "Y0",
+            "result": "Number"
+          },
+          {
+            "kind": "assign",
+            "symbol": "Y2",
+            "actual": "Number",
+            "expected": "Number",
+            "satisfied": true
+          }
+        ],
+        "unsupported": [],
+        "accepted": true
+      },
+      "reference": {
+        "language": "typescript",
+        "available": true,
+        "accepted": true,
+        "command": [
+          "/opt/nvm/versions/node/v22.16.0/bin/tsc",
+          "--noEmit",
+          "--strict",
+          "--target",
+          "ES2022",
+          "/tmp/compiler_lab_ref_4fpljder/ts_overload_number.ts"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "version": "Version 5.8.3"
+      },
+      "differential_ok": true
+    },
+    {
+      "fixture": {
+        "id": "ts_return_bad",
+        "language": "typescript",
+        "source": "function bad(): number { return \"x\"; }\n",
+        "expected_reference_accept": false,
+        "expected_lab_accept": false,
+        "check": "return_mismatch",
+        "selected_param": null
+      },
+      "semantic_ok": true,
+      "semantic_detail": {
+        "return_mismatch": 1
+      },
+      "lab": {
+        "language": "TypeScript",
+        "source_name": "ts_return_bad",
+        "contract": "TYPE_CONSTRAINT_SUBSET_R1",
+        "symbol_types": {},
+        "expressions": [
+          {
+            "start_token": 8,
+            "end_token": 9,
+            "kind": "literal",
+            "inferred_type": "String",
+            "detail": {
+              "text": "\"x\""
+            }
+          }
+        ],
+        "calls": [],
+        "diagnostics": [
+          {
+            "code": "RETURN_TYPE_MISMATCH",
+            "severity": "error",
+            "message": "return type mismatch: expected Number, got String",
+            "token_index": 7,
+            "detail": {
+              "function": "Y0"
+            }
+          }
+        ],
+        "constraints": [
+          {
+            "kind": "return",
+            "function": "Y0",
+            "actual": "String",
+            "expected": "Number",
+            "satisfied": false
+          }
+        ],
+        "unsupported": [],
+        "accepted": false
+      },
+      "reference": {
+        "language": "typescript",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/opt/nvm/versions/node/v22.16.0/bin/tsc",
+          "--noEmit",
+          "--strict",
+          "--target",
+          "ES2022",
+          "/tmp/compiler_lab_ref_zgzsv_hg/ts_return_bad.ts"
+        ],
+        "stdout": "ts_return_bad.ts(1,26): error TS2322: Type 'string' is not assignable to type 'number'.\n",
+        "stderr": "",
+        "version": "Version 5.8.3"
+      },
+      "differential_ok": true
+    }
+  ],
+  "authority_effect": "NONE"
+}

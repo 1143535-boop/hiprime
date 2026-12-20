@@ -1,0 +1,7 @@
+{
+  "schema": "prime.contracts.finite.v1",
+  "entry": "demo.clamp",
+  "domains": {"x": {"min": -100, "max": 100}},
+  "requires": [],
+  "ensures": ["result >= 0", "result >= x"]
+}

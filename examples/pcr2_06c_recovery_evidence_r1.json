@@ -1,0 +1,20 @@
+{
+  "blockers": [],
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "c220_selected": [
+    "H_EMITTED_C11_ABI_AND_BASELINE"
+  ],
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "evidence": {
+    "e_additive_export_compatible": true,
+    "e_analyzer_selection": true,
+    "e_header_manifest_emitted": true,
+    "e_incompatible_export_rejected": true,
+    "e_legacy_preserved": true,
+    "e_native_header_consumption": true
+  },
+  "proved": true,
+  "schema": "PCR206C_RECOVERY_VALIDATION_R1",
+  "scope": "Same-platform finite scalar C11 public headers, exact signature baseline, native linking; no cross-compiler, general FFI, concurrent writer or full PCR2-06 proof.",
+  "status": "PROVED"
+}

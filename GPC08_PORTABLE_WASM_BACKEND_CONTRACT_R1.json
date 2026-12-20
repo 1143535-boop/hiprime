@@ -1,0 +1,54 @@
+{
+  "schema": "GPC08_PORTABLE_WASM_BACKEND_CONTRACT_R1",
+  "contract": "GPC-08_PORTABLE_WASM_BACKEND_R1",
+  "status": "PROVED",
+  "authority_effect": "NONE",
+  "scope": "freestanding wasm32-unknown-unknown backend for pure CPU scalar Int-entry programs with internal Bool, arithmetic/comparisons, branches, loops/phi, internal calls/modules and monomorphized constrained generics; CFG/SSA lowers independently to LLVM IR then WebAssembly. No WASI/browser APIs, host imports, FFI, threads/async, ADT memory representation, typed-error runtime, pointers or general Wasm ABI claim.",
+  "backend_path": [
+    "Own source",
+    "Typed Semantic IR",
+    "CFG/SSA",
+    "LLVM IR",
+    "wasm32-unknown-unknown",
+    "WebAssembly runtime"
+  ],
+  "entry_abi": "own_entry: Int(...Int) -> Int",
+  "host_imports": "none in proved R1",
+  "features": [
+    "Int/Bool internal scalar values",
+    "arithmetic/comparisons",
+    "branches",
+    "while/loop phi",
+    "internal typed calls/modules",
+    "monomorphized constrained generic functions"
+  ],
+  "excluded": [
+    "WASI/browser APIs",
+    "host imports/FFI",
+    "structured concurrency/threads",
+    "ADT memory layout",
+    "typed-error runtime",
+    "pointers",
+    "general Wasm ABI",
+    "optimizer proof beyond -O0"
+  ],
+  "evidence": {
+    "e_gpc08_c220_independent_wasm_path_selected": true,
+    "e_cfg_to_llvm_wasm_lowering": true,
+    "e_freestanding_zero_host_imports": true,
+    "e_stable_wasm_entry_export": true,
+    "e_native_vs_wasm_cross_backend_equivalence": true,
+    "e_negative_wasm_runtime_boundaries": true,
+    "e_independent_wasm_lowering_corruption_detected": true,
+    "e_next_gate_selected_by_analyzer": true
+  },
+  "semantic_input_cases": 20,
+  "wasm_executions": 20,
+  "mismatches": [],
+  "mutation_test": {
+    "ok": true,
+    "source": 10,
+    "mutated_wasm": 3
+  },
+  "next_gate": "H_OPTIMIZER_PERF_PROOFS"
+}

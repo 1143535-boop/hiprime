@@ -1,0 +1,714 @@
+{
+  "schema": "OWN_LANGUAGE_END_TO_END_VALIDATION_R1",
+  "contract": "OWN_LANGUAGE_END_TO_END_R1",
+  "authority_effect": "NONE",
+  "claim_scope": "single-function pure synchronous host-CPU own-language programs over Int/Bool/Void and the already verified acyclic arithmetic/branch CFG subset; not async/capability/device/module-linking/generic/call/loop execution",
+  "available_compilers": [
+    "/usr/local/swift/usr/bin/clang",
+    "/usr/bin/cc"
+  ],
+  "fixture_count": 5,
+  "semantic_input_cases": 20,
+  "compiled_executions": 40,
+  "mismatches": [],
+  "ownership_metadata_preservation_ok": true,
+  "boundary_rejections": [
+    {
+      "id": "async_runtime_deferred",
+      "accepted": false,
+      "unsupported": [
+        "runtime_effect_execution"
+      ],
+      "expected": "runtime_effect_execution",
+      "ok": true
+    },
+    {
+      "id": "capability_provider_deferred",
+      "accepted": false,
+      "unsupported": [
+        "runtime_capability_provider"
+      ],
+      "expected": "runtime_capability_provider",
+      "ok": true
+    },
+    {
+      "id": "gpu_runtime_deferred",
+      "accepted": false,
+      "unsupported": [
+        "runtime_execution_domain"
+      ],
+      "expected": "runtime_execution_domain",
+      "ok": true
+    },
+    {
+      "id": "cross_file_import_deferred",
+      "accepted": false,
+      "unsupported": [
+        "runtime_import_resolution"
+      ],
+      "expected": "runtime_import_resolution",
+      "ok": true
+    },
+    {
+      "id": "string_backend_deferred",
+      "accepted": false,
+      "unsupported": [
+        "runtime_type"
+      ],
+      "expected": "runtime_type",
+      "ok": true
+    }
+  ],
+  "boundary_rejections_ok": true,
+  "lowering_corruption_test": {
+    "ok": true,
+    "detail": {
+      "changed": true,
+      "source": 9,
+      "mutated_semantic": 37
+    }
+  },
+  "rows": [
+    {
+      "id": "arith_inferred",
+      "accepted": true,
+      "unsupported": [],
+      "diagnostics": [],
+      "ownership_metadata_ok": true,
+      "runs": [
+        {
+          "ok": true,
+          "args": {
+            "x": -5
+          },
+          "source": -9,
+          "semantic_ir": -9,
+          "cfg": -9,
+          "executable": -9,
+          "effects": [],
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "x": -5
+          },
+          "source": -9,
+          "semantic_ir": -9,
+          "cfg": -9,
+          "executable": -9,
+          "effects": [],
+          "compiler": "/usr/bin/cc",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "x": -1
+          },
+          "source": -1,
+          "semantic_ir": -1,
+          "cfg": -1,
+          "executable": -1,
+          "effects": [],
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "x": -1
+          },
+          "source": -1,
+          "semantic_ir": -1,
+          "cfg": -1,
+          "executable": -1,
+          "effects": [],
+          "compiler": "/usr/bin/cc",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "x": 0
+          },
+          "source": 1,
+          "semantic_ir": 1,
+          "cfg": 1,
+          "executable": 1,
+          "effects": [],
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "x": 0
+          },
+          "source": 1,
+          "semantic_ir": 1,
+          "cfg": 1,
+          "executable": 1,
+          "effects": [],
+          "compiler": "/usr/bin/cc",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "x": 4
+          },
+          "source": 9,
+          "semantic_ir": 9,
+          "cfg": 9,
+          "executable": 9,
+          "effects": [],
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "x": 4
+          },
+          "source": 9,
+          "semantic_ir": 9,
+          "cfg": 9,
+          "executable": 9,
+          "effects": [],
+          "compiler": "/usr/bin/cc",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "x": 9
+          },
+          "source": 19,
+          "semantic_ir": 19,
+          "cfg": 19,
+          "executable": 19,
+          "effects": [],
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "x": 9
+          },
+          "source": 19,
+          "semantic_ir": 19,
+          "cfg": 19,
+          "executable": 19,
+          "effects": [],
+          "compiler": "/usr/bin/cc",
+          "binary_ok": true,
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "branch_phi",
+      "accepted": true,
+      "unsupported": [],
+      "diagnostics": [],
+      "ownership_metadata_ok": true,
+      "runs": [
+        {
+          "ok": true,
+          "args": {
+            "c": true,
+            "x": -7
+          },
+          "source": 3,
+          "semantic_ir": 3,
+          "cfg": 3,
+          "executable": 3,
+          "effects": [],
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "c": true,
+            "x": -7
+          },
+          "source": 3,
+          "semantic_ir": 3,
+          "cfg": 3,
+          "executable": 3,
+          "effects": [],
+          "compiler": "/usr/bin/cc",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "c": false,
+            "x": -7
+          },
+          "source": -17,
+          "semantic_ir": -17,
+          "cfg": -17,
+          "executable": -17,
+          "effects": [],
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "c": false,
+            "x": -7
+          },
+          "source": -17,
+          "semantic_ir": -17,
+          "cfg": -17,
+          "executable": -17,
+          "effects": [],
+          "compiler": "/usr/bin/cc",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "c": true,
+            "x": 0
+          },
+          "source": 10,
+          "semantic_ir": 10,
+          "cfg": 10,
+          "executable": 10,
+          "effects": [],
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "c": true,
+            "x": 0
+          },
+          "source": 10,
+          "semantic_ir": 10,
+          "cfg": 10,
+          "executable": 10,
+          "effects": [],
+          "compiler": "/usr/bin/cc",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "c": false,
+            "x": 0
+          },
+          "source": -10,
+          "semantic_ir": -10,
+          "cfg": -10,
+          "executable": -10,
+          "effects": [],
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "c": false,
+            "x": 0
+          },
+          "source": -10,
+          "semantic_ir": -10,
+          "cfg": -10,
+          "executable": -10,
+          "effects": [],
+          "compiler": "/usr/bin/cc",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "c": true,
+            "x": 11
+          },
+          "source": 21,
+          "semantic_ir": 21,
+          "cfg": 21,
+          "executable": 21,
+          "effects": [],
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "c": true,
+            "x": 11
+          },
+          "source": 21,
+          "semantic_ir": 21,
+          "cfg": 21,
+          "executable": 21,
+          "effects": [],
+          "compiler": "/usr/bin/cc",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "c": false,
+            "x": 11
+          },
+          "source": 1,
+          "semantic_ir": 1,
+          "cfg": 1,
+          "executable": 1,
+          "effects": [],
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "c": false,
+            "x": 11
+          },
+          "source": 1,
+          "semantic_ir": 1,
+          "cfg": 1,
+          "executable": 1,
+          "effects": [],
+          "compiler": "/usr/bin/cc",
+          "binary_ok": true,
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "bool_equality",
+      "accepted": true,
+      "unsupported": [],
+      "diagnostics": [],
+      "ownership_metadata_ok": true,
+      "runs": [
+        {
+          "ok": true,
+          "args": {
+            "a": 0,
+            "b": 0
+          },
+          "source": true,
+          "semantic_ir": true,
+          "cfg": true,
+          "executable": true,
+          "effects": [],
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "a": 0,
+            "b": 0
+          },
+          "source": true,
+          "semantic_ir": true,
+          "cfg": true,
+          "executable": true,
+          "effects": [],
+          "compiler": "/usr/bin/cc",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "a": 1,
+            "b": 2
+          },
+          "source": false,
+          "semantic_ir": false,
+          "cfg": false,
+          "executable": false,
+          "effects": [],
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "a": 1,
+            "b": 2
+          },
+          "source": false,
+          "semantic_ir": false,
+          "cfg": false,
+          "executable": false,
+          "effects": [],
+          "compiler": "/usr/bin/cc",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "a": -3,
+            "b": -3
+          },
+          "source": true,
+          "semantic_ir": true,
+          "cfg": true,
+          "executable": true,
+          "effects": [],
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "a": -3,
+            "b": -3
+          },
+          "source": true,
+          "semantic_ir": true,
+          "cfg": true,
+          "executable": true,
+          "effects": [],
+          "compiler": "/usr/bin/cc",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "a": 9,
+            "b": -9
+          },
+          "source": false,
+          "semantic_ir": false,
+          "cfg": false,
+          "executable": false,
+          "effects": [],
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "a": 9,
+            "b": -9
+          },
+          "source": false,
+          "semantic_ir": false,
+          "cfg": false,
+          "executable": false,
+          "effects": [],
+          "compiler": "/usr/bin/cc",
+          "binary_ok": true,
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "ownership_parameter_metadata",
+      "accepted": true,
+      "unsupported": [],
+      "diagnostics": [],
+      "ownership_metadata_ok": true,
+      "runs": [
+        {
+          "ok": true,
+          "args": {
+            "x": 1,
+            "token": 1
+          },
+          "source": true,
+          "semantic_ir": true,
+          "cfg": true,
+          "executable": true,
+          "effects": [],
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "x": 1,
+            "token": 1
+          },
+          "source": true,
+          "semantic_ir": true,
+          "cfg": true,
+          "executable": true,
+          "effects": [],
+          "compiler": "/usr/bin/cc",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "x": 1,
+            "token": 2
+          },
+          "source": false,
+          "semantic_ir": false,
+          "cfg": false,
+          "executable": false,
+          "effects": [],
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "x": 1,
+            "token": 2
+          },
+          "source": false,
+          "semantic_ir": false,
+          "cfg": false,
+          "executable": false,
+          "effects": [],
+          "compiler": "/usr/bin/cc",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "x": -4,
+            "token": -4
+          },
+          "source": true,
+          "semantic_ir": true,
+          "cfg": true,
+          "executable": true,
+          "effects": [],
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "x": -4,
+            "token": -4
+          },
+          "source": true,
+          "semantic_ir": true,
+          "cfg": true,
+          "executable": true,
+          "effects": [],
+          "compiler": "/usr/bin/cc",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "x": 0,
+            "token": 5
+          },
+          "source": false,
+          "semantic_ir": false,
+          "cfg": false,
+          "executable": false,
+          "effects": [],
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {
+            "x": 0,
+            "token": 5
+          },
+          "source": false,
+          "semantic_ir": false,
+          "cfg": false,
+          "executable": false,
+          "effects": [],
+          "compiler": "/usr/bin/cc",
+          "binary_ok": true,
+          "stderr": ""
+        }
+      ]
+    },
+    {
+      "id": "constant",
+      "accepted": true,
+      "unsupported": [],
+      "diagnostics": [],
+      "ownership_metadata_ok": true,
+      "runs": [
+        {
+          "ok": true,
+          "args": {},
+          "source": 42,
+          "semantic_ir": 42,
+          "cfg": 42,
+          "executable": 42,
+          "effects": [],
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "binary_ok": true,
+          "stderr": ""
+        },
+        {
+          "ok": true,
+          "args": {},
+          "source": 42,
+          "semantic_ir": 42,
+          "cfg": 42,
+          "executable": 42,
+          "effects": [],
+          "compiler": "/usr/bin/cc",
+          "binary_ok": true,
+          "stderr": ""
+        }
+      ]
+    }
+  ],
+  "evidence": {
+    "e_frontend_to_cfg_backend_chain": true,
+    "e_real_executable_toolchains": true,
+    "e_four_way_observable_equivalence": true,
+    "e_ownership_metadata_preserved": true,
+    "e_runtime_scope_boundary_honest": true,
+    "e_independent_lowering_corruption_detected": true
+  },
+  "status": "PROVED",
+  "blockers": [],
+  "witness": [],
+  "proved": true
+}

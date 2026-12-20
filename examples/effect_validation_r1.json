@@ -1,0 +1,2204 @@
+{
+  "schema": "EFFECT_CAPABILITY_VALIDATION_R1",
+  "semantic_contract": {
+    "call_graph_fixed_point_propagation": true,
+    "async_requires_await_and_propagates": true,
+    "typed_throw_propagates_or_is_handled": true,
+    "io_and_nondeterministic_propagate": true,
+    "unsafe_is_explicit_capability": true,
+    "capabilities_do_not_silently_propagate": true,
+    "cross_domain_transfer_is_explicit": true,
+    "cross_domain_capability_transfer_is_explicit": true,
+    "domains": [
+      "cpu",
+      "gpu",
+      "quantum"
+    ],
+    "flow_sensitive_handlers": false,
+    "effect_polymorphism": false,
+    "typed_error_subtyping": false,
+    "standards_complete_language_effect_semantics": false
+  },
+  "event_fixture_count": 22,
+  "semantic_ok": true,
+  "independent_oracle": {
+    "checked": 40,
+    "mismatches": [],
+    "proved": true
+  },
+  "swift_reference_adapter_rows": [
+    {
+      "id": "swift_async_ok",
+      "expected_accept": true,
+      "reference": {
+        "language": "swift",
+        "available": true,
+        "accepted": true,
+        "command": [
+          "/usr/local/swift/usr/bin/swiftc",
+          "-typecheck",
+          "/tmp/compiler_lab_ref_yl4fa3fb/swift_async_ok.swift"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+      },
+      "reference_ok": true,
+      "adapter": {
+        "language": "Swift",
+        "source_name": "swift_async_ok",
+        "program": {
+          "schema": "EFFECT_SOURCE_LOWERING_R1",
+          "functions": [
+            {
+              "name": "leaf",
+              "effects": [
+                "async"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": []
+            },
+            {
+              "name": "top",
+              "effects": [
+                "async"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "leaf",
+                  "markers": [
+                    "await"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "effect_report": {
+          "source_name": "swift_async_ok",
+          "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+          "functions": [
+            {
+              "name": "leaf",
+              "domain": "cpu",
+              "declared_effects": [
+                "async"
+              ],
+              "declared_capabilities": [],
+              "inferred_effects": []
+            },
+            {
+              "name": "top",
+              "domain": "cpu",
+              "declared_effects": [
+                "async"
+              ],
+              "declared_capabilities": [],
+              "inferred_effects": [
+                "async"
+              ]
+            }
+          ],
+          "diagnostics": [],
+          "propagation_rounds": 2,
+          "authority_effect": "NONE",
+          "accepted": true
+        },
+        "unsupported": [],
+        "accepted": true
+      },
+      "adapter_ok": true
+    },
+    {
+      "id": "swift_async_missing_await",
+      "expected_accept": false,
+      "reference": {
+        "language": "swift",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/usr/local/swift/usr/bin/swiftc",
+          "-typecheck",
+          "/tmp/compiler_lab_ref_d2ra62gg/swift_async_missing_await.swift"
+        ],
+        "stdout": "",
+        "stderr": "/tmp/compiler_lab_ref_d2ra62gg/swift_async_missing_await.swift:2:27: error: expression is 'async' but is not marked with 'await'\n1 | func leaf() async -> Int { 1 }\n2 | func top() async -> Int { leaf() }\n  |                           |- error: expression is 'async' but is not marked with 'await'\n  |                           `- note: call is 'async'\n3 | \n",
+        "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+      },
+      "reference_ok": true,
+      "adapter": {
+        "language": "Swift",
+        "source_name": "swift_async_missing_await",
+        "program": {
+          "schema": "EFFECT_SOURCE_LOWERING_R1",
+          "functions": [
+            {
+              "name": "leaf",
+              "effects": [
+                "async"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": []
+            },
+            {
+              "name": "top",
+              "effects": [
+                "async"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "leaf",
+                  "markers": []
+                }
+              ]
+            }
+          ]
+        },
+        "effect_report": {
+          "source_name": "swift_async_missing_await",
+          "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+          "functions": [
+            {
+              "name": "leaf",
+              "domain": "cpu",
+              "declared_effects": [
+                "async"
+              ],
+              "declared_capabilities": [],
+              "inferred_effects": []
+            },
+            {
+              "name": "top",
+              "domain": "cpu",
+              "declared_effects": [
+                "async"
+              ],
+              "declared_capabilities": [],
+              "inferred_effects": [
+                "async"
+              ]
+            }
+          ],
+          "diagnostics": [
+            {
+              "code": "MISSING_AWAIT",
+              "severity": "error",
+              "message": "async call to leaf requires await",
+              "function": "top",
+              "call_index": 0,
+              "detail": {
+                "callee": "leaf"
+              }
+            }
+          ],
+          "propagation_rounds": 2,
+          "authority_effect": "NONE",
+          "accepted": false
+        },
+        "unsupported": [],
+        "accepted": false
+      },
+      "adapter_ok": true
+    },
+    {
+      "id": "swift_async_sync_caller",
+      "expected_accept": false,
+      "reference": {
+        "language": "swift",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/usr/local/swift/usr/bin/swiftc",
+          "-typecheck",
+          "/tmp/compiler_lab_ref_3wklz83j/swift_async_sync_caller.swift"
+        ],
+        "stdout": "",
+        "stderr": "/tmp/compiler_lab_ref_3wklz83j/swift_async_sync_caller.swift:2:27: error: 'async' call in a function that does not support concurrency\n1 | func leaf() async -> Int { 1 }\n2 | func top() -> Int { await leaf() }\n  |      |                    `- error: 'async' call in a function that does not support concurrency\n  |      `- note: add 'async' to function 'top()' to make it asynchronous\n3 | \n",
+        "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+      },
+      "reference_ok": true,
+      "adapter": {
+        "language": "Swift",
+        "source_name": "swift_async_sync_caller",
+        "program": {
+          "schema": "EFFECT_SOURCE_LOWERING_R1",
+          "functions": [
+            {
+              "name": "leaf",
+              "effects": [
+                "async"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": []
+            },
+            {
+              "name": "top",
+              "effects": [],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "leaf",
+                  "markers": [
+                    "await"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "effect_report": {
+          "source_name": "swift_async_sync_caller",
+          "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+          "functions": [
+            {
+              "name": "leaf",
+              "domain": "cpu",
+              "declared_effects": [
+                "async"
+              ],
+              "declared_capabilities": [],
+              "inferred_effects": []
+            },
+            {
+              "name": "top",
+              "domain": "cpu",
+              "declared_effects": [],
+              "declared_capabilities": [],
+              "inferred_effects": [
+                "async"
+              ]
+            }
+          ],
+          "diagnostics": [
+            {
+              "code": "MISSING_EFFECT_DECL",
+              "severity": "error",
+              "message": "function top requires undeclared effect async",
+              "function": "top",
+              "call_index": null,
+              "detail": {
+                "effect": "async"
+              }
+            }
+          ],
+          "propagation_rounds": 2,
+          "authority_effect": "NONE",
+          "accepted": false
+        },
+        "unsupported": [],
+        "accepted": false
+      },
+      "adapter_ok": true
+    },
+    {
+      "id": "swift_throw_ok",
+      "expected_accept": true,
+      "reference": {
+        "language": "swift",
+        "available": true,
+        "accepted": true,
+        "command": [
+          "/usr/local/swift/usr/bin/swiftc",
+          "-typecheck",
+          "/tmp/compiler_lab_ref_23ncskcn/swift_throw_ok.swift"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+      },
+      "reference_ok": true,
+      "adapter": {
+        "language": "Swift",
+        "source_name": "swift_throw_ok",
+        "program": {
+          "schema": "EFFECT_SOURCE_LOWERING_R1",
+          "functions": [
+            {
+              "name": "leaf",
+              "effects": [
+                "throw:*"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [
+                {
+                  "effect": "throw:*"
+                }
+              ],
+              "calls": []
+            },
+            {
+              "name": "top",
+              "effects": [
+                "throw:*"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "leaf",
+                  "markers": [
+                    "try"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "effect_report": {
+          "source_name": "swift_throw_ok",
+          "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+          "functions": [
+            {
+              "name": "leaf",
+              "domain": "cpu",
+              "declared_effects": [
+                "throw:*"
+              ],
+              "declared_capabilities": [],
+              "inferred_effects": [
+                "throw:*"
+              ]
+            },
+            {
+              "name": "top",
+              "domain": "cpu",
+              "declared_effects": [
+                "throw:*"
+              ],
+              "declared_capabilities": [],
+              "inferred_effects": [
+                "throw:*"
+              ]
+            }
+          ],
+          "diagnostics": [],
+          "propagation_rounds": 2,
+          "authority_effect": "NONE",
+          "accepted": true
+        },
+        "unsupported": [],
+        "accepted": true
+      },
+      "adapter_ok": true
+    },
+    {
+      "id": "swift_throw_missing_try",
+      "expected_accept": false,
+      "reference": {
+        "language": "swift",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/usr/local/swift/usr/bin/swiftc",
+          "-typecheck",
+          "/tmp/compiler_lab_ref_g6tukcqs/swift_throw_missing_try.swift"
+        ],
+        "stdout": "",
+        "stderr": "/tmp/compiler_lab_ref_g6tukcqs/swift_throw_missing_try.swift:3:28: error: call can throw but is not marked with 'try'\n1 | enum E: Error { case bad }\n2 | func leaf() throws -> Int { throw E.bad }\n3 | func top() throws -> Int { leaf() }\n  |                            |- error: call can throw but is not marked with 'try'\n  |                            |- note: did you mean to use 'try'?\n  |                            |- note: did you mean to handle error as optional value?\n  |                            `- note: did you mean to disable error propagation?\n4 | \n",
+        "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+      },
+      "reference_ok": true,
+      "adapter": {
+        "language": "Swift",
+        "source_name": "swift_throw_missing_try",
+        "program": {
+          "schema": "EFFECT_SOURCE_LOWERING_R1",
+          "functions": [
+            {
+              "name": "leaf",
+              "effects": [
+                "throw:*"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [
+                {
+                  "effect": "throw:*"
+                }
+              ],
+              "calls": []
+            },
+            {
+              "name": "top",
+              "effects": [
+                "throw:*"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "leaf",
+                  "markers": []
+                }
+              ]
+            }
+          ]
+        },
+        "effect_report": {
+          "source_name": "swift_throw_missing_try",
+          "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+          "functions": [
+            {
+              "name": "leaf",
+              "domain": "cpu",
+              "declared_effects": [
+                "throw:*"
+              ],
+              "declared_capabilities": [],
+              "inferred_effects": [
+                "throw:*"
+              ]
+            },
+            {
+              "name": "top",
+              "domain": "cpu",
+              "declared_effects": [
+                "throw:*"
+              ],
+              "declared_capabilities": [],
+              "inferred_effects": [
+                "throw:*"
+              ]
+            }
+          ],
+          "diagnostics": [
+            {
+              "code": "MISSING_TRY",
+              "severity": "error",
+              "message": "throwing call to leaf requires try or handler",
+              "function": "top",
+              "call_index": 0,
+              "detail": {
+                "callee": "leaf",
+                "effect": "throw:*"
+              }
+            }
+          ],
+          "propagation_rounds": 2,
+          "authority_effect": "NONE",
+          "accepted": false
+        },
+        "unsupported": [],
+        "accepted": false
+      },
+      "adapter_ok": true
+    },
+    {
+      "id": "swift_throw_nonthrows",
+      "expected_accept": false,
+      "reference": {
+        "language": "swift",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/usr/local/swift/usr/bin/swiftc",
+          "-typecheck",
+          "/tmp/compiler_lab_ref_15uf_bfp/swift_throw_nonthrows.swift"
+        ],
+        "stdout": "",
+        "stderr": "/tmp/compiler_lab_ref_15uf_bfp/swift_throw_nonthrows.swift:3:21: error: errors thrown from here are not handled\n1 | enum E: Error { case bad }\n2 | func leaf() throws -> Int { throw E.bad }\n3 | func top() -> Int { try leaf() }\n  |                     `- error: errors thrown from here are not handled\n4 | \n",
+        "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+      },
+      "reference_ok": true,
+      "adapter": {
+        "language": "Swift",
+        "source_name": "swift_throw_nonthrows",
+        "program": {
+          "schema": "EFFECT_SOURCE_LOWERING_R1",
+          "functions": [
+            {
+              "name": "leaf",
+              "effects": [
+                "throw:*"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [
+                {
+                  "effect": "throw:*"
+                }
+              ],
+              "calls": []
+            },
+            {
+              "name": "top",
+              "effects": [],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "leaf",
+                  "markers": [
+                    "try"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "effect_report": {
+          "source_name": "swift_throw_nonthrows",
+          "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+          "functions": [
+            {
+              "name": "leaf",
+              "domain": "cpu",
+              "declared_effects": [
+                "throw:*"
+              ],
+              "declared_capabilities": [],
+              "inferred_effects": [
+                "throw:*"
+              ]
+            },
+            {
+              "name": "top",
+              "domain": "cpu",
+              "declared_effects": [],
+              "declared_capabilities": [],
+              "inferred_effects": [
+                "throw:*"
+              ]
+            }
+          ],
+          "diagnostics": [
+            {
+              "code": "MISSING_EFFECT_DECL",
+              "severity": "error",
+              "message": "function top requires undeclared effect throw:*",
+              "function": "top",
+              "call_index": null,
+              "detail": {
+                "effect": "throw:*"
+              }
+            }
+          ],
+          "propagation_rounds": 2,
+          "authority_effect": "NONE",
+          "accepted": false
+        },
+        "unsupported": [],
+        "accepted": false
+      },
+      "adapter_ok": true
+    }
+  ],
+  "swift_reference_available": 6,
+  "swift_reference_ok": true,
+  "swift_adapter_ok": true,
+  "additional_await_reference_rows": [
+    {
+      "id": "ts_await_async_ok",
+      "language": "typescript",
+      "expected_accept": true,
+      "reference": {
+        "language": "typescript",
+        "available": true,
+        "accepted": true,
+        "command": [
+          "/opt/nvm/versions/node/v22.16.0/bin/tsc",
+          "--noEmit",
+          "--strict",
+          "--target",
+          "ES2022",
+          "/tmp/compiler_lab_ref_b_zav3ez/ts_await_async_ok.ts"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "version": "Version 5.8.3"
+      },
+      "differential_ok": true
+    },
+    {
+      "id": "ts_await_sync_bad",
+      "language": "typescript",
+      "expected_accept": false,
+      "reference": {
+        "language": "typescript",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/opt/nvm/versions/node/v22.16.0/bin/tsc",
+          "--noEmit",
+          "--strict",
+          "--target",
+          "ES2022",
+          "/tmp/compiler_lab_ref_o91qzcs6/ts_await_sync_bad.ts"
+        ],
+        "stdout": "ts_await_sync_bad.ts(1,15): error TS1308: 'await' expressions are only allowed within async functions and at the top levels of modules.\n",
+        "stderr": "",
+        "version": "Version 5.8.3"
+      },
+      "differential_ok": true
+    },
+    {
+      "id": "py_await_async_ok",
+      "language": "python",
+      "expected_accept": true,
+      "reference": {
+        "language": "python",
+        "available": true,
+        "accepted": true,
+        "command": [
+          "/opt/pyvenv/bin/python",
+          "-m",
+          "py_compile",
+          "/tmp/compiler_lab_ref_kmohsebt/py_await_async_ok.py"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "version": "Python 3.13.5"
+      },
+      "differential_ok": true
+    },
+    {
+      "id": "py_await_sync_bad",
+      "language": "python",
+      "expected_accept": false,
+      "reference": {
+        "language": "python",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/opt/pyvenv/bin/python",
+          "-m",
+          "py_compile",
+          "/tmp/compiler_lab_ref_76xrfp_d/py_await_sync_bad.py"
+        ],
+        "stdout": "",
+        "stderr": "  File \"/tmp/compiler_lab_ref_76xrfp_d/py_await_sync_bad.py\", line 2\n    await g()\n    ^^^^^^^^^\nSyntaxError: 'await' outside async function\n",
+        "version": "Python 3.13.5"
+      },
+      "differential_ok": true
+    }
+  ],
+  "additional_reference_ok": true,
+  "proved": true,
+  "rows": [
+    {
+      "fixture": {
+        "id": "pure_ok",
+        "program": {
+          "functions": [
+            {
+              "name": "f",
+              "effects": [],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": []
+            }
+          ]
+        },
+        "expect_accept": true,
+        "expect_code": null
+      },
+      "semantic_ok": true,
+      "report": {
+        "source_name": "pure_ok",
+        "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+        "functions": [
+          {
+            "name": "f",
+            "domain": "cpu",
+            "declared_effects": [],
+            "declared_capabilities": [],
+            "inferred_effects": []
+          }
+        ],
+        "diagnostics": [],
+        "propagation_rounds": 1,
+        "authority_effect": "NONE",
+        "accepted": true
+      }
+    },
+    {
+      "fixture": {
+        "id": "direct_io_declared",
+        "program": {
+          "functions": [
+            {
+              "name": "f",
+              "effects": [
+                "io"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [
+                {
+                  "effect": "io"
+                }
+              ],
+              "calls": []
+            }
+          ]
+        },
+        "expect_accept": true,
+        "expect_code": null
+      },
+      "semantic_ok": true,
+      "report": {
+        "source_name": "direct_io_declared",
+        "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+        "functions": [
+          {
+            "name": "f",
+            "domain": "cpu",
+            "declared_effects": [
+              "io"
+            ],
+            "declared_capabilities": [],
+            "inferred_effects": [
+              "io"
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "propagation_rounds": 1,
+        "authority_effect": "NONE",
+        "accepted": true
+      }
+    },
+    {
+      "fixture": {
+        "id": "direct_io_missing",
+        "program": {
+          "functions": [
+            {
+              "name": "f",
+              "effects": [],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [
+                {
+                  "effect": "io"
+                }
+              ],
+              "calls": []
+            }
+          ]
+        },
+        "expect_accept": false,
+        "expect_code": "MISSING_EFFECT_DECL"
+      },
+      "semantic_ok": true,
+      "report": {
+        "source_name": "direct_io_missing",
+        "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+        "functions": [
+          {
+            "name": "f",
+            "domain": "cpu",
+            "declared_effects": [],
+            "declared_capabilities": [],
+            "inferred_effects": [
+              "io"
+            ]
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "MISSING_EFFECT_DECL",
+            "severity": "error",
+            "message": "function f requires undeclared effect io",
+            "function": "f",
+            "call_index": null,
+            "detail": {
+              "effect": "io"
+            }
+          }
+        ],
+        "propagation_rounds": 1,
+        "authority_effect": "NONE",
+        "accepted": false
+      }
+    },
+    {
+      "fixture": {
+        "id": "io_propagates",
+        "program": {
+          "functions": [
+            {
+              "name": "leaf",
+              "effects": [
+                "io"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [
+                {
+                  "effect": "io"
+                }
+              ],
+              "calls": []
+            },
+            {
+              "name": "top",
+              "effects": [
+                "io"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "leaf"
+                }
+              ]
+            }
+          ]
+        },
+        "expect_accept": true,
+        "expect_code": null
+      },
+      "semantic_ok": true,
+      "report": {
+        "source_name": "io_propagates",
+        "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+        "functions": [
+          {
+            "name": "leaf",
+            "domain": "cpu",
+            "declared_effects": [
+              "io"
+            ],
+            "declared_capabilities": [],
+            "inferred_effects": [
+              "io"
+            ]
+          },
+          {
+            "name": "top",
+            "domain": "cpu",
+            "declared_effects": [
+              "io"
+            ],
+            "declared_capabilities": [],
+            "inferred_effects": [
+              "io"
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "propagation_rounds": 2,
+        "authority_effect": "NONE",
+        "accepted": true
+      }
+    },
+    {
+      "fixture": {
+        "id": "io_transitive_missing",
+        "program": {
+          "functions": [
+            {
+              "name": "leaf",
+              "effects": [
+                "io"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [
+                {
+                  "effect": "io"
+                }
+              ],
+              "calls": []
+            },
+            {
+              "name": "mid",
+              "effects": [
+                "io"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "leaf"
+                }
+              ]
+            },
+            {
+              "name": "top",
+              "effects": [],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "mid"
+                }
+              ]
+            }
+          ]
+        },
+        "expect_accept": false,
+        "expect_code": "MISSING_EFFECT_DECL"
+      },
+      "semantic_ok": true,
+      "report": {
+        "source_name": "io_transitive_missing",
+        "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+        "functions": [
+          {
+            "name": "leaf",
+            "domain": "cpu",
+            "declared_effects": [
+              "io"
+            ],
+            "declared_capabilities": [],
+            "inferred_effects": [
+              "io"
+            ]
+          },
+          {
+            "name": "mid",
+            "domain": "cpu",
+            "declared_effects": [
+              "io"
+            ],
+            "declared_capabilities": [],
+            "inferred_effects": [
+              "io"
+            ]
+          },
+          {
+            "name": "top",
+            "domain": "cpu",
+            "declared_effects": [],
+            "declared_capabilities": [],
+            "inferred_effects": [
+              "io"
+            ]
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "MISSING_EFFECT_DECL",
+            "severity": "error",
+            "message": "function top requires undeclared effect io",
+            "function": "top",
+            "call_index": null,
+            "detail": {
+              "effect": "io"
+            }
+          }
+        ],
+        "propagation_rounds": 2,
+        "authority_effect": "NONE",
+        "accepted": false
+      }
+    },
+    {
+      "fixture": {
+        "id": "async_await_ok",
+        "program": {
+          "functions": [
+            {
+              "name": "leaf",
+              "effects": [
+                "async"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [
+                {
+                  "effect": "async"
+                }
+              ],
+              "calls": []
+            },
+            {
+              "name": "top",
+              "effects": [
+                "async"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "leaf",
+                  "markers": [
+                    "await"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "expect_accept": true,
+        "expect_code": null
+      },
+      "semantic_ok": true,
+      "report": {
+        "source_name": "async_await_ok",
+        "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+        "functions": [
+          {
+            "name": "leaf",
+            "domain": "cpu",
+            "declared_effects": [
+              "async"
+            ],
+            "declared_capabilities": [],
+            "inferred_effects": [
+              "async"
+            ]
+          },
+          {
+            "name": "top",
+            "domain": "cpu",
+            "declared_effects": [
+              "async"
+            ],
+            "declared_capabilities": [],
+            "inferred_effects": [
+              "async"
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "propagation_rounds": 2,
+        "authority_effect": "NONE",
+        "accepted": true
+      }
+    },
+    {
+      "fixture": {
+        "id": "async_missing_await",
+        "program": {
+          "functions": [
+            {
+              "name": "leaf",
+              "effects": [
+                "async"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [
+                {
+                  "effect": "async"
+                }
+              ],
+              "calls": []
+            },
+            {
+              "name": "top",
+              "effects": [
+                "async"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "leaf"
+                }
+              ]
+            }
+          ]
+        },
+        "expect_accept": false,
+        "expect_code": "MISSING_AWAIT"
+      },
+      "semantic_ok": true,
+      "report": {
+        "source_name": "async_missing_await",
+        "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+        "functions": [
+          {
+            "name": "leaf",
+            "domain": "cpu",
+            "declared_effects": [
+              "async"
+            ],
+            "declared_capabilities": [],
+            "inferred_effects": [
+              "async"
+            ]
+          },
+          {
+            "name": "top",
+            "domain": "cpu",
+            "declared_effects": [
+              "async"
+            ],
+            "declared_capabilities": [],
+            "inferred_effects": [
+              "async"
+            ]
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "MISSING_AWAIT",
+            "severity": "error",
+            "message": "async call to leaf requires await",
+            "function": "top",
+            "call_index": 0,
+            "detail": {
+              "callee": "leaf"
+            }
+          }
+        ],
+        "propagation_rounds": 2,
+        "authority_effect": "NONE",
+        "accepted": false
+      }
+    },
+    {
+      "fixture": {
+        "id": "async_caller_not_async",
+        "program": {
+          "functions": [
+            {
+              "name": "leaf",
+              "effects": [
+                "async"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [
+                {
+                  "effect": "async"
+                }
+              ],
+              "calls": []
+            },
+            {
+              "name": "top",
+              "effects": [],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "leaf",
+                  "markers": [
+                    "await"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "expect_accept": false,
+        "expect_code": "MISSING_EFFECT_DECL"
+      },
+      "semantic_ok": true,
+      "report": {
+        "source_name": "async_caller_not_async",
+        "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+        "functions": [
+          {
+            "name": "leaf",
+            "domain": "cpu",
+            "declared_effects": [
+              "async"
+            ],
+            "declared_capabilities": [],
+            "inferred_effects": [
+              "async"
+            ]
+          },
+          {
+            "name": "top",
+            "domain": "cpu",
+            "declared_effects": [],
+            "declared_capabilities": [],
+            "inferred_effects": [
+              "async"
+            ]
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "MISSING_EFFECT_DECL",
+            "severity": "error",
+            "message": "function top requires undeclared effect async",
+            "function": "top",
+            "call_index": null,
+            "detail": {
+              "effect": "async"
+            }
+          }
+        ],
+        "propagation_rounds": 2,
+        "authority_effect": "NONE",
+        "accepted": false
+      }
+    },
+    {
+      "fixture": {
+        "id": "throw_propagates",
+        "program": {
+          "functions": [
+            {
+              "name": "leaf",
+              "effects": [
+                "throw:E"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [
+                {
+                  "effect": "throw:E"
+                }
+              ],
+              "calls": []
+            },
+            {
+              "name": "top",
+              "effects": [
+                "throw:E"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "leaf",
+                  "markers": [
+                    "try"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "expect_accept": true,
+        "expect_code": null
+      },
+      "semantic_ok": true,
+      "report": {
+        "source_name": "throw_propagates",
+        "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+        "functions": [
+          {
+            "name": "leaf",
+            "domain": "cpu",
+            "declared_effects": [
+              "throw:E"
+            ],
+            "declared_capabilities": [],
+            "inferred_effects": [
+              "throw:E"
+            ]
+          },
+          {
+            "name": "top",
+            "domain": "cpu",
+            "declared_effects": [
+              "throw:E"
+            ],
+            "declared_capabilities": [],
+            "inferred_effects": [
+              "throw:E"
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "propagation_rounds": 2,
+        "authority_effect": "NONE",
+        "accepted": true
+      }
+    },
+    {
+      "fixture": {
+        "id": "throw_missing_try",
+        "program": {
+          "functions": [
+            {
+              "name": "leaf",
+              "effects": [
+                "throw:E"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [
+                {
+                  "effect": "throw:E"
+                }
+              ],
+              "calls": []
+            },
+            {
+              "name": "top",
+              "effects": [
+                "throw:E"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "leaf"
+                }
+              ]
+            }
+          ]
+        },
+        "expect_accept": false,
+        "expect_code": "MISSING_TRY"
+      },
+      "semantic_ok": true,
+      "report": {
+        "source_name": "throw_missing_try",
+        "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+        "functions": [
+          {
+            "name": "leaf",
+            "domain": "cpu",
+            "declared_effects": [
+              "throw:E"
+            ],
+            "declared_capabilities": [],
+            "inferred_effects": [
+              "throw:E"
+            ]
+          },
+          {
+            "name": "top",
+            "domain": "cpu",
+            "declared_effects": [
+              "throw:E"
+            ],
+            "declared_capabilities": [],
+            "inferred_effects": [
+              "throw:E"
+            ]
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "MISSING_TRY",
+            "severity": "error",
+            "message": "throwing call to leaf requires try or handler",
+            "function": "top",
+            "call_index": 0,
+            "detail": {
+              "callee": "leaf",
+              "effect": "throw:E"
+            }
+          }
+        ],
+        "propagation_rounds": 2,
+        "authority_effect": "NONE",
+        "accepted": false
+      }
+    },
+    {
+      "fixture": {
+        "id": "throw_handled",
+        "program": {
+          "functions": [
+            {
+              "name": "leaf",
+              "effects": [
+                "throw:E"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [
+                {
+                  "effect": "throw:E"
+                }
+              ],
+              "calls": []
+            },
+            {
+              "name": "top",
+              "effects": [],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "leaf",
+                  "handles": [
+                    "throw:E"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "expect_accept": true,
+        "expect_code": null
+      },
+      "semantic_ok": true,
+      "report": {
+        "source_name": "throw_handled",
+        "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+        "functions": [
+          {
+            "name": "leaf",
+            "domain": "cpu",
+            "declared_effects": [
+              "throw:E"
+            ],
+            "declared_capabilities": [],
+            "inferred_effects": [
+              "throw:E"
+            ]
+          },
+          {
+            "name": "top",
+            "domain": "cpu",
+            "declared_effects": [],
+            "declared_capabilities": [],
+            "inferred_effects": []
+          }
+        ],
+        "diagnostics": [],
+        "propagation_rounds": 1,
+        "authority_effect": "NONE",
+        "accepted": true
+      }
+    },
+    {
+      "fixture": {
+        "id": "throw_wildcard_decl",
+        "program": {
+          "functions": [
+            {
+              "name": "leaf",
+              "effects": [
+                "throw:E"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [
+                {
+                  "effect": "throw:E"
+                }
+              ],
+              "calls": []
+            },
+            {
+              "name": "top",
+              "effects": [
+                "throw:*"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "leaf",
+                  "markers": [
+                    "try"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "expect_accept": true,
+        "expect_code": null
+      },
+      "semantic_ok": true,
+      "report": {
+        "source_name": "throw_wildcard_decl",
+        "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+        "functions": [
+          {
+            "name": "leaf",
+            "domain": "cpu",
+            "declared_effects": [
+              "throw:E"
+            ],
+            "declared_capabilities": [],
+            "inferred_effects": [
+              "throw:E"
+            ]
+          },
+          {
+            "name": "top",
+            "domain": "cpu",
+            "declared_effects": [
+              "throw:*"
+            ],
+            "declared_capabilities": [],
+            "inferred_effects": [
+              "throw:E"
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "propagation_rounds": 2,
+        "authority_effect": "NONE",
+        "accepted": true
+      }
+    },
+    {
+      "fixture": {
+        "id": "unsafe_local_grant",
+        "program": {
+          "functions": [
+            {
+              "name": "f",
+              "effects": [],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [
+                {
+                  "capability": "unsafe",
+                  "grants": [
+                    "unsafe"
+                  ]
+                }
+              ],
+              "calls": []
+            }
+          ]
+        },
+        "expect_accept": true,
+        "expect_code": null
+      },
+      "semantic_ok": true,
+      "report": {
+        "source_name": "unsafe_local_grant",
+        "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+        "functions": [
+          {
+            "name": "f",
+            "domain": "cpu",
+            "declared_effects": [],
+            "declared_capabilities": [],
+            "inferred_effects": []
+          }
+        ],
+        "diagnostics": [],
+        "propagation_rounds": 1,
+        "authority_effect": "NONE",
+        "accepted": true
+      }
+    },
+    {
+      "fixture": {
+        "id": "unsafe_missing",
+        "program": {
+          "functions": [
+            {
+              "name": "f",
+              "effects": [],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [
+                {
+                  "capability": "unsafe"
+                }
+              ],
+              "calls": []
+            }
+          ]
+        },
+        "expect_accept": false,
+        "expect_code": "MISSING_CAPABILITY"
+      },
+      "semantic_ok": true,
+      "report": {
+        "source_name": "unsafe_missing",
+        "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+        "functions": [
+          {
+            "name": "f",
+            "domain": "cpu",
+            "declared_effects": [],
+            "declared_capabilities": [],
+            "inferred_effects": []
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "MISSING_CAPABILITY",
+            "severity": "error",
+            "message": "operation requires capability unsafe",
+            "function": "f",
+            "call_index": null,
+            "detail": {
+              "capability": "unsafe",
+              "operation_index": 0
+            }
+          }
+        ],
+        "propagation_rounds": 1,
+        "authority_effect": "NONE",
+        "accepted": false
+      }
+    },
+    {
+      "fixture": {
+        "id": "callee_capability_from_signature",
+        "program": {
+          "functions": [
+            {
+              "name": "leaf",
+              "effects": [],
+              "capabilities": [
+                "unsafe"
+              ],
+              "domain": "cpu",
+              "ops": [],
+              "calls": []
+            },
+            {
+              "name": "top",
+              "effects": [],
+              "capabilities": [
+                "unsafe"
+              ],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "leaf"
+                }
+              ]
+            }
+          ]
+        },
+        "expect_accept": true,
+        "expect_code": null
+      },
+      "semantic_ok": true,
+      "report": {
+        "source_name": "callee_capability_from_signature",
+        "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+        "functions": [
+          {
+            "name": "leaf",
+            "domain": "cpu",
+            "declared_effects": [],
+            "declared_capabilities": [
+              "unsafe"
+            ],
+            "inferred_effects": []
+          },
+          {
+            "name": "top",
+            "domain": "cpu",
+            "declared_effects": [],
+            "declared_capabilities": [
+              "unsafe"
+            ],
+            "inferred_effects": []
+          }
+        ],
+        "diagnostics": [],
+        "propagation_rounds": 1,
+        "authority_effect": "NONE",
+        "accepted": true
+      }
+    },
+    {
+      "fixture": {
+        "id": "callee_capability_missing",
+        "program": {
+          "functions": [
+            {
+              "name": "leaf",
+              "effects": [],
+              "capabilities": [
+                "unsafe"
+              ],
+              "domain": "cpu",
+              "ops": [],
+              "calls": []
+            },
+            {
+              "name": "top",
+              "effects": [],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "leaf"
+                }
+              ]
+            }
+          ]
+        },
+        "expect_accept": false,
+        "expect_code": "MISSING_CAPABILITY"
+      },
+      "semantic_ok": true,
+      "report": {
+        "source_name": "callee_capability_missing",
+        "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+        "functions": [
+          {
+            "name": "leaf",
+            "domain": "cpu",
+            "declared_effects": [],
+            "declared_capabilities": [
+              "unsafe"
+            ],
+            "inferred_effects": []
+          },
+          {
+            "name": "top",
+            "domain": "cpu",
+            "declared_effects": [],
+            "declared_capabilities": [],
+            "inferred_effects": []
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "MISSING_CAPABILITY",
+            "severity": "error",
+            "message": "call to leaf requires capability unsafe",
+            "function": "top",
+            "call_index": 0,
+            "detail": {
+              "callee": "leaf",
+              "capability": "unsafe"
+            }
+          }
+        ],
+        "propagation_rounds": 1,
+        "authority_effect": "NONE",
+        "accepted": false
+      }
+    },
+    {
+      "fixture": {
+        "id": "domain_transfer_ok",
+        "program": {
+          "functions": [
+            {
+              "name": "kernel",
+              "effects": [],
+              "capabilities": [],
+              "domain": "gpu",
+              "ops": [],
+              "calls": []
+            },
+            {
+              "name": "top",
+              "effects": [],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "kernel",
+                  "transfer": "gpu"
+                }
+              ]
+            }
+          ]
+        },
+        "expect_accept": true,
+        "expect_code": null
+      },
+      "semantic_ok": true,
+      "report": {
+        "source_name": "domain_transfer_ok",
+        "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+        "functions": [
+          {
+            "name": "kernel",
+            "domain": "gpu",
+            "declared_effects": [],
+            "declared_capabilities": [],
+            "inferred_effects": []
+          },
+          {
+            "name": "top",
+            "domain": "cpu",
+            "declared_effects": [],
+            "declared_capabilities": [],
+            "inferred_effects": []
+          }
+        ],
+        "diagnostics": [],
+        "propagation_rounds": 1,
+        "authority_effect": "NONE",
+        "accepted": true
+      }
+    },
+    {
+      "fixture": {
+        "id": "domain_transfer_missing",
+        "program": {
+          "functions": [
+            {
+              "name": "kernel",
+              "effects": [],
+              "capabilities": [],
+              "domain": "gpu",
+              "ops": [],
+              "calls": []
+            },
+            {
+              "name": "top",
+              "effects": [],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "kernel"
+                }
+              ]
+            }
+          ]
+        },
+        "expect_accept": false,
+        "expect_code": "MISSING_DOMAIN_TRANSFER"
+      },
+      "semantic_ok": true,
+      "report": {
+        "source_name": "domain_transfer_missing",
+        "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+        "functions": [
+          {
+            "name": "kernel",
+            "domain": "gpu",
+            "declared_effects": [],
+            "declared_capabilities": [],
+            "inferred_effects": []
+          },
+          {
+            "name": "top",
+            "domain": "cpu",
+            "declared_effects": [],
+            "declared_capabilities": [],
+            "inferred_effects": []
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "MISSING_DOMAIN_TRANSFER",
+            "severity": "error",
+            "message": "cpu->gpu call requires explicit transfer",
+            "function": "top",
+            "call_index": 0,
+            "detail": {
+              "callee": "kernel",
+              "target_domain": "gpu"
+            }
+          }
+        ],
+        "propagation_rounds": 1,
+        "authority_effect": "NONE",
+        "accepted": false
+      }
+    },
+    {
+      "fixture": {
+        "id": "domain_transfer_wrong",
+        "program": {
+          "functions": [
+            {
+              "name": "kernel",
+              "effects": [],
+              "capabilities": [],
+              "domain": "gpu",
+              "ops": [],
+              "calls": []
+            },
+            {
+              "name": "top",
+              "effects": [],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "kernel",
+                  "transfer": "quantum"
+                }
+              ]
+            }
+          ]
+        },
+        "expect_accept": false,
+        "expect_code": "WRONG_DOMAIN_TRANSFER"
+      },
+      "semantic_ok": true,
+      "report": {
+        "source_name": "domain_transfer_wrong",
+        "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+        "functions": [
+          {
+            "name": "kernel",
+            "domain": "gpu",
+            "declared_effects": [],
+            "declared_capabilities": [],
+            "inferred_effects": []
+          },
+          {
+            "name": "top",
+            "domain": "cpu",
+            "declared_effects": [],
+            "declared_capabilities": [],
+            "inferred_effects": []
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "WRONG_DOMAIN_TRANSFER",
+            "severity": "error",
+            "message": "transfer target 'quantum' does not match callee domain gpu",
+            "function": "top",
+            "call_index": 0,
+            "detail": {
+              "callee": "kernel",
+              "target_domain": "gpu"
+            }
+          }
+        ],
+        "propagation_rounds": 1,
+        "authority_effect": "NONE",
+        "accepted": false
+      }
+    },
+    {
+      "fixture": {
+        "id": "cross_domain_cap_transfer_ok",
+        "program": {
+          "functions": [
+            {
+              "name": "q",
+              "effects": [],
+              "capabilities": [
+                "quantum-access"
+              ],
+              "domain": "quantum",
+              "ops": [],
+              "calls": []
+            },
+            {
+              "name": "top",
+              "effects": [],
+              "capabilities": [
+                "quantum-access"
+              ],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "q",
+                  "transfer": "quantum",
+                  "transfer_capabilities": [
+                    "quantum-access"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "expect_accept": true,
+        "expect_code": null
+      },
+      "semantic_ok": true,
+      "report": {
+        "source_name": "cross_domain_cap_transfer_ok",
+        "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+        "functions": [
+          {
+            "name": "q",
+            "domain": "quantum",
+            "declared_effects": [],
+            "declared_capabilities": [
+              "quantum-access"
+            ],
+            "inferred_effects": []
+          },
+          {
+            "name": "top",
+            "domain": "cpu",
+            "declared_effects": [],
+            "declared_capabilities": [
+              "quantum-access"
+            ],
+            "inferred_effects": []
+          }
+        ],
+        "diagnostics": [],
+        "propagation_rounds": 1,
+        "authority_effect": "NONE",
+        "accepted": true
+      }
+    },
+    {
+      "fixture": {
+        "id": "cross_domain_cap_not_transferred",
+        "program": {
+          "functions": [
+            {
+              "name": "q",
+              "effects": [],
+              "capabilities": [
+                "quantum-access"
+              ],
+              "domain": "quantum",
+              "ops": [],
+              "calls": []
+            },
+            {
+              "name": "top",
+              "effects": [],
+              "capabilities": [
+                "quantum-access"
+              ],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "q",
+                  "transfer": "quantum"
+                }
+              ]
+            }
+          ]
+        },
+        "expect_accept": false,
+        "expect_code": "CAPABILITY_NOT_TRANSFERRED"
+      },
+      "semantic_ok": true,
+      "report": {
+        "source_name": "cross_domain_cap_not_transferred",
+        "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+        "functions": [
+          {
+            "name": "q",
+            "domain": "quantum",
+            "declared_effects": [],
+            "declared_capabilities": [
+              "quantum-access"
+            ],
+            "inferred_effects": []
+          },
+          {
+            "name": "top",
+            "domain": "cpu",
+            "declared_effects": [],
+            "declared_capabilities": [
+              "quantum-access"
+            ],
+            "inferred_effects": []
+          }
+        ],
+        "diagnostics": [
+          {
+            "code": "CAPABILITY_NOT_TRANSFERRED",
+            "severity": "error",
+            "message": "capability quantum-access must be explicitly transferred to quantum",
+            "function": "top",
+            "call_index": 0,
+            "detail": {
+              "callee": "q",
+              "capability": "quantum-access",
+              "target_domain": "quantum"
+            }
+          }
+        ],
+        "propagation_rounds": 1,
+        "authority_effect": "NONE",
+        "accepted": false
+      }
+    },
+    {
+      "fixture": {
+        "id": "recursive_fixed_point",
+        "program": {
+          "functions": [
+            {
+              "name": "a",
+              "effects": [
+                "io"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [],
+              "calls": [
+                {
+                  "callee": "b"
+                }
+              ]
+            },
+            {
+              "name": "b",
+              "effects": [
+                "io"
+              ],
+              "capabilities": [],
+              "domain": "cpu",
+              "ops": [
+                {
+                  "effect": "io"
+                }
+              ],
+              "calls": [
+                {
+                  "callee": "a"
+                }
+              ]
+            }
+          ]
+        },
+        "expect_accept": true,
+        "expect_code": null
+      },
+      "semantic_ok": true,
+      "report": {
+        "source_name": "recursive_fixed_point",
+        "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+        "functions": [
+          {
+            "name": "a",
+            "domain": "cpu",
+            "declared_effects": [
+              "io"
+            ],
+            "declared_capabilities": [],
+            "inferred_effects": [
+              "io"
+            ]
+          },
+          {
+            "name": "b",
+            "domain": "cpu",
+            "declared_effects": [
+              "io"
+            ],
+            "declared_capabilities": [],
+            "inferred_effects": [
+              "io"
+            ]
+          }
+        ],
+        "diagnostics": [],
+        "propagation_rounds": 2,
+        "authority_effect": "NONE",
+        "accepted": true
+      }
+    }
+  ],
+  "authority_effect": "NONE"
+}

@@ -1,0 +1,2 @@
+module lib
+export fn inc(x:Int)->Int { return x + 1 }

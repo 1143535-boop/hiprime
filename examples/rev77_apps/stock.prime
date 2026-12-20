@@ -1,0 +1,12 @@
+module stock
+fn positive(x:Int)->Bool { return x>0 }
+fn adjust(x:Int)->Int { return x+1 }
+fn select(active:Bool,total:Int,count:Int)->Int {
+    if active { return total*10+count } else { return count }
+}
+export fn main(x:Int)->Int {
+    mut inventory:Vec<Int> = Vec(x,2,3)
+    if x>0 { view:Slice<Int> = inventory.slice(0,1); item:Int = view[0] }
+    inventory.push(adjust(x))
+    return select(positive(x),inventory.sum(),inventory.count())
+}

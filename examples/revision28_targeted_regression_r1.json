@@ -1,0 +1,11 @@
+{
+  "schema": "REVISION28_TARGETED_REGRESSION_R1",
+  "targeted_passed": 9,
+  "targeted_scope": [
+    "effect_r1",
+    "pcr2_04a",
+    "pcr2_04b"
+  ],
+  "targeted_all_passed": true,
+  "canon_checked_after_manifest": true
+}

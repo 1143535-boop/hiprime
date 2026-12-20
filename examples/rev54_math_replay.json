@@ -1,0 +1,15 @@
+{
+  "status": "PROVED",
+  "checks": {
+    "e_independent_radix": true,
+    "e_design": true,
+    "r3_05b_tetration_rev49": true,
+    "r3_05b_cube_rev50": true,
+    "r3_05b_radix_rev51": true
+  },
+  "selected": [
+    "H_CRT_ORACLE"
+  ],
+  "prime_power_comparisons": 8946,
+  "blockers": []
+}

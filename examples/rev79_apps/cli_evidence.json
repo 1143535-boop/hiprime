@@ -1,0 +1,26 @@
+{
+  "entry": "stock_target.main",
+  "runs": [
+    {
+      "input": 0,
+      "expected": 10,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:10\n",
+      "stderr": ""
+    },
+    {
+      "input": 2,
+      "expected": 31,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:31\n",
+      "stderr": ""
+    },
+    {
+      "input": 6,
+      "expected": 73,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:73\n",
+      "stderr": ""
+    }
+  ]
+}

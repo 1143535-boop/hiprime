@@ -1,0 +1,14 @@
+module warehouse
+fn total(stock:Vec<Int>)->Int { return stock.sum() }
+fn restock(mut stock:Vec<Int>, amount:Int)->Int {
+    stock.push(amount)
+    stock.push(amount+1)
+    return total(stock)
+}
+fn dispatch(mut stock:Vec<Int>)->Int { return stock.pop() }
+export fn main(amount:Int)->Int {
+    mut stock:Vec<Int> = Vec(1,2,3,4)
+    after:=restock(stock,amount)
+    removed:=dispatch(stock)
+    return after+removed+total(stock)
+}

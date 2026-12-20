@@ -1,0 +1,606 @@
+{
+  "schema": "R302_FINITE_TYPED_PATH_VC_VALIDATION_R1",
+  "status": "PROVED",
+  "proved": true,
+  "scope": "finite scalar sidecar API and typed path replay; shared frontend, no independent proof kernel or compiler preservation theorem",
+  "selected": [
+    "H_TYPED_SOURCE_BOUND_FINITE_PATH_VC"
+  ],
+  "evidence": {
+    "e_prior_sidecar": true,
+    "e_design": true,
+    "e_path_partition": true,
+    "e_value_agreement": true,
+    "e_typed_overflow_obligations": true,
+    "e_replay_identity": true,
+    "e_tamper_rejected": true,
+    "e_source_contract_binding": true,
+    "e_counterexample": true,
+    "e_executed_overflow": true,
+    "e_all_clauses_defined": true,
+    "e_guarded_unreachable_arithmetic": true,
+    "e_nonvacuity": true,
+    "e_unsupported_bounded_malformed": true
+  },
+  "parent_api_status": "PROVED",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "blockers": [],
+  "example": {
+    "schema": "prime.contracts.paths.report.v1",
+    "status": "PROVED",
+    "proved": true,
+    "plan": {
+      "schema": "prime.contracts.paths.v1",
+      "entry": "demo.f",
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "a0",
+          "type": "Int"
+        },
+        {
+          "name": "flag",
+          "slot": "a1",
+          "type": "Bool"
+        }
+      ],
+      "return_type": "Int",
+      "domains": {
+        "x": {
+          "min": -5,
+          "max": 5
+        },
+        "flag": [
+          false,
+          true
+        ]
+      },
+      "total_cases": 22,
+      "source_sha256": {
+        "demo.prime": "fd3c444d7c979a6788031a36f298c4fddd11fbce890c52f8e9926b9ec05310de"
+      },
+      "contract_sha256": "a6db72057c1e8b611aa944d402122efdcb06f4ade6d71c0399f91da06e0c81e0",
+      "semantic_ir_sha256": "c99fa04c0a749a60c17e3457c5325a07823ee4f550f960c67503992679b5d3b7",
+      "requires": [],
+      "paths": [
+        {
+          "id": 0,
+          "steps": [
+            {
+              "kind": "guard",
+              "slot": "a1",
+              "expected": true
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v1",
+              "type": "Int",
+              "op": "const",
+              "value": 1,
+              "obligation": "typed_value"
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v2",
+              "type": "Int",
+              "op": "add",
+              "args": [
+                "a0",
+                "v1"
+              ],
+              "obligation": "defined_i64"
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v3",
+              "type": "Int",
+              "op": "const",
+              "value": 0,
+              "obligation": "typed_value"
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v4",
+              "type": "Bool",
+              "op": "lt",
+              "args": [
+                "a0",
+                "v3"
+              ],
+              "obligation": "typed_value"
+            },
+            {
+              "kind": "guard",
+              "slot": "v4",
+              "expected": true
+            },
+            {
+              "kind": "return",
+              "slot": "v2",
+              "type": "Int"
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v7",
+              "type": "Bool",
+              "op": "ge",
+              "args": [
+                "v2",
+                "a0"
+              ],
+              "obligation": "typed_value"
+            },
+            {
+              "kind": "ensures",
+              "slot": "v7",
+              "index": 0
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v9",
+              "type": "Int",
+              "op": "const",
+              "value": 1,
+              "obligation": "typed_value"
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v10",
+              "type": "Int",
+              "op": "add",
+              "args": [
+                "a0",
+                "v9"
+              ],
+              "obligation": "defined_i64"
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v11",
+              "type": "Bool",
+              "op": "le",
+              "args": [
+                "v2",
+                "v10"
+              ],
+              "obligation": "typed_value"
+            },
+            {
+              "kind": "ensures",
+              "slot": "v11",
+              "index": 1
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "steps": [
+            {
+              "kind": "guard",
+              "slot": "a1",
+              "expected": true
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v1",
+              "type": "Int",
+              "op": "const",
+              "value": 1,
+              "obligation": "typed_value"
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v2",
+              "type": "Int",
+              "op": "add",
+              "args": [
+                "a0",
+                "v1"
+              ],
+              "obligation": "defined_i64"
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v3",
+              "type": "Int",
+              "op": "const",
+              "value": 0,
+              "obligation": "typed_value"
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v4",
+              "type": "Bool",
+              "op": "lt",
+              "args": [
+                "a0",
+                "v3"
+              ],
+              "obligation": "typed_value"
+            },
+            {
+              "kind": "guard",
+              "slot": "v4",
+              "expected": false
+            },
+            {
+              "kind": "return",
+              "slot": "v2",
+              "type": "Int"
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v7",
+              "type": "Bool",
+              "op": "ge",
+              "args": [
+                "v2",
+                "a0"
+              ],
+              "obligation": "typed_value"
+            },
+            {
+              "kind": "ensures",
+              "slot": "v7",
+              "index": 0
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v9",
+              "type": "Int",
+              "op": "const",
+              "value": 1,
+              "obligation": "typed_value"
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v10",
+              "type": "Int",
+              "op": "add",
+              "args": [
+                "a0",
+                "v9"
+              ],
+              "obligation": "defined_i64"
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v11",
+              "type": "Bool",
+              "op": "le",
+              "args": [
+                "v2",
+                "v10"
+              ],
+              "obligation": "typed_value"
+            },
+            {
+              "kind": "ensures",
+              "slot": "v11",
+              "index": 1
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "steps": [
+            {
+              "kind": "guard",
+              "slot": "a1",
+              "expected": false
+            },
+            {
+              "kind": "return",
+              "slot": "a0",
+              "type": "Int"
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v2",
+              "type": "Bool",
+              "op": "ge",
+              "args": [
+                "a0",
+                "a0"
+              ],
+              "obligation": "typed_value"
+            },
+            {
+              "kind": "ensures",
+              "slot": "v2",
+              "index": 0
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v4",
+              "type": "Int",
+              "op": "const",
+              "value": 1,
+              "obligation": "typed_value"
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v5",
+              "type": "Int",
+              "op": "add",
+              "args": [
+                "a0",
+                "v4"
+              ],
+              "obligation": "defined_i64"
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v6",
+              "type": "Bool",
+              "op": "le",
+              "args": [
+                "a0",
+                "v5"
+              ],
+              "obligation": "typed_value"
+            },
+            {
+              "kind": "ensures",
+              "slot": "v6",
+              "index": 1
+            }
+          ]
+        }
+      ],
+      "nonvacuity_required": true,
+      "arithmetic": "checked_signed_i64"
+    },
+    "plan_sha256": "bddbb54da900ef8f8bdb46c6b3978d5074757ec0270f0ddaefd7e88f266c7896",
+    "diagnostic": null,
+    "scope": "finite typed path replay; not an independent proof kernel or native theorem",
+    "replay": {
+      "status": "PROVED",
+      "proved": true,
+      "total_cases": 22,
+      "visited_cases": 22,
+      "admitted_cases": 22,
+      "verified_cases": 22,
+      "counterexample": null,
+      "diagnostic": null,
+      "path_hits": {
+        "0": 5,
+        "1": 6,
+        "2": 11
+      },
+      "overflow_checks": 44,
+      "value_crosschecks": 22
+    },
+    "baseline_status": "PROVED",
+    "agreement": true
+  },
+  "counterexample": {
+    "schema": "prime.contracts.paths.report.v1",
+    "status": "REFUTED",
+    "proved": false,
+    "plan": {
+      "schema": "prime.contracts.paths.v1",
+      "entry": "demo.f",
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "a0",
+          "type": "Int"
+        }
+      ],
+      "return_type": "Int",
+      "domains": {
+        "x": {
+          "min": -5,
+          "max": 5
+        }
+      },
+      "total_cases": 11,
+      "source_sha256": {
+        "demo.prime": "96c961c63856d95b2ceadcf9b44d162dbd19ec89c9c9b122bf51b4124f1e01b5"
+      },
+      "contract_sha256": "2d7f6bc025a3ccff064dc9ec1d06d3afca6650b75bf36f4d9e41fd357598409b",
+      "semantic_ir_sha256": "80b442aaae0d176f381ef86eca4c346f6eac7a5b5938d9e668c38cd97ffab4c0",
+      "requires": [],
+      "paths": [
+        {
+          "id": 0,
+          "steps": [
+            {
+              "kind": "evaluate",
+              "slot": "v0",
+              "type": "Int",
+              "op": "const",
+              "value": 1,
+              "obligation": "typed_value"
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v1",
+              "type": "Int",
+              "op": "add",
+              "args": [
+                "a0",
+                "v0"
+              ],
+              "obligation": "defined_i64"
+            },
+            {
+              "kind": "return",
+              "slot": "v1",
+              "type": "Int"
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v3",
+              "type": "Bool",
+              "op": "eq",
+              "args": [
+                "v1",
+                "a0"
+              ],
+              "obligation": "typed_value"
+            },
+            {
+              "kind": "ensures",
+              "slot": "v3",
+              "index": 0
+            }
+          ]
+        }
+      ],
+      "nonvacuity_required": true,
+      "arithmetic": "checked_signed_i64"
+    },
+    "plan_sha256": "4f942d38eef45e97e188054df3575b71988f0c0bb0800d72e907832f32562cc1",
+    "diagnostic": null,
+    "scope": "finite typed path replay; not an independent proof kernel or native theorem",
+    "replay": {
+      "status": "REFUTED",
+      "proved": false,
+      "total_cases": 11,
+      "visited_cases": 1,
+      "admitted_cases": 1,
+      "verified_cases": 0,
+      "counterexample": {
+        "args": {
+          "x": -5
+        },
+        "result": -4,
+        "failed_ensures": [
+          0
+        ]
+      },
+      "diagnostic": null,
+      "path_hits": {
+        "0": 1
+      },
+      "overflow_checks": 1,
+      "value_crosschecks": 1
+    },
+    "baseline_status": "REFUTED",
+    "agreement": true
+  },
+  "overflow_example": {
+    "schema": "prime.contracts.paths.report.v1",
+    "status": "BLOCKED",
+    "proved": false,
+    "plan": {
+      "schema": "prime.contracts.paths.v1",
+      "entry": "demo.f",
+      "parameters": [
+        {
+          "name": "x",
+          "slot": "a0",
+          "type": "Int"
+        }
+      ],
+      "return_type": "Int",
+      "domains": {
+        "x": {
+          "min": 9223372036854775807,
+          "max": 9223372036854775807
+        }
+      },
+      "total_cases": 1,
+      "source_sha256": {
+        "demo.prime": "96c961c63856d95b2ceadcf9b44d162dbd19ec89c9c9b122bf51b4124f1e01b5"
+      },
+      "contract_sha256": "6c647b896dc745b92bccb75fc7161f686db3fac4ac5b6598770114c5ae156d1a",
+      "semantic_ir_sha256": "80b442aaae0d176f381ef86eca4c346f6eac7a5b5938d9e668c38cd97ffab4c0",
+      "requires": [],
+      "paths": [
+        {
+          "id": 0,
+          "steps": [
+            {
+              "kind": "evaluate",
+              "slot": "v0",
+              "type": "Int",
+              "op": "const",
+              "value": 1,
+              "obligation": "typed_value"
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v1",
+              "type": "Int",
+              "op": "add",
+              "args": [
+                "a0",
+                "v0"
+              ],
+              "obligation": "defined_i64"
+            },
+            {
+              "kind": "return",
+              "slot": "v1",
+              "type": "Int"
+            },
+            {
+              "kind": "evaluate",
+              "slot": "v3",
+              "type": "Bool",
+              "op": "gt",
+              "args": [
+                "v1",
+                "a0"
+              ],
+              "obligation": "typed_value"
+            },
+            {
+              "kind": "ensures",
+              "slot": "v3",
+              "index": 0
+            }
+          ]
+        }
+      ],
+      "nonvacuity_required": true,
+      "arithmetic": "checked_signed_i64"
+    },
+    "plan_sha256": "c13aa2fe312ca2926034e389ced301a398f0994db4f463bfa7a072836ffb7f0b",
+    "diagnostic": {
+      "code": "VC_REPLAY_BLOCKED",
+      "message": "checked signed Int64 overflow or invalid scalar",
+      "args": {
+        "x": 9223372036854775807
+      },
+      "location": {
+        "section": "path",
+        "path": 0,
+        "step": 1
+      }
+    },
+    "scope": "finite typed path replay; not an independent proof kernel or native theorem",
+    "replay": {
+      "status": "BLOCKED",
+      "proved": false,
+      "total_cases": 1,
+      "visited_cases": 1,
+      "admitted_cases": 1,
+      "verified_cases": 0,
+      "counterexample": null,
+      "diagnostic": {
+        "code": "VC_REPLAY_BLOCKED",
+        "message": "checked signed Int64 overflow or invalid scalar",
+        "args": {
+          "x": 9223372036854775807
+        },
+        "location": {
+          "section": "path",
+          "path": 0,
+          "step": 1
+        }
+      },
+      "path_hits": {
+        "0": 0
+      },
+      "overflow_checks": 1,
+      "value_crosschecks": 0
+    },
+    "baseline_status": "BLOCKED",
+    "agreement": true
+  }
+}

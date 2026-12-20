@@ -1,0 +1,4 @@
+# REV55 hardening checkpoint
+Historical REV54 duplicate continuation is recognized by its exact canonical JSON SHA-256; no history rows rewritten. New duplicate revisions still fail. Original vendor snapshots remain byte-identical; use `compiler_lab.vendor_benchmarks.perf_suite` and `benchmark_dominance` for optimization-independent checks. Direct execution of original vendor scripts still has removable assertions and is not certified. Wrapper compiles only the original benchmark function with explicit assertion failures; it does not change analyzer algorithms.
+
+Tests: 7 canon/new hardening tests and 6 prior invariant/core chain tests passed in separate runs. Positive vendor benchmarks passed normally and with -OO (C217 final state equality, six C220 sizes). Combined run timed out after 14 progress dots; no full suite claim. Canon audit 5/5. Complexity, full regression, and public release remain pending.

@@ -1,0 +1,268 @@
+{
+  "schema": "GPC08_VALIDATION_R1",
+  "contract": "GPC-08_PORTABLE_WASM_BACKEND_R1",
+  "authority_effect": "NONE",
+  "claim_scope": "freestanding wasm32-unknown-unknown backend for pure CPU scalar Int-entry programs with internal Bool, arithmetic/comparisons, branches, loops/phi, internal calls/modules and monomorphized constrained generics; CFG/SSA lowers independently to LLVM IR then WebAssembly. No WASI/browser APIs, host imports, FFI, threads/async, ADT memory representation, typed-error runtime, pointers or general Wasm ABI claim.",
+  "design_selection": {
+    "schema": "GPC08_WASM_DESIGN_SELECTION_R1",
+    "authority_effect": "NONE",
+    "scope": "bounded portable-backend selection under simplicity/understandability/speed/universality; R1 proves a freestanding scalar CPU subset, not WASI/browser APIs or a complete Wasm language runtime",
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "selected": "H_CFG_LLVM_WASM_FREESTANDING",
+    "expected": "H_CFG_LLVM_WASM_FREESTANDING",
+    "selection_unique": true,
+    "status_by_hypothesis": {
+      "H_CFG_LLVM_WASM_FREESTANDING": "SURVIVES",
+      "H_C11_RECOMPILE_TO_WASM": "DOMINATED",
+      "H_WASI_RUNTIME_DEFAULT": "DOMINATED",
+      "H_JS_TRANSLATION_BACKEND": "DOMINATED"
+    },
+    "details": {
+      "H_CFG_LLVM_WASM_FREESTANDING": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [],
+        "unknown_attacks": [],
+        "blockers": [],
+        "dependency_status": "PROVED"
+      },
+      "H_C11_RECOMPILE_TO_WASM": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "confounding"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_WASI_RUNTIME_DEFAULT": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "translation_failure",
+          "alternative_mechanism"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_JS_TRANSLATION_BACKEND": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "confounding",
+          "translation_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      }
+    },
+    "global_optimum_claim": false,
+    "c220_quality_ok": true
+  },
+  "next_selection": {
+    "schema": "POST_GPC08_NEXT_SELECTION_R1",
+    "authority_effect": "NONE",
+    "scope": "bounded next-feasible gate selection after GPC-08; not a global optimum claim",
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "selected_next": "H_OPTIMIZER_PERF_PROOFS",
+    "expected_next": "H_OPTIMIZER_PERF_PROOFS",
+    "selection_unique": true,
+    "status_by_hypothesis": {
+      "H_OPTIMIZER_PERF_PROOFS": "SURVIVES",
+      "H_GPU_QUANTUM_RUNTIME": "DOMINATED"
+    },
+    "details": {
+      "H_OPTIMIZER_PERF_PROOFS": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [],
+        "unknown_attacks": [],
+        "blockers": [],
+        "dependency_status": "PROVED"
+      },
+      "H_GPU_QUANTUM_RUNTIME": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "manufacturing_or_scaling",
+          "evidence_quality"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      }
+    },
+    "global_optimum_claim": false
+  },
+  "toolchain": {
+    "clang": "/usr/local/swift/usr/bin/clang",
+    "node": "/opt/nvm/versions/node/v22.16.0/bin/node"
+  },
+  "fixture_count": 4,
+  "semantic_input_cases": 20,
+  "wasm_executions": 20,
+  "mismatches": [],
+  "rows": [
+    {
+      "id": "arithmetic_calls",
+      "program_accepted": true,
+      "wasm_accepted": true,
+      "unsupported": [],
+      "expected": [
+        -12,
+        0,
+        2,
+        8,
+        24
+      ]
+    },
+    {
+      "id": "loop_phi",
+      "program_accepted": true,
+      "wasm_accepted": true,
+      "unsupported": [],
+      "expected": [
+        0,
+        0,
+        1,
+        10,
+        36
+      ]
+    },
+    {
+      "id": "cross_module_generic",
+      "program_accepted": true,
+      "wasm_accepted": true,
+      "unsupported": [],
+      "expected": [
+        -9,
+        -1,
+        1,
+        11,
+        39
+      ]
+    },
+    {
+      "id": "bool_internal_branch",
+      "program_accepted": true,
+      "wasm_accepted": true,
+      "unsupported": [],
+      "expected": [
+        5,
+        1,
+        0,
+        6,
+        24
+      ]
+    }
+  ],
+  "negative_cases": [
+    {
+      "id": "ffi_host_import",
+      "ok": true,
+      "expected": "wasm_host_import",
+      "unsupported": [
+        "wasm_host_import",
+        "wasm_capability",
+        "wasm_host_import"
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "async_runtime",
+      "ok": true,
+      "expected": "wasm_effect",
+      "unsupported": [
+        "wasm_effect",
+        "wasm_type",
+        "wasm_instruction",
+        "wasm_instruction"
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "adt_memory",
+      "ok": true,
+      "expected": "wasm_type",
+      "unsupported": [
+        "wasm_type",
+        "wasm_type",
+        "wasm_instruction",
+        "wasm_instruction",
+        "wasm_instruction"
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "typed_error",
+      "ok": true,
+      "expected": "wasm_effect",
+      "unsupported": [
+        "wasm_effect",
+        "wasm_type",
+        "wasm_type",
+        "wasm_type",
+        "wasm_type",
+        "wasm_instruction",
+        "wasm_instruction",
+        "wasm_instruction",
+        "wasm_type",
+        "wasm_type",
+        "wasm_type",
+        "wasm_instruction",
+        "wasm_instruction",
+        "wasm_instruction"
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "bool_entry_param",
+      "ok": true,
+      "expected": "wasm_entry_abi",
+      "unsupported": [
+        "wasm_entry_abi"
+      ],
+      "diagnostics": []
+    },
+    {
+      "id": "bool_entry_result",
+      "ok": true,
+      "expected": "wasm_entry_abi",
+      "unsupported": [
+        "wasm_entry_abi"
+      ],
+      "diagnostics": []
+    }
+  ],
+  "negative_cases_ok": true,
+  "mutation_test": {
+    "ok": true,
+    "source": 10,
+    "mutated_wasm": 3
+  },
+  "evidence": {
+    "e_gpc08_c220_independent_wasm_path_selected": true,
+    "e_cfg_to_llvm_wasm_lowering": true,
+    "e_freestanding_zero_host_imports": true,
+    "e_stable_wasm_entry_export": true,
+    "e_native_vs_wasm_cross_backend_equivalence": true,
+    "e_negative_wasm_runtime_boundaries": true,
+    "e_independent_wasm_lowering_corruption_detected": true,
+    "e_next_gate_selected_by_analyzer": true
+  },
+  "status": "PROVED",
+  "blockers": [],
+  "witness": [],
+  "proved": true
+}

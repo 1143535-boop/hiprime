@@ -1,0 +1,252 @@
+{
+  "schema": "GPC02_VALIDATION_R1",
+  "contract": "GPC-02_LOOPS_BLOCK_LIFETIMES_R1",
+  "authority_effect": "NONE",
+  "claim_scope": "host-CPU Int/Bool while loops with lexical non-escaping block locals, loop-carried SSA for outer mutable values, comparisons, and existing pure read-only typed calls; no break/continue/for/iterator or termination proof",
+  "design_selection": {
+    "schema": "GPC02_LOOP_DESIGN_SELECTION_R1",
+    "authority_effect": "NONE",
+    "scope": "bounded primitive-loop selection for GPC-02 under simplicity/understandability/speed/universality; future for-syntax may desugar only after iterator/generic contracts exist",
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "selected": "H_WHILE_PRIMITIVE",
+    "expected": "H_WHILE_PRIMITIVE",
+    "selection_unique": true,
+    "status_by_hypothesis": {
+      "H_WHILE_PRIMITIVE": "SURVIVES",
+      "H_FOR_RANGE_PRIMITIVE": "DOMINATED",
+      "H_ITERATOR_FOR_PRIMITIVE": "DOMINATED",
+      "H_UNBOUNDED_LOOP_BREAK_PRIMITIVE": "DOMINATED"
+    },
+    "details": {
+      "H_WHILE_PRIMITIVE": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [],
+        "unknown_attacks": [],
+        "blockers": [],
+        "dependency_status": "PROVED"
+      },
+      "H_FOR_RANGE_PRIMITIVE": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "alternative_mechanism"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_ITERATOR_FOR_PRIMITIVE": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "manufacturing_or_scaling",
+          "evidence_quality"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_UNBOUNDED_LOOP_BREAK_PRIMITIVE": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "alternative_mechanism"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      }
+    },
+    "global_optimum_claim": false,
+    "c220_quality_ok": true
+  },
+  "next_selection": {
+    "schema": "POST_GPC02_NEXT_SELECTION_R1",
+    "authority_effect": "NONE",
+    "scope": "bounded next-feasible gate selection after GPC-02; not a global optimum claim",
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "selected_next": "H_ADT_OPTION_MATCH",
+    "expected_next": "H_ADT_OPTION_MATCH",
+    "selection_unique": true,
+    "status_by_hypothesis": {
+      "H_ADT_OPTION_MATCH": "SURVIVES",
+      "H_TYPED_ERRORS_CLEANUP": "DOMINATED",
+      "H_WASM_PORTABLE_BACKEND": "DOMINATED",
+      "H_CONSTRAINED_GENERICS": "DOMINATED"
+    },
+    "details": {
+      "H_ADT_OPTION_MATCH": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [],
+        "unknown_attacks": [],
+        "blockers": [],
+        "dependency_status": "PROVED"
+      },
+      "H_TYPED_ERRORS_CLEANUP": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "alternative_mechanism"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_WASM_PORTABLE_BACKEND": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "translation_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_CONSTRAINED_GENERICS": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "manufacturing_or_scaling",
+          "evidence_quality"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      }
+    },
+    "global_optimum_claim": false
+  },
+  "available_compilers": [
+    "/usr/local/swift/usr/bin/clang",
+    "/usr/bin/cc"
+  ],
+  "fixture_count": 4,
+  "semantic_input_cases": 20,
+  "compiled_executions": 40,
+  "mismatches": [],
+  "rows": [
+    {
+      "id": "sum_loop",
+      "accepted": true,
+      "loop_phi_seen": true,
+      "diagnostics": [],
+      "unsupported": []
+    },
+    {
+      "id": "loop_local_lifetime",
+      "accepted": true,
+      "loop_phi_seen": true,
+      "diagnostics": [],
+      "unsupported": []
+    },
+    {
+      "id": "cross_module_loop_call",
+      "accepted": true,
+      "loop_phi_seen": true,
+      "diagnostics": [],
+      "unsupported": []
+    },
+    {
+      "id": "branch_inside_loop",
+      "accepted": true,
+      "loop_phi_seen": true,
+      "diagnostics": [],
+      "unsupported": []
+    }
+  ],
+  "negative_cases": [
+    {
+      "id": "loop_local_escape",
+      "ok": true,
+      "expected": "UNRESOLVED_NAME",
+      "codes": [
+        "UNRESOLVED_NAME"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "branch_local_escape",
+      "ok": true,
+      "expected": "UNRESOLVED_NAME",
+      "codes": [
+        "UNRESOLVED_NAME"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "immutable_loop_assign",
+      "ok": true,
+      "expected": "MUTATE_IMMUTABLE",
+      "codes": [
+        "MUTATE_IMMUTABLE"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "non_bool_loop",
+      "ok": true,
+      "expected": "NON_BOOL_LOOP",
+      "codes": [
+        "NON_BOOL_LOOP"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "visible_name_redeclared",
+      "ok": true,
+      "expected": "DUPLICATE_BINDING",
+      "codes": [
+        "DUPLICATE_BINDING"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "for_not_primitive_yet",
+      "ok": true,
+      "expected": "PARSE_ERROR",
+      "codes": [
+        "PARSE_ERROR"
+      ],
+      "unsupported": []
+    }
+  ],
+  "negative_cases_ok": true,
+  "mutation_test": {
+    "ok": true,
+    "source": 10,
+    "mutated_cfg": 0,
+    "detail": {
+      "phi": "v6",
+      "pred": "b2_loop_body",
+      "forced": "v4"
+    }
+  },
+  "evidence": {
+    "e_gpc02_c220_loop_primitive": true,
+    "e_while_parser_and_typed_semantics": true,
+    "e_loop_header_ssa_phi": true,
+    "e_block_local_lifetime_non_escape": true,
+    "e_four_way_loop_equivalence": true,
+    "e_negative_loop_lifetime_boundaries": true,
+    "e_independent_loop_corruption_detected": true,
+    "e_next_gate_selected_by_analyzer": true
+  },
+  "status": "PROVED",
+  "blockers": [],
+  "witness": [],
+  "proved": true
+}

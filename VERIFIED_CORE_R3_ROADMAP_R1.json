@@ -1,0 +1,156 @@
+{
+  "schema": "PRIME_VERIFIED_CORE_R3_ROADMAP_R1",
+  "baseline": "Prime 0.1.0rc1 / RECON REV42",
+  "policy": "Count only completed parent gates backed by explicit deterministic evidence. Finite checks are not general mathematical theorems.",
+  "gates": [
+    {
+      "id": "R3-01",
+      "state": "PROVED",
+      "task": "Compatible function pre/postconditions",
+      "proved_subgates": [
+        "R3-01A",
+        "R3-01B"
+      ],
+      "exit": "Language/API contract semantics, compatibility, scope, complete verification for the declared initial fragment; do not change existing capability requires",
+      "scope": "finite sidecar API, no inline mathematical syntax or arbitrary programs",
+      "evidence": [
+        "compiler_lab/verification_conditions.py",
+        "compiler_lab/r3_02_validation.py",
+        "tests/test_r3_verification_conditions.py",
+        "examples/r3_02_validation_r1.json",
+        "R3_01B_02_TYPED_PATH_VERIFICATION_R1.md"
+      ]
+    },
+    {
+      "id": "R3-02",
+      "state": "PROVED",
+      "task": "Semantic IR verification conditions",
+      "exit": "Explicit typed obligations and replay for a stated fragment; overflow and control-flow obligations included",
+      "proved_subgates": [
+        "R3-02A"
+      ],
+      "scope": "finite typed path obligations with exact replay; not arbitrary VC generation or proof kernel",
+      "evidence": [
+        "compiler_lab/verification_conditions.py",
+        "compiler_lab/r3_02_validation.py",
+        "tests/test_r3_verification_conditions.py",
+        "examples/r3_02_validation_r1.json",
+        "R3_01B_02_TYPED_PATH_VERIFICATION_R1.md"
+      ]
+    },
+    {
+      "id": "R3-03",
+      "state": "PROVED",
+      "task": "Independent proof checker",
+      "exit": "Documented proof language, trusted base and independently replayed valid/invalid proof certificates",
+      "proved_subgates": [
+        "R3-03A"
+      ],
+      "scope": "Independent finite Int/Bool typed path certificate replay for a trusted plan digest; no general theorem, unbounded proof, or verified source/native translation.",
+      "evidence": [
+        "compiler_lab/proof_kernel.py",
+        "compiler_lab/proof_certificates.py",
+        "compiler_lab/r3_03_validation.py",
+        "tests/test_r3_proof_kernel.py",
+        "examples/r3_03_validation_r1.json",
+        "R3_03_FINITE_PROOF_KERNEL_R1.md"
+      ]
+    },
+    {
+      "id": "R3-04",
+      "state": "PROVED",
+      "task": "Semantic preservation",
+      "exit": "Mechanically checked lowering theorems for specified fragment, separating compiler and external toolchain assumptions",
+      "proved_subgates": [
+        "R3-04A"
+      ],
+      "scope": "Per-source finite extensional equivalence over admitted pure acyclic Int/Bool inputs, trusted parser/Python/native toolchain and exact C11 O0 UBSan execution; no general mechanized lowering theorem.",
+      "evidence": [
+        "compiler_lab/translation_validation.py",
+        "compiler_lab/r3_04_validation.py",
+        "tests/test_r3_translation_validation.py",
+        "examples/r3_04_validation_r1.json",
+        "R3_04_FINITE_TRANSLATION_VALIDATION_R1.md"
+      ],
+      "exit_boundary": "The finite extensional-equivalence statement is mechanically checked per source/domain. Universal lowering-rule theorem is not established and remains a separate open obligation."
+    },
+    {
+      "id": "R3-05",
+      "state": "PROVED",
+      "task": "Checked hypercube and tetration libraries",
+      "exit": "Recover exact research definitions; implement and validate with independent mathematical oracles and explicit domains",
+      "proved_subgates": [
+        "R3-05A",
+        "R3-05B"
+      ],
+      "scope": "Finite exact host research mathematics and native Q4 baseline; explicit limits in R3_05B_FINAL_REV52.md",
+      "remaining_subgates": [],
+      "evidence": [
+        "compiler_lab/research_math.py",
+        "compiler_lab/r3_05_validation.py",
+        "tests/test_r3_research_math.py",
+        "examples/r3_05_validation_r1.json",
+        "examples/r3_math/cube4.prime",
+        "examples/r3_math/walsh.json",
+        "examples/r3_math/tetration.json",
+        "R3_05_EXACT_MATH_BASELINE_R1.md",
+        "examples/r3_05b_source_gate_rev48.json",
+        "compiler_lab/tetration_stable.py",
+        "compiler_lab/r3_05b_tetration_validation.py",
+        "examples/r3_05b_tetration_rev49.json",
+        "research/tetration-en-v4.pdf",
+        "research/punctured-cube-en-v3.pdf",
+        "R3_05B_TETRATION_REV49.md",
+        "compiler_lab/punctured_cube.py",
+        "compiler_lab/r3_05b_cube_validation.py",
+        "tests/test_r3_punctured_cube.py",
+        "examples/r3_05b_cube_rev50.json",
+        "R3_05B_CUBE_REV50.md",
+        "compiler_lab/r3_05b_radix_validation.py",
+        "tests/test_r3_decimal_stability.py",
+        "examples/r3_05b_radix_rev51.json",
+        "R3_05B_RADIX_REV51.md",
+        "compiler_lab/r3_05b_final_validation.py",
+        "examples/r3_05b_final_rev52.json",
+        "R3_05B_FINAL_REV52.md"
+      ],
+      "partial_evidence": [
+        "compiler_lab/tetration_stable.py",
+        "compiler_lab/r3_05b_tetration_validation.py",
+        "examples/r3_05b_tetration_rev49.json",
+        "research/tetration-en-v4.pdf",
+        "research/punctured-cube-en-v3.pdf",
+        "R3_05B_TETRATION_REV49.md",
+        "compiler_lab/punctured_cube.py",
+        "compiler_lab/r3_05b_cube_validation.py",
+        "tests/test_r3_punctured_cube.py",
+        "examples/r3_05b_cube_rev50.json",
+        "R3_05B_CUBE_REV50.md",
+        "compiler_lab/r3_05b_radix_validation.py",
+        "tests/test_r3_decimal_stability.py",
+        "examples/r3_05b_radix_rev51.json",
+        "R3_05B_RADIX_REV51.md"
+      ]
+    },
+    {
+      "id": "R3-06",
+      "state": "PROVED",
+      "task": "Symbolic Pauli algebra and 594-qubit class certificate",
+      "exit": "Implement and independently reproduce the specified finite operator-class checks; no physical-QPU claim",
+      "proved_subgates": [
+        "R3-06A"
+      ],
+      "scope": "Exact host Pauli group with phase and fixed 594-symbolic-qubit abstract class replay, no native binding or full JW/physical QPU claim",
+      "evidence": [
+        "compiler_lab/symbolic_pauli.py",
+        "compiler_lab/r3_06_validation.py",
+        "tests/test_r3_symbolic_pauli.py",
+        "examples/r3_06_validation_r1.json",
+        "examples/r3_quantum/bcc594.json",
+        "examples/r3_quantum/multiply.json",
+        "R3_06_SYMBOLIC_PAULI_CLASS_CERTIFICATE_R1.md",
+        "research/HINKULOV_PHYSICS_GITHUB_RELEASE_v1.19.zip"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "entry": "batch_factory.main",
+  "runs": [
+    {
+      "mode": "normal",
+      "input": 0,
+      "expected": 0,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:0\n",
+      "stderr": ""
+    },
+    {
+      "mode": "normal",
+      "input": 12,
+      "expected": 252,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:252\n",
+      "stderr": ""
+    },
+    {
+      "mode": "normal",
+      "input": 1000,
+      "expected": 1009000,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:1009000\n",
+      "stderr": ""
+    },
+    {
+      "mode": "optimized",
+      "input": 0,
+      "expected": 0,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:0\n",
+      "stderr": ""
+    },
+    {
+      "mode": "optimized",
+      "input": 12,
+      "expected": 252,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:252\n",
+      "stderr": ""
+    },
+    {
+      "mode": "optimized",
+      "input": 1000,
+      "expected": 1009000,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:1009000\n",
+      "stderr": ""
+    }
+  ]
+}

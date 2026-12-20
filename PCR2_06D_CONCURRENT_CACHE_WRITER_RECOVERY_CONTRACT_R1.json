@@ -1,0 +1,13 @@
+{
+  "schema": "PCR2-06D_CONCURRENT_CACHE_WRITER_RECOVERY_CONTRACT_R1",
+  "status": "PROVED_FINITE_POSIX_RECONSTRUCTION",
+  "historical_revision_recovered": false,
+  "cache_lock": ".prime-incremental.lock",
+  "lock_timeout_seconds": 30,
+  "process_scope": "cooperating same-cache incremental build writers on host POSIX",
+  "write_window": "source snapshot read -> validated cached objects/build -> native link -> executable/snapshot/optional ABI publish",
+  "evidence": ["compiler_lab/module_objects.py", "compiler_lab/pcr2_06d_validation.py", "tests/test_pcr2_06d_concurrent_cache_recovered.py", "examples/pcr2_06d_recovery_evidence_r1.json"],
+  "tests": {"dedicated_passed": 2, "dedicated_total": 2, "pcr2_06b_c_d_passed": 17, "pcr2_06b_c_d_total": 17},
+  "limits": ["POSIX only independently tested", "network filesystem not tested", "all writers must cooperate", "no multi-file transaction", "no cross-target native binary guarantee", "PCR2-06E/06F open"],
+  "r2": {"completed": 5, "total": 8, "parent_pcr2_06": "OPEN"}
+}

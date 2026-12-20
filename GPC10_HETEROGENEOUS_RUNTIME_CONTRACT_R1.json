@@ -1,0 +1,173 @@
+{
+  "schema": "GPC10_HETEROGENEOUS_RUNTIME_CONTRACT_R1",
+  "status": "PROVED",
+  "authority_effect": "NONE",
+  "scope": "one explicit heterogeneous runtime envelope for gpu/quantum domains with explicit capability transfer and ownership transfer; deterministic GPU scalar reference operations; exact finite one-qubit reference semantics for X/H/probability plus linear no-clone/consume-on-measure law. This does NOT prove execution on physical GPU/QPU, acceleration, vendor drivers, noise models, multi-qubit entanglement, general kernels, device memory, NPU support or hardware equivalence.",
+  "design_selection": {
+    "schema": "GPC10_HETERO_DESIGN_SELECTION_R1",
+    "authority_effect": "NONE",
+    "scope": "bounded heterogeneous-runtime contract selection; proves one explicit domain/capability/ownership/effect envelope and deterministic reference adapters, not physical GPU/QPU equivalence, acceleration or vendor runtime support",
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "selected": "H_UNIFIED_EXPLICIT_DOMAIN_CONTRACT",
+    "expected": "H_UNIFIED_EXPLICIT_DOMAIN_CONTRACT",
+    "selection_unique": true,
+    "status_by_hypothesis": {
+      "H_UNIFIED_EXPLICIT_DOMAIN_CONTRACT": "SURVIVES",
+      "H_SEPARATE_GPU_QUANTUM_LANGUAGES": "DOMINATED",
+      "H_IMPLICIT_AUTO_OFFLOAD": "DOMINATED",
+      "H_DYNAMIC_DEVICE_MAGIC": "DOMINATED"
+    },
+    "details": {
+      "H_UNIFIED_EXPLICIT_DOMAIN_CONTRACT": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [],
+        "unknown_attacks": [],
+        "blockers": [],
+        "dependency_status": "PROVED"
+      },
+      "H_SEPARATE_GPU_QUANTUM_LANGUAGES": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "manufacturing_or_scaling",
+          "alternative_mechanism"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_IMPLICIT_AUTO_OFFLOAD": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "confounding",
+          "toxicity_or_safety",
+          "evidence_quality"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_DYNAMIC_DEVICE_MAGIC": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "delivery_failure",
+          "evidence_quality",
+          "replication_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      }
+    },
+    "global_optimum_claim": false,
+    "c220_quality_ok": true
+  },
+  "next_selection": {
+    "schema": "POST_GPC10_NEXT_SELECTION_R1",
+    "authority_effect": "NONE",
+    "scope": "bounded next production-foundation direction after completing General-Purpose Core R1; no R2 completion percentage is implied until a finite gate set is separately frozen",
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "selected_next": "H_VALUE_RECORDS_COLLECTIONS",
+    "expected_next": "H_VALUE_RECORDS_COLLECTIONS",
+    "selection_unique": true,
+    "status_by_hypothesis": {
+      "H_VALUE_RECORDS_COLLECTIONS": "SURVIVES",
+      "H_RESOURCE_FINALIZERS_IO": "DOMINATED",
+      "H_PACKAGE_BUILD_TOOLING": "DOMINATED",
+      "H_ADVANCED_GENERIC_METAPROGRAMMING": "DOMINATED",
+      "H_PHYSICAL_GPU_QPU_ADAPTERS": "DOMINATED"
+    },
+    "details": {
+      "H_VALUE_RECORDS_COLLECTIONS": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [],
+        "unknown_attacks": [],
+        "blockers": [],
+        "dependency_status": "PROVED"
+      },
+      "H_RESOURCE_FINALIZERS_IO": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "alternative_mechanism"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_PACKAGE_BUILD_TOOLING": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "translation_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_ADVANCED_GENERIC_METAPROGRAMMING": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "manufacturing_or_scaling",
+          "evidence_quality"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_PHYSICAL_GPU_QPU_ADAPTERS": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "delivery_failure",
+          "evidence_quality",
+          "replication_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      }
+    },
+    "global_optimum_claim": false
+  },
+  "evidence": {
+    "e_gpc10_c220_unified_contract_selected": true,
+    "e_gpu_contract_matches_independent_oracle": true,
+    "e_quantum_exact_reference_contract": true,
+    "e_quantum_linear_resource_law": true,
+    "e_capability_and_transfer_boundary_enforced": true,
+    "e_runtime_adapter_replaceability": true,
+    "e_no_physical_device_equivalence_claim": true,
+    "e_next_production_direction_selected": true
+  },
+  "metrics": {
+    "gpu_cases": 12,
+    "quantum_cases": 8,
+    "mismatches": 0,
+    "negative_cases": 8,
+    "replaceability_cases": 4
+  },
+  "linear_quantum_resource_ok": true,
+  "negative_cases_ok": true,
+  "replaceability_ok": true,
+  "c217_status": "PROVED"
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "GPC02_LOOPS_BLOCK_LIFETIMES_CONTRACT_R1",
+  "status": "PROVED",
+  "authority_effect": "NONE",
+  "human_surface": {
+    "primitive_loop": "while condition { ... }",
+    "for_status": "deferred until iterator/generic contract",
+    "comparisons": [
+      "==",
+      "!=",
+      "<",
+      "<=",
+      ">",
+      ">="
+    ],
+    "block_scope": "lexical; declarations are visible only inside their block; shadowing of a visible binding is rejected in R1"
+  },
+  "semantic_rules": [
+    "while condition must be Bool",
+    "outer mutable values assigned in a loop become loop-carried SSA values",
+    "loop header phis have preheader and backedge inputs when a backedge exists",
+    "block-local declarations do not appear in the post-block environment",
+    "loop-local declarations are recreated per iteration and cannot escape",
+    "type/ownership/effect metadata is preserved on loop-carried phi values"
+  ],
+  "execution_subset": "pure synchronous host-CPU Int/Bool/Void programs with existing exact read-only typed calls/modules; bounded tests do not constitute termination proof",
+  "explicitly_deferred": [
+    "for/range/iterator syntax",
+    "break/continue",
+    "termination proof",
+    "interprocedural mut/take flow-sensitive ownership transfer",
+    "partial/field moves",
+    "exception/unwind loop edges",
+    "optimizer loop transforms"
+  ],
+  "evidence": {
+    "fixtures": 4,
+    "semantic_input_cases": 20,
+    "compiled_executions": 40,
+    "mismatches": 0,
+    "negative_cases": 6,
+    "mutation_detected": true,
+    "c217_status": "PROVED",
+    "c220_loop_primitive": "H_WHILE_PRIMITIVE",
+    "next_gate": "H_ADT_OPTION_MATCH"
+  }
+}

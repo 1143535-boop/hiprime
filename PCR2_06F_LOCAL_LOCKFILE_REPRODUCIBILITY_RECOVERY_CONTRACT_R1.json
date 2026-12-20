@@ -1,0 +1,48 @@
+{
+  "schema": "PCR2-06F_LOCAL_LOCKFILE_REPRODUCIBILITY_RECOVERY_CONTRACT_R1",
+  "status": "PROVED_FINITE_HOST_NATIVE_RECONSTRUCTION",
+  "historical_revision_recovered": false,
+  "lockfile_schema": "PRIME_LOCAL_PACKAGE_LOCK_R1",
+  "command_capture": "own-package-lock prime-package.json --compiler cc --lockfile prime.lock.json",
+  "command_incremental": "own-package-build prime-package.json --exe app.out --incremental --compiler cc --lockfile prime.lock.json",
+  "command_whole": "own-package-build prime-package.json --exe app.out --compiler cc --lockfile prime.lock.json",
+  "locked": [
+    "manifest_exact_SHA256",
+    "all_source_SHA256",
+    "root_relative_source_paths",
+    "local_module_DAG_and_imports",
+    "package_entry",
+    "native_compiler_resolved_binary_sha/version/target/flags",
+    "compiler_lab_Python_backend_source_SHA256",
+    "Python_version",
+    "host_system_and_machine"
+  ],
+  "verification": "Opt-in before source->IR compilation, cached object reuse or native link; structured drift rejection",
+  "tests": {
+    "new": 6,
+    "combined_pcr2_06_a_to_f": 34
+  },
+  "evidence": [
+    "compiler_lab/package_lock.py",
+    "compiler_lab/package_build.py",
+    "compiler_lab/module_objects.py",
+    "compiler_lab/cli.py",
+    "compiler_lab/pcr2_06f_validation.py",
+    "tests/test_pcr2_06f_package_lock_recovered.py",
+    "examples/pcr2_06f_recovery_evidence_r1.json"
+  ],
+  "limits": [
+    "local files only; no external registry or remote dependency",
+    "opt-in and non-signed profile; trusted caller required",
+    "no protection against changes after check",
+    "not hermetic native builds or cross-machine bit-identical output",
+    "no independent Windows/Wasm object compilation or standard ABI proof",
+    "multi-file atomic transaction not guaranteed",
+    "object backend continues scalar-only finite scope"
+  ],
+  "r2": {
+    "completed": 6,
+    "total": 8,
+    "parent_pcr2_06": "PROVED_FINITE"
+  }
+}

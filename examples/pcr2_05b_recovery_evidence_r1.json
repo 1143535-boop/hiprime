@@ -1,0 +1,36 @@
+{
+  "schema": "PCR2_05B_RECONSTRUCTION_EVIDENCE_R1",
+  "source_revision": "verified REV30",
+  "original_later_revision_available": false,
+  "reconstructed_from": "REV30 PCR2-05A and local compiler architecture",
+  "pytest_targeted": {
+    "passed": 10,
+    "failed": 0,
+    "exit_code": 0
+  },
+  "new_native_scenarios": {
+    "single_for_compiler_runs": 3,
+    "nested_and_reuse_runs": 6,
+    "compilers": [
+      "clang",
+      "cc"
+    ],
+    "ast_semantic_cfg_native_mismatches": 0
+  },
+  "negative_scenarios": 6,
+  "manual_next_differential_lengths": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "not_tested": [
+    "original REV31 bit identity",
+    "full project regression",
+    "Wasm path",
+    "early for exits"
+  ],
+  "status": "FINITE_RECONSTRUCTION_VALIDATED"
+}

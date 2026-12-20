@@ -1,0 +1,46 @@
+{
+  "schema": "GPC06_STRUCTURED_CONCURRENCY_CONTRACT_R1",
+  "status": "FROZEN_PROVED_SUBSET",
+  "authority_effect": "NONE",
+  "goal": "Provide real native parallel task execution with a minimal explicit lexical lifecycle, typed-error composition and no untracked shared mutable state.",
+  "surface": {
+    "async_function": "fn f(...) -> R with async { ... }",
+    "spawn": "task := spawn f(args)",
+    "await": "value := await task",
+    "cancel": "cancel task",
+    "scope": "the containing function body is the proved R1 task scope"
+  },
+  "semantic_laws": [
+    "Only functions declaring async may be spawned; direct ordinary calls to async functions are rejected in R1.",
+    "A task handle is compiler-owned, immutable and non-copyable in the proved subset.",
+    "Every spawned task must be resolved exactly once by await or cancel before any return/throw/control-flow branch that could leave the linear task phase.",
+    "Task lifecycle operations are top-level and linear in the containing function in R1; nested spawn/await/cancel are deferred.",
+    "Async worker arguments are read-only Int/Bool values copied into task storage, so R1 tasks share no user mutable memory.",
+    "Two or more tasks may be spawned before the first await, allowing actual parallel execution.",
+    "await joins the child and yields the worker runtime result.",
+    "An async function may also declare one typed throw:E effect; awaiting it yields the already-proved Outcome<Success,E> representation.",
+    "cancel closes the child scope and discards its result; R1 does not claim forced preemptive interruption of an already-running pure computation.",
+    "The native R1 backend uses C11 thrd_create/thrd_join and the child cannot outlive the containing proved task scope."
+  ],
+  "proved_runtime_subset": {
+    "entry_async": false,
+    "worker_domain": "cpu",
+    "worker_effects": ["async", "optional single throw:E"],
+    "worker_capabilities": [],
+    "argument_modes": ["read"],
+    "argument_types": ["Int", "Bool"],
+    "success_types": ["Int", "Bool"],
+    "nested_task_control": false,
+    "task_handle_escape": false,
+    "task_handle_copy": false,
+    "shared_mutable_user_state": false,
+    "native_backend": "C11 threads",
+    "preemptive_cancel_guarantee": false
+  },
+  "proof": {
+    "validation": "examples/gpc06_validation_r1.json",
+    "design_selection": "examples/gpc06_concurrency_design_selection_r1.json",
+    "next_selection": "examples/post_gpc06_selection_r1.json",
+    "claim": "r_gpc06_structured_concurrency"
+  }
+}

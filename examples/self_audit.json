@@ -1,0 +1,45 @@
+{
+  "schema": "COMPILER_LAB_INCREMENTAL_SELF_AUDIT_R14",
+  "authority_effect": "NONE",
+  "prime_source_mode": "READ_ONLY_VENDORED_C217_C220",
+  "strategy": "fresh changed-layer proof + SHA-256 reuse of unchanged prior evidence; avoids monolithic external-reference rerun",
+  "baseline_revision": 13,
+  "unchanged_evidence_hash_check": {
+    "all_unchanged": true,
+    "file_count": 20,
+    "evidence_file": "examples/revision14_unchanged_evidence_hashes.json"
+  },
+  "fresh": {
+    "gpc04": {
+      "status": "PROVED",
+      "proved": true,
+      "semantic_input_cases": 20,
+      "compiled_executions": 40,
+      "mismatch_count": 0,
+      "specialization_count": 7,
+      "negative_cases_ok": true,
+      "mutation_test_ok": true
+    },
+    "selective_regression": {
+      "command": "pytest -q tests/test_gpc04_constrained_generics.py tests/test_gpc03_algebraic_data.py tests/test_gpc02_loops_lifetimes.py tests/test_post_mvp_gpc01.py tests/test_own_language_frontend_r1.py tests/test_own_language_e2e_r1.py tests/test_cfg_ssa_r1.py tests/test_backend_r1.py",
+      "passed": 27,
+      "failed": 0
+    }
+  },
+  "results": {
+    "r_gpc04_constrained_generics": {
+      "status": "PROVED",
+      "blockers": [],
+      "witness": []
+    },
+    "r_revision14_incremental_validity": {
+      "status": "PROVED",
+      "deps": [
+        "fresh GPC-04 C217 proof",
+        "20/20 responsible prior-evidence files byte-identical",
+        "27/27 selective regression"
+      ]
+    }
+  },
+  "note": "This does not claim a fresh rerun of external Swift/C++/Go/TypeScript reference compilers. Their prior evidence is reused only for modules whose hashes are unchanged from Revision 13."
+}

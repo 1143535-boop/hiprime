@@ -1,0 +1,19 @@
+{
+  "blockers": [],
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "evidence": {
+    "e_analyzer_selection": true,
+    "e_concurrent_build_success": true,
+    "e_one_cold_one_warm": true,
+    "e_posix_host": true,
+    "e_snapshot_and_link_consistent": true
+  },
+  "proved": true,
+  "schema": "PCR206D_RECOVERY_VALIDATION_R1",
+  "scope": "Host POSIX two-process same-cache writing and final snapshot; no independent Windows, network filesystem, hostile cache or cross-target proof",
+  "selected": [
+    "H_OS_LOCK_HELD_THROUGH_SNAPSHOT"
+  ],
+  "status": "PROVED"
+}

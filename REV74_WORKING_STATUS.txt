@@ -1,0 +1,1 @@
+Historical working snapshot status superseded by REV74_MEMORY.md. Canonical revision 74; full regression pending.

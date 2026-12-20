@@ -1,0 +1,10 @@
+{
+  "schema": "REVISION29_TARGETED_REGRESSION_R1",
+  "authority_effect": "NONE",
+  "status": "PASS",
+  "tests": 19,
+  "passed": 19,
+  "failed": 0,
+  "command": "PYTHONPATH=. pytest -q tests/test_cfg_ssa_r1.py tests/test_own_language_frontend_r1.py tests/test_own_language_e2e_r1.py tests/test_pcr2_03b_text_bytes_e2e.py tests/test_pcr2_04a_resource_finalizer.py tests/test_pcr2_04b_file_io.py tests/test_pcr2_04c_file_e2e.py",
+  "scope": "Only directly affected frontend/CFG/File-resource layers; historical heavy reference compiler suites are not rerun in this short cycle."
+}

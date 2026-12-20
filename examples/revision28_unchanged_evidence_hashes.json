@@ -1,0 +1,10 @@
+{
+  "schema": "REVISION28_UNCHANGED_EVIDENCE_HASHES_R1",
+  "compared_existing_compiler_modules": 57,
+  "byte_identical": 57,
+  "changed_existing": [],
+  "new_modules": [
+    "compiler_lab/file_io.py",
+    "compiler_lab/pcr2_04b_validation.py"
+  ]
+}

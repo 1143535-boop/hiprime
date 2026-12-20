@@ -1,0 +1,16 @@
+module warehouse
+import stock
+export fn main(count:Int)->Int {
+    mut total:Int = 0
+    mut i:Int = 0
+    while i<count {
+        mut batch:Vec<Int> = stock.make(i)
+        subtotal:=stock.add(batch,i+1)
+        total=total+subtotal
+        batch=stock.make(subtotal)
+        settled:=stock.settle(batch,stock.make(i))
+        total=total+settled
+        i=i+1
+    }
+    return total
+}

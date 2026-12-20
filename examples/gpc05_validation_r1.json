@@ -1,0 +1,702 @@
+{
+  "schema": "GPC05_VALIDATION_R1",
+  "contract": "GPC-05_TYPED_ERRORS_CLEANUP_R1",
+  "authority_effect": "NONE",
+  "claim_scope": "one closed user ADT error type per non-generic CPU function; source `with throw E` + `throw value`; handling only through `attempt call` producing hidden closed Outcome<Success,E> then existing exhaustive match; success Int|Bool; error ADT variants zero/one Int|Bool payload; no stack unwinding; deterministic lexical cleanup schedule metadata for owned locals on return/throw/scope exits. Propagating try, custom destructors/Drop, async errors, generic throwing functions and process-level throwing entry remain deferred.",
+  "design_selection": {
+    "schema": "GPC05_ERROR_DESIGN_SELECTION_R1",
+    "authority_effect": "NONE",
+    "scope": "bounded typed-error representation selection under simplicity/understandability/speed/universality; not a global optimum claim",
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "selected": "H_TYPED_THROW_OUTCOME_ATTEMPT",
+    "expected": "H_TYPED_THROW_OUTCOME_ATTEMPT",
+    "selection_unique": true,
+    "status_by_hypothesis": {
+      "H_TYPED_THROW_OUTCOME_ATTEMPT": "SURVIVES",
+      "H_RESULT_ONLY_EXPLICIT": "DOMINATED",
+      "H_STACK_UNWIND_EXCEPTIONS": "DOMINATED",
+      "H_SENTINEL_ERROR_CODES": "DOMINATED"
+    },
+    "details": {
+      "H_TYPED_THROW_OUTCOME_ATTEMPT": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [],
+        "unknown_attacks": [],
+        "blockers": [],
+        "dependency_status": "PROVED"
+      },
+      "H_RESULT_ONLY_EXPLICIT": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "alternative_mechanism"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_STACK_UNWIND_EXCEPTIONS": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "confounding",
+          "delivery_failure",
+          "replication_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_SENTINEL_ERROR_CODES": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "confounding",
+          "toxicity_or_safety",
+          "alternative_mechanism"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      }
+    },
+    "global_optimum_claim": false,
+    "c220_quality_ok": true
+  },
+  "next_selection": {
+    "schema": "POST_GPC05_NEXT_SELECTION_R1",
+    "authority_effect": "NONE",
+    "scope": "bounded next-feasible gate selection after GPC-05 under project goals; not a global optimum claim",
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "selected_next": "H_STRUCTURED_CONCURRENCY",
+    "expected_next": "H_STRUCTURED_CONCURRENCY",
+    "selection_unique": true,
+    "status_by_hypothesis": {
+      "H_STRUCTURED_CONCURRENCY": "SURVIVES",
+      "H_FFI_ABI_LAYOUT": "DOMINATED",
+      "H_WASM_PORTABLE_BACKEND": "DOMINATED",
+      "H_OPTIMIZER_PERF_PROOFS": "DOMINATED"
+    },
+    "details": {
+      "H_STRUCTURED_CONCURRENCY": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [],
+        "unknown_attacks": [],
+        "blockers": [],
+        "dependency_status": "PROVED"
+      },
+      "H_FFI_ABI_LAYOUT": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "translation_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_WASM_PORTABLE_BACKEND": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "translation_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_OPTIMIZER_PERF_PROOFS": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "confounding",
+          "replication_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      }
+    },
+    "global_optimum_claim": false,
+    "c220_quality_ok": true
+  },
+  "available_compilers": [
+    "/usr/local/swift/usr/bin/clang",
+    "/usr/bin/cc"
+  ],
+  "fixture_count": 4,
+  "semantic_input_cases": 20,
+  "compiled_executions": 40,
+  "mismatches": [],
+  "outcome_type_count": 4,
+  "rows": [
+    {
+      "id": "local_error_no_payload",
+      "accepted": true,
+      "diagnostics": [],
+      "unsupported": [],
+      "cleanup": {
+        "contract": "LEXICAL_CLEANUP_PLAN_R1",
+        "ast": {
+          "app.checked": [
+            {
+              "path": "body.1.then.1",
+              "exit": "throw",
+              "cleanup": [
+                "inner",
+                "outer"
+              ]
+            },
+            {
+              "path": "body.1.then.end",
+              "exit": "scope",
+              "cleanup": [
+                "inner"
+              ]
+            },
+            {
+              "path": "body.2",
+              "exit": "return",
+              "cleanup": [
+                "outer"
+              ]
+            },
+            {
+              "path": "body.end",
+              "exit": "scope",
+              "cleanup": [
+                "outer"
+              ]
+            }
+          ],
+          "app.main": [
+            {
+              "path": "body.1.arm0.0",
+              "exit": "return",
+              "cleanup": [
+                "r"
+              ]
+            },
+            {
+              "path": "body.1.arm1.0",
+              "exit": "return",
+              "cleanup": [
+                "r"
+              ]
+            },
+            {
+              "path": "body.end",
+              "exit": "scope",
+              "cleanup": [
+                "r"
+              ]
+            }
+          ]
+        },
+        "semantic": {
+          "app.checked": [
+            {
+              "path": "body.1.then.1",
+              "exit": "throw",
+              "cleanup": [
+                "inner",
+                "outer"
+              ]
+            },
+            {
+              "path": "body.1.then.end",
+              "exit": "scope",
+              "cleanup": [
+                "inner"
+              ]
+            },
+            {
+              "path": "body.2",
+              "exit": "return",
+              "cleanup": [
+                "outer"
+              ]
+            },
+            {
+              "path": "body.end",
+              "exit": "scope",
+              "cleanup": [
+                "outer"
+              ]
+            }
+          ],
+          "app.main": [
+            {
+              "path": "body.1.arm0.0",
+              "exit": "return",
+              "cleanup": [
+                "r"
+              ]
+            },
+            {
+              "path": "body.1.arm1.0",
+              "exit": "return",
+              "cleanup": [
+                "r"
+              ]
+            },
+            {
+              "path": "body.end",
+              "exit": "scope",
+              "cleanup": [
+                "r"
+              ]
+            }
+          ]
+        },
+        "equivalent": true,
+        "runtime_destructors": false
+      }
+    },
+    {
+      "id": "error_payload_and_nested_match",
+      "accepted": true,
+      "diagnostics": [],
+      "unsupported": [],
+      "cleanup": {
+        "contract": "LEXICAL_CLEANUP_PLAN_R1",
+        "ast": {
+          "app.checked": [
+            {
+              "path": "body.0.then.0",
+              "exit": "throw",
+              "cleanup": []
+            },
+            {
+              "path": "body.1.then.0",
+              "exit": "throw",
+              "cleanup": []
+            },
+            {
+              "path": "body.2",
+              "exit": "return",
+              "cleanup": []
+            }
+          ],
+          "app.main": [
+            {
+              "path": "body.1.arm0.0",
+              "exit": "return",
+              "cleanup": [
+                "r"
+              ]
+            },
+            {
+              "path": "body.1.arm1.0.arm0.0",
+              "exit": "return",
+              "cleanup": [
+                "r"
+              ]
+            },
+            {
+              "path": "body.1.arm1.0.arm1.0",
+              "exit": "return",
+              "cleanup": [
+                "r"
+              ]
+            },
+            {
+              "path": "body.end",
+              "exit": "scope",
+              "cleanup": [
+                "r"
+              ]
+            }
+          ]
+        },
+        "semantic": {
+          "app.checked": [
+            {
+              "path": "body.0.then.0",
+              "exit": "throw",
+              "cleanup": []
+            },
+            {
+              "path": "body.1.then.0",
+              "exit": "throw",
+              "cleanup": []
+            },
+            {
+              "path": "body.2",
+              "exit": "return",
+              "cleanup": []
+            }
+          ],
+          "app.main": [
+            {
+              "path": "body.1.arm0.0",
+              "exit": "return",
+              "cleanup": [
+                "r"
+              ]
+            },
+            {
+              "path": "body.1.arm1.0.arm0.0",
+              "exit": "return",
+              "cleanup": [
+                "r"
+              ]
+            },
+            {
+              "path": "body.1.arm1.0.arm1.0",
+              "exit": "return",
+              "cleanup": [
+                "r"
+              ]
+            },
+            {
+              "path": "body.end",
+              "exit": "scope",
+              "cleanup": [
+                "r"
+              ]
+            }
+          ]
+        },
+        "equivalent": true,
+        "runtime_destructors": false
+      }
+    },
+    {
+      "id": "cross_module_typed_error",
+      "accepted": true,
+      "diagnostics": [],
+      "unsupported": [],
+      "cleanup": {
+        "contract": "LEXICAL_CLEANUP_PLAN_R1",
+        "ast": {
+          "app.main": [
+            {
+              "path": "body.1.arm0.0",
+              "exit": "return",
+              "cleanup": [
+                "r"
+              ]
+            },
+            {
+              "path": "body.1.arm1.0.arm0.0",
+              "exit": "return",
+              "cleanup": [
+                "r"
+              ]
+            },
+            {
+              "path": "body.1.arm1.0.arm1.0",
+              "exit": "return",
+              "cleanup": [
+                "r"
+              ]
+            },
+            {
+              "path": "body.end",
+              "exit": "scope",
+              "cleanup": [
+                "r"
+              ]
+            }
+          ],
+          "math.safe": [
+            {
+              "path": "body.0.then.0",
+              "exit": "throw",
+              "cleanup": []
+            },
+            {
+              "path": "body.1.then.0",
+              "exit": "throw",
+              "cleanup": []
+            },
+            {
+              "path": "body.2",
+              "exit": "return",
+              "cleanup": []
+            }
+          ]
+        },
+        "semantic": {
+          "app.main": [
+            {
+              "path": "body.1.arm0.0",
+              "exit": "return",
+              "cleanup": [
+                "r"
+              ]
+            },
+            {
+              "path": "body.1.arm1.0.arm0.0",
+              "exit": "return",
+              "cleanup": [
+                "r"
+              ]
+            },
+            {
+              "path": "body.1.arm1.0.arm1.0",
+              "exit": "return",
+              "cleanup": [
+                "r"
+              ]
+            },
+            {
+              "path": "body.end",
+              "exit": "scope",
+              "cleanup": [
+                "r"
+              ]
+            }
+          ],
+          "math.safe": [
+            {
+              "path": "body.0.then.0",
+              "exit": "throw",
+              "cleanup": []
+            },
+            {
+              "path": "body.1.then.0",
+              "exit": "throw",
+              "cleanup": []
+            },
+            {
+              "path": "body.2",
+              "exit": "return",
+              "cleanup": []
+            }
+          ]
+        },
+        "equivalent": true,
+        "runtime_destructors": false
+      }
+    },
+    {
+      "id": "bool_success_typed_error",
+      "accepted": true,
+      "diagnostics": [],
+      "unsupported": [],
+      "cleanup": {
+        "contract": "LEXICAL_CLEANUP_PLAN_R1",
+        "ast": {
+          "app.main": [
+            {
+              "path": "body.1.arm0.0.then.0",
+              "exit": "return",
+              "cleanup": [
+                "r"
+              ]
+            },
+            {
+              "path": "body.1.arm0.0.else.0",
+              "exit": "return",
+              "cleanup": [
+                "r"
+              ]
+            },
+            {
+              "path": "body.1.arm1.0",
+              "exit": "return",
+              "cleanup": [
+                "r"
+              ]
+            },
+            {
+              "path": "body.end",
+              "exit": "scope",
+              "cleanup": [
+                "r"
+              ]
+            }
+          ],
+          "app.positive": [
+            {
+              "path": "body.0.then.0",
+              "exit": "throw",
+              "cleanup": []
+            },
+            {
+              "path": "body.1",
+              "exit": "return",
+              "cleanup": []
+            }
+          ]
+        },
+        "semantic": {
+          "app.main": [
+            {
+              "path": "body.1.arm0.0.then.0",
+              "exit": "return",
+              "cleanup": [
+                "r"
+              ]
+            },
+            {
+              "path": "body.1.arm0.0.else.0",
+              "exit": "return",
+              "cleanup": [
+                "r"
+              ]
+            },
+            {
+              "path": "body.1.arm1.0",
+              "exit": "return",
+              "cleanup": [
+                "r"
+              ]
+            },
+            {
+              "path": "body.end",
+              "exit": "scope",
+              "cleanup": [
+                "r"
+              ]
+            }
+          ],
+          "app.positive": [
+            {
+              "path": "body.0.then.0",
+              "exit": "throw",
+              "cleanup": []
+            },
+            {
+              "path": "body.1",
+              "exit": "return",
+              "cleanup": []
+            }
+          ]
+        },
+        "equivalent": true,
+        "runtime_destructors": false
+      }
+    }
+  ],
+  "negative_cases": [
+    {
+      "id": "throw_without_effect",
+      "ok": true,
+      "expected": "THROW_WITHOUT_EFFECT",
+      "codes": [
+        "THROW_WITHOUT_EFFECT"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "throw_wrong_type",
+      "ok": true,
+      "expected": "THROW_TYPE_MISMATCH",
+      "codes": [
+        "TYPE_MISMATCH",
+        "THROW_TYPE_MISMATCH"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "plain_throwing_call",
+      "ok": true,
+      "expected": "THROWING_CALL_REQUIRES_ATTEMPT",
+      "codes": [
+        "THROWING_CALL_REQUIRES_ATTEMPT"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "attempt_nonthrowing",
+      "ok": true,
+      "expected": "ATTEMPT_NON_THROWING",
+      "codes": [
+        "ATTEMPT_NON_THROWING"
+      ],
+      "unsupported": []
+    },
+    {
+      "id": "primitive_error_type",
+      "ok": true,
+      "expected": "typed_error_type",
+      "codes": [],
+      "unsupported": [
+        "typed_error_type"
+      ]
+    },
+    {
+      "id": "multiple_error_effects",
+      "ok": true,
+      "expected": "multiple_typed_errors",
+      "codes": [
+        "THROW_WITHOUT_EFFECT"
+      ],
+      "unsupported": [
+        "multiple_typed_errors"
+      ]
+    },
+    {
+      "id": "throwing_entry",
+      "ok": true,
+      "expected": "throwing_entry",
+      "codes": [],
+      "unsupported": [
+        "throwing_entry"
+      ]
+    },
+    {
+      "id": "non_exhaustive_outcome",
+      "ok": true,
+      "expected": "NON_EXHAUSTIVE_MATCH",
+      "codes": [
+        "NON_EXHAUSTIVE_MATCH"
+      ],
+      "unsupported": []
+    }
+  ],
+  "negative_cases_ok": true,
+  "cleanup_specific_reverse_order": true,
+  "mutation_test": {
+    "ok": true,
+    "source": 0,
+    "mutated_cfg": {
+      "variant": "negative",
+      "tag": 0,
+      "payload": null
+    },
+    "before": {
+      "tag": 1,
+      "variant": "err"
+    },
+    "after": {
+      "tag": 0,
+      "variant": "err"
+    }
+  },
+  "evidence": {
+    "e_gpc05_c220_outcome_attempt_selected": true,
+    "e_typed_throw_interface_preserved": true,
+    "e_throw_lowered_to_closed_outcome": true,
+    "e_attempt_uses_existing_exhaustive_match": true,
+    "e_no_stack_unwind_runtime": true,
+    "e_lexical_cleanup_ast_semantic_equivalence": true,
+    "e_cleanup_manifest_preserved_to_artifact": true,
+    "e_typed_error_cfg_verification": true,
+    "e_four_way_typed_error_equivalence": true,
+    "e_negative_typed_error_boundaries": true,
+    "e_independent_error_tag_corruption_detected": true,
+    "e_next_gate_selected_by_analyzer": true
+  },
+  "status": "PROVED",
+  "blockers": [],
+  "witness": [],
+  "proved": true
+}

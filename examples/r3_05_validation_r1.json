@@ -1,0 +1,33 @@
+{
+  "schema": "R305_EXACT_BASELINE_R1",
+  "status": "PROVED",
+  "proved": true,
+  "selected": [
+    "H_EXACT_BOUNDED_BASELINE_WITH_INDEPENDENT_ORACLES"
+  ],
+  "evidence": {
+    "e_design": true,
+    "e_cube": true,
+    "e_spectral": true,
+    "e_deletion": true,
+    "e_tower_crt": true,
+    "e_direct_tower": true,
+    "e_suffix": true,
+    "e_native": true,
+    "e_invalid": true
+  },
+  "counts": {
+    "cube_vectors": 112,
+    "spectral_characters": 127,
+    "punctured_neighbor_cases": 31,
+    "towers_crt": 540,
+    "direct_towers": 87,
+    "suffix_cases": 90,
+    "native_q4": 648,
+    "invalid_cases": 10
+  },
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "blockers": [],
+  "scope": "standard exact baseline only; specific research definitions not recovered"
+}

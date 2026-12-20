@@ -1,0 +1,218 @@
+{
+  "schema": "PCR2_05C_RECON_EVIDENCE_R1",
+  "date": "2026-12-12",
+  "source_revision": "RECON_REV31_FROM_VERIFIED_REV30",
+  "implementation": "AST-only desugaring to PCR2-05B for; no new native or CFG operations",
+  "cases": [
+    {
+      "case": "empty_sum",
+      "expected": 0,
+      "levels": {
+        "ast": 0,
+        "semantic": 0,
+        "cfg": 0
+      },
+      "native": [
+        {
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "result": 0
+        },
+        {
+          "compiler": "/usr/bin/cc",
+          "result": 0
+        }
+      ]
+    },
+    {
+      "case": "empty_count",
+      "expected": 0,
+      "levels": {
+        "ast": 0,
+        "semantic": 0,
+        "cfg": 0
+      },
+      "native": [
+        {
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "result": 0
+        },
+        {
+          "compiler": "/usr/bin/cc",
+          "result": 0
+        }
+      ]
+    },
+    {
+      "case": "signed_sum",
+      "expected": 10,
+      "levels": {
+        "ast": 10,
+        "semantic": 10,
+        "cfg": 10
+      },
+      "native": [
+        {
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "result": 10
+        },
+        {
+          "compiler": "/usr/bin/cc",
+          "result": 10
+        }
+      ]
+    },
+    {
+      "case": "signed_count",
+      "expected": 3,
+      "levels": {
+        "ast": 3,
+        "semantic": 3,
+        "cfg": 3
+      },
+      "native": [
+        {
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "result": 3
+        },
+        {
+          "compiler": "/usr/bin/cc",
+          "result": 3
+        }
+      ]
+    },
+    {
+      "case": "decl_sum",
+      "expected": 12,
+      "levels": {
+        "ast": 12,
+        "semantic": 12,
+        "cfg": 12
+      },
+      "native": [
+        {
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "result": 12
+        },
+        {
+          "compiler": "/usr/bin/cc",
+          "result": 12
+        }
+      ]
+    },
+    {
+      "case": "assign_sum",
+      "expected": 12,
+      "levels": {
+        "ast": 12,
+        "semantic": 12,
+        "cfg": 12
+      },
+      "native": [
+        {
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "result": 12
+        },
+        {
+          "compiler": "/usr/bin/cc",
+          "result": 12
+        }
+      ]
+    },
+    {
+      "case": "grow_then_count",
+      "expected": 3,
+      "levels": {
+        "ast": 3,
+        "semantic": 3,
+        "cfg": 3
+      },
+      "native": [
+        {
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "result": 3
+        },
+        {
+          "compiler": "/usr/bin/cc",
+          "result": 3
+        }
+      ]
+    },
+    {
+      "case": "repeat_with_both",
+      "expected": 10,
+      "levels": {
+        "ast": 10,
+        "semantic": 10,
+        "cfg": 10
+      },
+      "native": [
+        {
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "result": 10
+        },
+        {
+          "compiler": "/usr/bin/cc",
+          "result": 10
+        }
+      ]
+    },
+    {
+      "case": "nested_sum",
+      "expected": 25,
+      "levels": {
+        "ast": 25,
+        "semantic": 25,
+        "cfg": 25
+      },
+      "native": [
+        {
+          "compiler": "/usr/local/swift/usr/bin/clang",
+          "result": 25
+        },
+        {
+          "compiler": "/usr/bin/cc",
+          "result": 25
+        }
+      ]
+    }
+  ],
+  "negative_cases": [
+    {
+      "case": "wrong_owner",
+      "expected_code": "COLLECTION_ALGORITHM_REQUIRES_VEC",
+      "observed_codes": [
+        "COLLECTION_ALGORITHM_REQUIRES_VEC"
+      ]
+    },
+    {
+      "case": "arity",
+      "expected_code": "METHOD_ARITY",
+      "observed_codes": [
+        "METHOD_ARITY"
+      ]
+    },
+    {
+      "case": "active_mut_slice",
+      "expected_code": "SLICE_BORROW_CONFLICT",
+      "observed_codes": [
+        "SLICE_BORROW_CONFLICT"
+      ]
+    }
+  ],
+  "counts": {
+    "positive_cases": 9,
+    "native_runs": 18,
+    "negative_cases": 3,
+    "mismatches": 0
+  },
+  "limits": [
+    "Named local Vec<Int> only",
+    "Standalone RHS of declaration, assignment or return only",
+    "No early exit while a for-read-borrow is active",
+    "No generic iterators/ownership transfer/Wasm guarantees"
+  ],
+  "clang_cc_versions": {
+    "/usr/local/swift/usr/bin/clang": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)",
+    "/usr/bin/cc": "cc (Debian 14.2.0-19) 14.2.0"
+  }
+}

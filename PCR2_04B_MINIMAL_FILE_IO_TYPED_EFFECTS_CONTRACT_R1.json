@@ -1,0 +1,19 @@
+{
+  "schema": "PCR2_04B_MINIMAL_FILE_IO_TYPED_EFFECTS_CONTRACT_R1",
+  "authority_effect": "NONE",
+  "status": "PROVED",
+  "scope": "Partial PCR2-04 subgate only: one single-owner File resource, explicit filesystem capability, io + throw:FileError effects, typed open/read/write failures, deterministic close/finalize inherited from PCR2-04A, plus a confined real-host file adapter. No source syntax, sockets, directories, seek/streaming, async I/O, path portability contract or Wasm filesystem claim.",
+  "selected_design": "H_EXPLICIT_FILESYSTEM_CAPABILITY_TYPED_FILE_OUTCOME",
+  "laws": [
+    "File is a single-owner resource and inherits PCR2-04A move/finalize rules.",
+    "File I/O requires explicit filesystem capability and io effect.",
+    "Recoverable external failures are typed as FileError under throw:FileError rather than hidden host exceptions.",
+    "Ownership misuse such as use-after-move remains an ownership error, not a FileError.",
+    "open/read/write do not require GC, reference counting, raw-fd ownership, or exception unwinding.",
+    "A confined real-host adapter must agree with the deterministic contract for basic write/read/not-found behavior."
+  ],
+  "typed_file_errors": ["NOT_FOUND", "PERMISSION_DENIED", "INVALID_MODE", "IO_FAILURE"],
+  "proof_status": "PROVED",
+  "next_microcycle": "PCR2-04C source/end-to-end resource I/O integration",
+  "blockers": ["PCR2-04C source/end-to-end resource I/O integration"]
+}

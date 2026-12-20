@@ -1,0 +1,47 @@
+module cube4
+// Fixed Q4 vertices 0..15; -1 invalid distance, 0 invalid Walsh sign.
+fn valid(x:Int)->Bool {
+    if x<0 { return false }
+    return x<16
+}
+export fn distance(x:Int,y:Int)->Int {
+    if valid(x)==false { return 0-1 }
+    if valid(y)==false { return 0-1 }
+    mut a:Int=x
+    mut b:Int=y
+    mut result:Int=0
+    mut bit:Int=8
+    while bit>0 {
+        ax:Bool=a>=bit
+        bx:Bool=b>=bit
+        if ax { a=a-bit }
+        if bx { b=b-bit }
+        if ax!=bx { result=result+1 }
+        if bit==8 { bit=4 } else {
+            if bit==4 { bit=2 } else {
+                if bit==2 { bit=1 } else { bit=0 }
+            }
+        }
+    }
+    return result
+}
+export fn walsh_sign(x:Int,y:Int)->Int {
+    if valid(x)==false { return 0 }
+    if valid(y)==false { return 0 }
+    mut a:Int=x
+    mut b:Int=y
+    mut result:Int=1
+    mut bit:Int=8
+    while bit>0 {
+        ax:Bool=a>=bit
+        bx:Bool=b>=bit
+        if ax { a=a-bit; if bx { result=0-result } }
+        if bx { b=b-bit }
+        if bit==8 { bit=4 } else {
+            if bit==4 { bit=2 } else {
+                if bit==2 { bit=1 } else { bit=0 }
+            }
+        }
+    }
+    return result
+}

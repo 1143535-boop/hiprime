@@ -1,0 +1,16 @@
+{
+  "schema": "REVISION19_TARGETED_REGRESSION_R1",
+  "date": "2026-10-15",
+  "tests_passed": 16,
+  "tests_failed": 0,
+  "tests": [
+    "test_gpc09_optimizer.py",
+    "test_gpc08_wasm_backend.py",
+    "test_gpc07_ffi_abi_layout.py",
+    "test_gpc06_structured_concurrency.py",
+    "test_gpc04_constrained_generics.py",
+    "test_gpc02_loops_lifetimes.py",
+    "test_post_mvp_gpc01.py"
+  ],
+  "note": "Targeted regression only; expensive unchanged historical reference-language suites were not rerun."
+}

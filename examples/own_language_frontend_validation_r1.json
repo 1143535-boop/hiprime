@@ -1,0 +1,493 @@
+{
+  "schema": "OWN_LANGUAGE_FRONTEND_VALIDATION_R1",
+  "contract": "OWN_LANGUAGE_FRONTEND_R1",
+  "authority_effect": "NONE",
+  "claim_scope": "real lexer/parser plus deterministic lowering for the explicitly stated executable frontend subset; not standards-complete generics/modules implementation",
+  "design_selection": {
+    "schema": "OWN_LANGUAGE_FRONTEND_DESIGN_SELECTION_R1",
+    "authority_effect": "NONE",
+    "scope": "bounded syntax ranking under the frozen semantic contract; no global aesthetics/optimality claim",
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "c220_field_mapping": {
+      "evidence_maturity": "compatibility with the frozen semantic contract and verified core",
+      "translational_distance": "extra lowering complexity introduced by the notation (lower is better)",
+      "falsifiability": "deterministic parser/testability of the syntax",
+      "toxicity_uncertainty": "risk that notation hides semantic authority or meaning (lower is better)",
+      "specificity": "syntactic unambiguity and locality",
+      "critical_unknowns": "unresolved parsing/teaching assumptions (lower is better)"
+    },
+    "groups": {
+      "block_structure": {
+        "expected_selected": "H_BRACES_BLOCKS",
+        "selected": "H_BRACES_BLOCKS",
+        "selection_unique": true,
+        "status_by_hypothesis": {
+          "H_BRACES_BLOCKS": "SURVIVES",
+          "H_INDENT_BLOCKS": "DOMINATED",
+          "H_END_BLOCKS": "DOMINATED"
+        },
+        "details": {
+          "H_BRACES_BLOCKS": {
+            "missing_attack_classes": [],
+            "hard_falsifiers": [],
+            "hits": [],
+            "unknown_attacks": [],
+            "blockers": [],
+            "dependency_status": "PROVED"
+          },
+          "H_INDENT_BLOCKS": {
+            "missing_attack_classes": [],
+            "hard_falsifiers": [],
+            "hits": [
+              "replication_failure",
+              "alternative_mechanism"
+            ],
+            "unknown_attacks": [],
+            "blockers": [
+              "PARETO_DOMINATED"
+            ],
+            "dependency_status": "PROVED"
+          },
+          "H_END_BLOCKS": {
+            "missing_attack_classes": [],
+            "hard_falsifiers": [],
+            "hits": [
+              "alternative_mechanism"
+            ],
+            "unknown_attacks": [],
+            "blockers": [
+              "PARETO_DOMINATED"
+            ],
+            "dependency_status": "PROVED"
+          }
+        },
+        "dominance_engine": "PAIRWISE_EXACT",
+        "global_optimum_claim": false
+      },
+      "binding_syntax": {
+        "expected_selected": "H_DEFAULT_BINDING_MUT_MODIFIER",
+        "selected": "H_DEFAULT_BINDING_MUT_MODIFIER",
+        "selection_unique": true,
+        "status_by_hypothesis": {
+          "H_DEFAULT_BINDING_MUT_MODIFIER": "SURVIVES",
+          "H_LET_VAR_PAIR": "DOMINATED",
+          "H_MUTABLE_DEFAULT": "DOMINATED"
+        },
+        "details": {
+          "H_DEFAULT_BINDING_MUT_MODIFIER": {
+            "missing_attack_classes": [],
+            "hard_falsifiers": [],
+            "hits": [],
+            "unknown_attacks": [],
+            "blockers": [],
+            "dependency_status": "PROVED"
+          },
+          "H_LET_VAR_PAIR": {
+            "missing_attack_classes": [],
+            "hard_falsifiers": [],
+            "hits": [
+              "alternative_mechanism"
+            ],
+            "unknown_attacks": [],
+            "blockers": [
+              "PARETO_DOMINATED"
+            ],
+            "dependency_status": "PROVED"
+          },
+          "H_MUTABLE_DEFAULT": {
+            "missing_attack_classes": [],
+            "hard_falsifiers": [],
+            "hits": [
+              "confounding",
+              "toxicity_or_safety"
+            ],
+            "unknown_attacks": [],
+            "blockers": [
+              "PARETO_DOMINATED"
+            ],
+            "dependency_status": "PROVED"
+          }
+        },
+        "dominance_engine": "PAIRWISE_EXACT",
+        "global_optimum_claim": false
+      },
+      "ownership_params": {
+        "expected_selected": "H_MODE_PREFIX_READ_IMPLICIT",
+        "selected": "H_MODE_PREFIX_READ_IMPLICIT",
+        "selection_unique": true,
+        "status_by_hypothesis": {
+          "H_MODE_PREFIX_READ_IMPLICIT": "SURVIVES",
+          "H_MODE_SUFFIX": "DOMINATED",
+          "H_LIFETIME_SURFACE": "DOMINATED"
+        },
+        "details": {
+          "H_MODE_PREFIX_READ_IMPLICIT": {
+            "missing_attack_classes": [],
+            "hard_falsifiers": [],
+            "hits": [],
+            "unknown_attacks": [],
+            "blockers": [],
+            "dependency_status": "PROVED"
+          },
+          "H_MODE_SUFFIX": {
+            "missing_attack_classes": [],
+            "hard_falsifiers": [],
+            "hits": [
+              "translation_failure",
+              "alternative_mechanism"
+            ],
+            "unknown_attacks": [],
+            "blockers": [
+              "PARETO_DOMINATED"
+            ],
+            "dependency_status": "PROVED"
+          },
+          "H_LIFETIME_SURFACE": {
+            "missing_attack_classes": [],
+            "hard_falsifiers": [],
+            "hits": [
+              "manufacturing_or_scaling",
+              "alternative_mechanism"
+            ],
+            "unknown_attacks": [],
+            "blockers": [
+              "PARETO_DOMINATED"
+            ],
+            "dependency_status": "PROVED"
+          }
+        },
+        "dominance_engine": "PAIRWISE_EXACT",
+        "global_optimum_claim": false
+      },
+      "effects_authority_domain": {
+        "expected_selected": "H_KEYWORD_CLAUSES",
+        "selected": "H_KEYWORD_CLAUSES",
+        "selection_unique": true,
+        "status_by_hypothesis": {
+          "H_KEYWORD_CLAUSES": "SURVIVES",
+          "H_ATTRIBUTE_ANNOTATIONS": "DOMINATED",
+          "H_SYMBOL_EFFECT_ROW": "DOMINATED"
+        },
+        "details": {
+          "H_KEYWORD_CLAUSES": {
+            "missing_attack_classes": [],
+            "hard_falsifiers": [],
+            "hits": [],
+            "unknown_attacks": [],
+            "blockers": [],
+            "dependency_status": "PROVED"
+          },
+          "H_ATTRIBUTE_ANNOTATIONS": {
+            "missing_attack_classes": [],
+            "hard_falsifiers": [],
+            "hits": [
+              "confounding",
+              "alternative_mechanism"
+            ],
+            "unknown_attacks": [],
+            "blockers": [
+              "PARETO_DOMINATED"
+            ],
+            "dependency_status": "PROVED"
+          },
+          "H_SYMBOL_EFFECT_ROW": {
+            "missing_attack_classes": [],
+            "hard_falsifiers": [],
+            "hits": [
+              "evidence_quality",
+              "alternative_mechanism"
+            ],
+            "unknown_attacks": [],
+            "blockers": [
+              "PARETO_DOMINATED"
+            ],
+            "dependency_status": "PROVED"
+          }
+        },
+        "dominance_engine": "PAIRWISE_EXACT",
+        "global_optimum_claim": false
+      },
+      "statement_boundary": {
+        "expected_selected": "H_NEWLINE_OPTIONAL_SEMICOLON",
+        "selected": "H_NEWLINE_OPTIONAL_SEMICOLON",
+        "selection_unique": true,
+        "status_by_hypothesis": {
+          "H_NEWLINE_OPTIONAL_SEMICOLON": "SURVIVES",
+          "H_MANDATORY_SEMICOLON": "DOMINATED",
+          "H_WHITESPACE_FREE_INFERENCE": "DOMINATED"
+        },
+        "details": {
+          "H_NEWLINE_OPTIONAL_SEMICOLON": {
+            "missing_attack_classes": [],
+            "hard_falsifiers": [],
+            "hits": [],
+            "unknown_attacks": [],
+            "blockers": [],
+            "dependency_status": "PROVED"
+          },
+          "H_MANDATORY_SEMICOLON": {
+            "missing_attack_classes": [],
+            "hard_falsifiers": [],
+            "hits": [
+              "alternative_mechanism"
+            ],
+            "unknown_attacks": [],
+            "blockers": [
+              "PARETO_DOMINATED"
+            ],
+            "dependency_status": "PROVED"
+          },
+          "H_WHITESPACE_FREE_INFERENCE": {
+            "missing_attack_classes": [],
+            "hard_falsifiers": [],
+            "hits": [
+              "confounding",
+              "replication_failure"
+            ],
+            "unknown_attacks": [],
+            "blockers": [
+              "PARETO_DOMINATED"
+            ],
+            "dependency_status": "PROVED"
+          }
+        },
+        "dominance_engine": "PAIRWISE_EXACT",
+        "global_optimum_claim": false
+      }
+    },
+    "all_groups_uniquely_selected": true,
+    "c220_quality": {
+      "total": 13,
+      "passed": 13,
+      "failed": []
+    },
+    "c220_quality_ok": true
+  },
+  "valid_fixture_count": 4,
+  "invalid_fixture_count": 6,
+  "outside_lowering_fixture_count": 1,
+  "execution_equivalence": {
+    "cases": 8,
+    "mismatches": [],
+    "proved": true
+  },
+  "valid_rows": [
+    {
+      "id": "straight_inferred",
+      "accepted": true,
+      "cfg_accepted": true,
+      "ok": true,
+      "diagnostic_codes": [],
+      "execution": [
+        {
+          "input": {
+            "x": -3
+          },
+          "expected": -5,
+          "semantic": -5,
+          "cfg": -5,
+          "ok": true
+        },
+        {
+          "input": {
+            "x": 0
+          },
+          "expected": 1,
+          "semantic": 1,
+          "cfg": 1,
+          "ok": true
+        },
+        {
+          "input": {
+            "x": 4
+          },
+          "expected": 9,
+          "semantic": 9,
+          "cfg": 9,
+          "ok": true
+        }
+      ],
+      "surface_ok": true,
+      "surface_actual": null
+    },
+    {
+      "id": "branch_mutation",
+      "accepted": true,
+      "cfg_accepted": true,
+      "ok": true,
+      "diagnostic_codes": [],
+      "execution": [
+        {
+          "input": {
+            "c": true,
+            "x": 5
+          },
+          "expected": 15,
+          "semantic": 15,
+          "cfg": 15,
+          "ok": true
+        },
+        {
+          "input": {
+            "c": false,
+            "x": 5
+          },
+          "expected": -5,
+          "semantic": -5,
+          "cfg": -5,
+          "ok": true
+        }
+      ],
+      "surface_ok": true,
+      "surface_actual": null
+    },
+    {
+      "id": "ownership_effect_surface",
+      "accepted": true,
+      "cfg_accepted": true,
+      "ok": true,
+      "diagnostic_codes": [],
+      "execution": [
+        {
+          "input": {
+            "x": 1,
+            "token": 1
+          },
+          "expected": true,
+          "semantic": true,
+          "cfg": true,
+          "ok": true
+        },
+        {
+          "input": {
+            "x": 1,
+            "token": 2
+          },
+          "expected": false,
+          "semantic": false,
+          "cfg": false,
+          "ok": true
+        }
+      ],
+      "surface_ok": true,
+      "surface_actual": {
+        "module": "lab.core",
+        "imports": [
+          "math.base"
+        ],
+        "exported": true,
+        "modes": [
+          "mut",
+          "take"
+        ],
+        "effects": [
+          "async",
+          "throw:GateError"
+        ],
+        "capabilities": [
+          "clock",
+          "gpu.access"
+        ],
+        "domain": "gpu"
+      }
+    },
+    {
+      "id": "newline_optional_semicolon",
+      "accepted": true,
+      "cfg_accepted": true,
+      "ok": true,
+      "diagnostic_codes": [],
+      "execution": [
+        {
+          "input": {
+            "x": 7
+          },
+          "expected": 8,
+          "semantic": 8,
+          "cfg": 8,
+          "ok": true
+        }
+      ],
+      "surface_ok": true,
+      "surface_actual": null
+    }
+  ],
+  "negative_rows": [
+    {
+      "id": "syntax_missing_colon",
+      "expected_code": "PARSE_ERROR",
+      "codes": [
+        "PARSE_ERROR"
+      ],
+      "rejected": true,
+      "ok": true
+    },
+    {
+      "id": "immutable_assignment",
+      "expected_code": "MUTATE_IMMUTABLE",
+      "codes": [
+        "MUTATE_IMMUTABLE"
+      ],
+      "rejected": true,
+      "ok": true
+    },
+    {
+      "id": "type_mismatch",
+      "expected_code": "TYPE_MISMATCH",
+      "codes": [
+        "TYPE_MISMATCH"
+      ],
+      "rejected": true,
+      "ok": true
+    },
+    {
+      "id": "unresolved",
+      "expected_code": "UNRESOLVED_NAME",
+      "codes": [
+        "UNRESOLVED_NAME"
+      ],
+      "rejected": true,
+      "ok": true
+    },
+    {
+      "id": "non_bool_if",
+      "expected_code": "NON_BOOL_BRANCH",
+      "codes": [
+        "NON_BOOL_BRANCH"
+      ],
+      "rejected": true,
+      "ok": true
+    },
+    {
+      "id": "bad_domain",
+      "expected_code": "PARSE_ERROR",
+      "codes": [
+        "PARSE_ERROR"
+      ],
+      "rejected": true,
+      "ok": true
+    }
+  ],
+  "outside_rows": [
+    {
+      "id": "generic_deferred",
+      "parsed": true,
+      "accepted": false,
+      "unsupported": [
+        "generic_function_lowering"
+      ],
+      "ok": true
+    }
+  ],
+  "evidence": {
+    "e_frontend_design_selection": true,
+    "e_real_lexer_parser": true,
+    "e_semantic_lowering": true,
+    "e_surface_contract_preservation": true,
+    "e_proof_boundary_honesty": true
+  },
+  "status": "PROVED",
+  "blockers": [],
+  "witness": [],
+  "proved": true
+}

@@ -1,0 +1,8 @@
+module order
+fn lookup(x:Int)->Int { v:Vec<Int> = Vec(10); return v[x] }
+fn pair(a:Int,b:Int)->Int { return a+b }
+export fn main(index:Int,reverse:Bool)->Int {
+    xs:Vec<Int> = Vec(9223372036854775807,1)
+    if reverse { return pair(xs.sum(),lookup(index)) }
+    else { return pair(lookup(index),xs.sum()) }
+}

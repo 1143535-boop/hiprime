@@ -1,0 +1,1557 @@
+{
+  "schema": "OWNERSHIP_CORE_VALIDATION_R1",
+  "semantic_contract": {
+    "read_does_not_consume": true,
+    "take_invalidates_until_reinit": true,
+    "shared_read_borrows_coexist": true,
+    "mutable_borrow_is_exclusive": true,
+    "take_while_borrowed_rejected": true,
+    "mutation_permission_checked": true,
+    "reinit_restores_moved_mutable_binding": true,
+    "non_escapable_borrow_escape_rejected": true,
+    "flow_sensitive_branches": false,
+    "field_partial_moves": false,
+    "closure_capture_lifetimes": false,
+    "standards_complete_swift_rust_cpp_ownership": false
+  },
+  "event_fixture_count": 12,
+  "semantic_ok": true,
+  "bounded_independent_oracle": {
+    "checked": 9362,
+    "mismatches": [],
+    "proved": true
+  },
+  "swift_comparable_reference_fixtures": [
+    {
+      "id": "swift_var_mut_ok",
+      "expected_accept": true,
+      "reference": {
+        "language": "swift",
+        "available": true,
+        "accepted": true,
+        "command": [
+          "/usr/local/swift/usr/bin/swiftc",
+          "-typecheck",
+          "/tmp/compiler_lab_ref_bt6ureri/swift_var_mut_ok.swift"
+        ],
+        "stdout": "",
+        "stderr": "/tmp/compiler_lab_ref_bt6ureri/swift_var_mut_ok.swift:1:18: warning: variable 'x' was written to, but never read\n1 | func test(){ var x = 1; x = 2 }\n  |                  `- warning: variable 'x' was written to, but never read\n2 | \n",
+        "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+      },
+      "differential_ok": true
+    },
+    {
+      "id": "swift_let_mut_bad",
+      "expected_accept": false,
+      "reference": {
+        "language": "swift",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/usr/local/swift/usr/bin/swiftc",
+          "-typecheck",
+          "/tmp/compiler_lab_ref_x98b9jp2/swift_let_mut_bad.swift"
+        ],
+        "stdout": "",
+        "stderr": "/tmp/compiler_lab_ref_x98b9jp2/swift_let_mut_bad.swift:1:25: error: cannot assign to value: 'x' is a 'let' constant\n1 | func test(){ let x = 1; x = 2 }\n  |              |          `- error: cannot assign to value: 'x' is a 'let' constant\n  |              `- note: change 'let' to 'var' to make it mutable\n2 | \n",
+        "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+      },
+      "differential_ok": true
+    },
+    {
+      "id": "swift_inout_var_ok",
+      "expected_accept": true,
+      "reference": {
+        "language": "swift",
+        "available": true,
+        "accepted": true,
+        "command": [
+          "/usr/local/swift/usr/bin/swiftc",
+          "-typecheck",
+          "/tmp/compiler_lab_ref_bkwp05or/swift_inout_var_ok.swift"
+        ],
+        "stdout": "",
+        "stderr": "",
+        "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+      },
+      "differential_ok": true
+    },
+    {
+      "id": "swift_inout_let_bad",
+      "expected_accept": false,
+      "reference": {
+        "language": "swift",
+        "available": true,
+        "accepted": false,
+        "command": [
+          "/usr/local/swift/usr/bin/swiftc",
+          "-typecheck",
+          "/tmp/compiler_lab_ref_7zht2xpl/swift_inout_let_bad.swift"
+        ],
+        "stdout": "",
+        "stderr": "/tmp/compiler_lab_ref_7zht2xpl/swift_inout_let_bad.swift:2:28: error: cannot pass immutable value as inout argument: 'x' is a 'let' constant\n1 | func bump(_ x: inout Int){ x += 1 }\n2 | func test(){ let x=1; bump(&x) }\n  |              |             `- error: cannot pass immutable value as inout argument: 'x' is a 'let' constant\n  |              `- note: change 'let' to 'var' to make it mutable\n3 | \n",
+        "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+      },
+      "differential_ok": true
+    }
+  ],
+  "swift_reference_available": 4,
+  "swift_comparable_reference_ok": true,
+  "swift_adapter_smoke": {
+    "accepted": true,
+    "has_read_mut_take_modes": true,
+    "report": {
+      "schema": "OWNERSHIP_CORE_SUBSET_R1",
+      "source_name": "swift_adapter_smoke",
+      "accepted": true,
+      "diagnostics": [],
+      "steps": [
+        {
+          "event_index": 0,
+          "event": {
+            "op": "declare",
+            "name": "a",
+            "mutable": true,
+            "source": "swift_decl"
+          },
+          "accepted": true,
+          "symbol_states": {
+            "a": {
+              "mutable": true,
+              "state": "AVAILABLE",
+              "shared_borrows": [],
+              "mutable_borrow": null,
+              "generation": 0
+            }
+          },
+          "new_diagnostics": []
+        },
+        {
+          "event_index": 1,
+          "event": {
+            "op": "borrow_read",
+            "name": "a",
+            "borrow": "call0_arg0",
+            "source": "swift_borrowing_param"
+          },
+          "accepted": true,
+          "symbol_states": {
+            "a": {
+              "mutable": true,
+              "state": "AVAILABLE",
+              "shared_borrows": [
+                "call0_arg0"
+              ],
+              "mutable_borrow": null,
+              "generation": 0
+            }
+          },
+          "new_diagnostics": []
+        },
+        {
+          "event_index": 2,
+          "event": {
+            "op": "end_borrow",
+            "borrow": "call0_arg0",
+            "source": "call_end"
+          },
+          "accepted": true,
+          "symbol_states": {
+            "a": {
+              "mutable": true,
+              "state": "AVAILABLE",
+              "shared_borrows": [],
+              "mutable_borrow": null,
+              "generation": 0
+            }
+          },
+          "new_diagnostics": []
+        },
+        {
+          "event_index": 3,
+          "event": {
+            "op": "borrow_mut",
+            "name": "a",
+            "borrow": "call1_arg0",
+            "source": "swift_inout"
+          },
+          "accepted": true,
+          "symbol_states": {
+            "a": {
+              "mutable": true,
+              "state": "AVAILABLE",
+              "shared_borrows": [],
+              "mutable_borrow": "call1_arg0",
+              "generation": 0
+            }
+          },
+          "new_diagnostics": []
+        },
+        {
+          "event_index": 4,
+          "event": {
+            "op": "end_borrow",
+            "borrow": "call1_arg0",
+            "source": "call_end"
+          },
+          "accepted": true,
+          "symbol_states": {
+            "a": {
+              "mutable": true,
+              "state": "AVAILABLE",
+              "shared_borrows": [],
+              "mutable_borrow": null,
+              "generation": 0
+            }
+          },
+          "new_diagnostics": []
+        },
+        {
+          "event_index": 5,
+          "event": {
+            "op": "take",
+            "name": "a",
+            "source": "swift_consuming_param"
+          },
+          "accepted": true,
+          "symbol_states": {
+            "a": {
+              "mutable": true,
+              "state": "MOVED",
+              "shared_borrows": [],
+              "mutable_borrow": null,
+              "generation": 0
+            }
+          },
+          "new_diagnostics": []
+        }
+      ],
+      "final_symbols": {
+        "a": {
+          "mutable": true,
+          "state": "MOVED",
+          "shared_borrows": [],
+          "mutable_borrow": null,
+          "generation": 0
+        }
+      },
+      "unsupported": [],
+      "authority_effect": "NONE"
+    }
+  },
+  "external_take_equivalence_claimed": false,
+  "external_take_note": "Canonical take semantics are proved against an independent bounded transition oracle; local swiftc is used only for comparable mutability/inout permission fixtures, not as proof of take/use-after-consume equivalence.",
+  "proved": true,
+  "rows": [
+    {
+      "fixture": {
+        "id": "read_ok",
+        "events": [
+          {
+            "op": "declare",
+            "name": "x"
+          },
+          {
+            "op": "read",
+            "name": "x"
+          }
+        ],
+        "expect_accept": true,
+        "expect_code": null
+      },
+      "semantic_ok": true,
+      "report": {
+        "schema": "OWNERSHIP_CORE_SUBSET_R1",
+        "source_name": "read_ok",
+        "accepted": true,
+        "diagnostics": [],
+        "steps": [
+          {
+            "event_index": 0,
+            "event": {
+              "op": "declare",
+              "name": "x"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": false,
+                "state": "AVAILABLE",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 1,
+            "event": {
+              "op": "read",
+              "name": "x"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": false,
+                "state": "AVAILABLE",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          }
+        ],
+        "final_symbols": {
+          "x": {
+            "mutable": false,
+            "state": "AVAILABLE",
+            "shared_borrows": [],
+            "mutable_borrow": null,
+            "generation": 0
+          }
+        },
+        "unsupported": [],
+        "authority_effect": "NONE"
+      }
+    },
+    {
+      "fixture": {
+        "id": "take_last_use_ok",
+        "events": [
+          {
+            "op": "declare",
+            "name": "x"
+          },
+          {
+            "op": "take",
+            "name": "x"
+          }
+        ],
+        "expect_accept": true,
+        "expect_code": null
+      },
+      "semantic_ok": true,
+      "report": {
+        "schema": "OWNERSHIP_CORE_SUBSET_R1",
+        "source_name": "take_last_use_ok",
+        "accepted": true,
+        "diagnostics": [],
+        "steps": [
+          {
+            "event_index": 0,
+            "event": {
+              "op": "declare",
+              "name": "x"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": false,
+                "state": "AVAILABLE",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 1,
+            "event": {
+              "op": "take",
+              "name": "x"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": false,
+                "state": "MOVED",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          }
+        ],
+        "final_symbols": {
+          "x": {
+            "mutable": false,
+            "state": "MOVED",
+            "shared_borrows": [],
+            "mutable_borrow": null,
+            "generation": 0
+          }
+        },
+        "unsupported": [],
+        "authority_effect": "NONE"
+      }
+    },
+    {
+      "fixture": {
+        "id": "use_after_take",
+        "events": [
+          {
+            "op": "declare",
+            "name": "x"
+          },
+          {
+            "op": "take",
+            "name": "x"
+          },
+          {
+            "op": "read",
+            "name": "x"
+          }
+        ],
+        "expect_accept": false,
+        "expect_code": "USE_AFTER_MOVE"
+      },
+      "semantic_ok": true,
+      "report": {
+        "schema": "OWNERSHIP_CORE_SUBSET_R1",
+        "source_name": "use_after_take",
+        "accepted": false,
+        "diagnostics": [
+          {
+            "code": "USE_AFTER_MOVE",
+            "severity": "error",
+            "message": "read of moved value x",
+            "event_index": 2,
+            "symbol": "x",
+            "detail": {
+              "operation": "read"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "event_index": 0,
+            "event": {
+              "op": "declare",
+              "name": "x"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": false,
+                "state": "AVAILABLE",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 1,
+            "event": {
+              "op": "take",
+              "name": "x"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": false,
+                "state": "MOVED",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 2,
+            "event": {
+              "op": "read",
+              "name": "x"
+            },
+            "accepted": false,
+            "symbol_states": {
+              "x": {
+                "mutable": false,
+                "state": "MOVED",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": [
+              "USE_AFTER_MOVE"
+            ]
+          }
+        ],
+        "final_symbols": {
+          "x": {
+            "mutable": false,
+            "state": "MOVED",
+            "shared_borrows": [],
+            "mutable_borrow": null,
+            "generation": 0
+          }
+        },
+        "unsupported": [],
+        "authority_effect": "NONE"
+      }
+    },
+    {
+      "fixture": {
+        "id": "double_take",
+        "events": [
+          {
+            "op": "declare",
+            "name": "x"
+          },
+          {
+            "op": "take",
+            "name": "x"
+          },
+          {
+            "op": "take",
+            "name": "x"
+          }
+        ],
+        "expect_accept": false,
+        "expect_code": "USE_AFTER_MOVE"
+      },
+      "semantic_ok": true,
+      "report": {
+        "schema": "OWNERSHIP_CORE_SUBSET_R1",
+        "source_name": "double_take",
+        "accepted": false,
+        "diagnostics": [
+          {
+            "code": "USE_AFTER_MOVE",
+            "severity": "error",
+            "message": "take of moved value x",
+            "event_index": 2,
+            "symbol": "x",
+            "detail": {
+              "operation": "take"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "event_index": 0,
+            "event": {
+              "op": "declare",
+              "name": "x"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": false,
+                "state": "AVAILABLE",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 1,
+            "event": {
+              "op": "take",
+              "name": "x"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": false,
+                "state": "MOVED",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 2,
+            "event": {
+              "op": "take",
+              "name": "x"
+            },
+            "accepted": false,
+            "symbol_states": {
+              "x": {
+                "mutable": false,
+                "state": "MOVED",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": [
+              "USE_AFTER_MOVE"
+            ]
+          }
+        ],
+        "final_symbols": {
+          "x": {
+            "mutable": false,
+            "state": "MOVED",
+            "shared_borrows": [],
+            "mutable_borrow": null,
+            "generation": 0
+          }
+        },
+        "unsupported": [],
+        "authority_effect": "NONE"
+      }
+    },
+    {
+      "fixture": {
+        "id": "many_read_borrows",
+        "events": [
+          {
+            "op": "declare",
+            "name": "x"
+          },
+          {
+            "op": "borrow_read",
+            "name": "x",
+            "borrow": "r1"
+          },
+          {
+            "op": "borrow_read",
+            "name": "x",
+            "borrow": "r2"
+          },
+          {
+            "op": "end_borrow",
+            "borrow": "r2"
+          },
+          {
+            "op": "end_borrow",
+            "borrow": "r1"
+          }
+        ],
+        "expect_accept": true,
+        "expect_code": null
+      },
+      "semantic_ok": true,
+      "report": {
+        "schema": "OWNERSHIP_CORE_SUBSET_R1",
+        "source_name": "many_read_borrows",
+        "accepted": true,
+        "diagnostics": [],
+        "steps": [
+          {
+            "event_index": 0,
+            "event": {
+              "op": "declare",
+              "name": "x"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": false,
+                "state": "AVAILABLE",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 1,
+            "event": {
+              "op": "borrow_read",
+              "name": "x",
+              "borrow": "r1"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": false,
+                "state": "AVAILABLE",
+                "shared_borrows": [
+                  "r1"
+                ],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 2,
+            "event": {
+              "op": "borrow_read",
+              "name": "x",
+              "borrow": "r2"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": false,
+                "state": "AVAILABLE",
+                "shared_borrows": [
+                  "r1",
+                  "r2"
+                ],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 3,
+            "event": {
+              "op": "end_borrow",
+              "borrow": "r2"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": false,
+                "state": "AVAILABLE",
+                "shared_borrows": [
+                  "r1"
+                ],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 4,
+            "event": {
+              "op": "end_borrow",
+              "borrow": "r1"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": false,
+                "state": "AVAILABLE",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          }
+        ],
+        "final_symbols": {
+          "x": {
+            "mutable": false,
+            "state": "AVAILABLE",
+            "shared_borrows": [],
+            "mutable_borrow": null,
+            "generation": 0
+          }
+        },
+        "unsupported": [],
+        "authority_effect": "NONE"
+      }
+    },
+    {
+      "fixture": {
+        "id": "mut_conflicts_read",
+        "events": [
+          {
+            "op": "declare",
+            "name": "x",
+            "mutable": true
+          },
+          {
+            "op": "borrow_read",
+            "name": "x",
+            "borrow": "r"
+          },
+          {
+            "op": "borrow_mut",
+            "name": "x",
+            "borrow": "m"
+          }
+        ],
+        "expect_accept": false,
+        "expect_code": "MUT_BORROW_CONFLICT"
+      },
+      "semantic_ok": true,
+      "report": {
+        "schema": "OWNERSHIP_CORE_SUBSET_R1",
+        "source_name": "mut_conflicts_read",
+        "accepted": false,
+        "diagnostics": [
+          {
+            "code": "MUT_BORROW_CONFLICT",
+            "severity": "error",
+            "message": "exclusive mutable borrow of x conflicts with active borrow(s)",
+            "event_index": 2,
+            "symbol": "x",
+            "detail": {
+              "mutable_borrow": null,
+              "shared_borrows": [
+                "r"
+              ]
+            }
+          }
+        ],
+        "steps": [
+          {
+            "event_index": 0,
+            "event": {
+              "op": "declare",
+              "name": "x",
+              "mutable": true
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": true,
+                "state": "AVAILABLE",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 1,
+            "event": {
+              "op": "borrow_read",
+              "name": "x",
+              "borrow": "r"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": true,
+                "state": "AVAILABLE",
+                "shared_borrows": [
+                  "r"
+                ],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 2,
+            "event": {
+              "op": "borrow_mut",
+              "name": "x",
+              "borrow": "m"
+            },
+            "accepted": false,
+            "symbol_states": {
+              "x": {
+                "mutable": true,
+                "state": "AVAILABLE",
+                "shared_borrows": [
+                  "r"
+                ],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": [
+              "MUT_BORROW_CONFLICT"
+            ]
+          }
+        ],
+        "final_symbols": {
+          "x": {
+            "mutable": true,
+            "state": "AVAILABLE",
+            "shared_borrows": [
+              "r"
+            ],
+            "mutable_borrow": null,
+            "generation": 0
+          }
+        },
+        "unsupported": [],
+        "authority_effect": "NONE"
+      }
+    },
+    {
+      "fixture": {
+        "id": "read_conflicts_mut",
+        "events": [
+          {
+            "op": "declare",
+            "name": "x",
+            "mutable": true
+          },
+          {
+            "op": "borrow_mut",
+            "name": "x",
+            "borrow": "m"
+          },
+          {
+            "op": "read",
+            "name": "x"
+          }
+        ],
+        "expect_accept": false,
+        "expect_code": "READ_DURING_MUT_BORROW"
+      },
+      "semantic_ok": true,
+      "report": {
+        "schema": "OWNERSHIP_CORE_SUBSET_R1",
+        "source_name": "read_conflicts_mut",
+        "accepted": false,
+        "diagnostics": [
+          {
+            "code": "READ_DURING_MUT_BORROW",
+            "severity": "error",
+            "message": "cannot read x while mutable borrow m is active",
+            "event_index": 2,
+            "symbol": "x",
+            "detail": {
+              "active_borrow": "m"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "event_index": 0,
+            "event": {
+              "op": "declare",
+              "name": "x",
+              "mutable": true
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": true,
+                "state": "AVAILABLE",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 1,
+            "event": {
+              "op": "borrow_mut",
+              "name": "x",
+              "borrow": "m"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": true,
+                "state": "AVAILABLE",
+                "shared_borrows": [],
+                "mutable_borrow": "m",
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 2,
+            "event": {
+              "op": "read",
+              "name": "x"
+            },
+            "accepted": false,
+            "symbol_states": {
+              "x": {
+                "mutable": true,
+                "state": "AVAILABLE",
+                "shared_borrows": [],
+                "mutable_borrow": "m",
+                "generation": 0
+              }
+            },
+            "new_diagnostics": [
+              "READ_DURING_MUT_BORROW"
+            ]
+          }
+        ],
+        "final_symbols": {
+          "x": {
+            "mutable": true,
+            "state": "AVAILABLE",
+            "shared_borrows": [],
+            "mutable_borrow": "m",
+            "generation": 0
+          }
+        },
+        "unsupported": [],
+        "authority_effect": "NONE"
+      }
+    },
+    {
+      "fixture": {
+        "id": "take_conflicts_borrow",
+        "events": [
+          {
+            "op": "declare",
+            "name": "x"
+          },
+          {
+            "op": "borrow_read",
+            "name": "x",
+            "borrow": "r"
+          },
+          {
+            "op": "take",
+            "name": "x"
+          }
+        ],
+        "expect_accept": false,
+        "expect_code": "TAKE_WHILE_BORROWED"
+      },
+      "semantic_ok": true,
+      "report": {
+        "schema": "OWNERSHIP_CORE_SUBSET_R1",
+        "source_name": "take_conflicts_borrow",
+        "accepted": false,
+        "diagnostics": [
+          {
+            "code": "TAKE_WHILE_BORROWED",
+            "severity": "error",
+            "message": "cannot take x while borrow(s) are active",
+            "event_index": 2,
+            "symbol": "x",
+            "detail": {
+              "mutable_borrow": null,
+              "shared_borrows": [
+                "r"
+              ]
+            }
+          }
+        ],
+        "steps": [
+          {
+            "event_index": 0,
+            "event": {
+              "op": "declare",
+              "name": "x"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": false,
+                "state": "AVAILABLE",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 1,
+            "event": {
+              "op": "borrow_read",
+              "name": "x",
+              "borrow": "r"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": false,
+                "state": "AVAILABLE",
+                "shared_borrows": [
+                  "r"
+                ],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 2,
+            "event": {
+              "op": "take",
+              "name": "x"
+            },
+            "accepted": false,
+            "symbol_states": {
+              "x": {
+                "mutable": false,
+                "state": "AVAILABLE",
+                "shared_borrows": [
+                  "r"
+                ],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": [
+              "TAKE_WHILE_BORROWED"
+            ]
+          }
+        ],
+        "final_symbols": {
+          "x": {
+            "mutable": false,
+            "state": "AVAILABLE",
+            "shared_borrows": [
+              "r"
+            ],
+            "mutable_borrow": null,
+            "generation": 0
+          }
+        },
+        "unsupported": [],
+        "authority_effect": "NONE"
+      }
+    },
+    {
+      "fixture": {
+        "id": "mutate_immutable",
+        "events": [
+          {
+            "op": "declare",
+            "name": "x"
+          },
+          {
+            "op": "mutate",
+            "name": "x"
+          }
+        ],
+        "expect_accept": false,
+        "expect_code": "MUTATE_IMMUTABLE"
+      },
+      "semantic_ok": true,
+      "report": {
+        "schema": "OWNERSHIP_CORE_SUBSET_R1",
+        "source_name": "mutate_immutable",
+        "accepted": false,
+        "diagnostics": [
+          {
+            "code": "MUTATE_IMMUTABLE",
+            "severity": "error",
+            "message": "cannot mutate immutable value x",
+            "event_index": 1,
+            "symbol": "x",
+            "detail": {}
+          }
+        ],
+        "steps": [
+          {
+            "event_index": 0,
+            "event": {
+              "op": "declare",
+              "name": "x"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": false,
+                "state": "AVAILABLE",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 1,
+            "event": {
+              "op": "mutate",
+              "name": "x"
+            },
+            "accepted": false,
+            "symbol_states": {
+              "x": {
+                "mutable": false,
+                "state": "AVAILABLE",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": [
+              "MUTATE_IMMUTABLE"
+            ]
+          }
+        ],
+        "final_symbols": {
+          "x": {
+            "mutable": false,
+            "state": "AVAILABLE",
+            "shared_borrows": [],
+            "mutable_borrow": null,
+            "generation": 0
+          }
+        },
+        "unsupported": [],
+        "authority_effect": "NONE"
+      }
+    },
+    {
+      "fixture": {
+        "id": "mutate_via_exclusive",
+        "events": [
+          {
+            "op": "declare",
+            "name": "x",
+            "mutable": true
+          },
+          {
+            "op": "borrow_mut",
+            "name": "x",
+            "borrow": "m"
+          },
+          {
+            "op": "mutate",
+            "name": "x",
+            "via": "m"
+          },
+          {
+            "op": "end_borrow",
+            "borrow": "m"
+          }
+        ],
+        "expect_accept": true,
+        "expect_code": null
+      },
+      "semantic_ok": true,
+      "report": {
+        "schema": "OWNERSHIP_CORE_SUBSET_R1",
+        "source_name": "mutate_via_exclusive",
+        "accepted": true,
+        "diagnostics": [],
+        "steps": [
+          {
+            "event_index": 0,
+            "event": {
+              "op": "declare",
+              "name": "x",
+              "mutable": true
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": true,
+                "state": "AVAILABLE",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 1,
+            "event": {
+              "op": "borrow_mut",
+              "name": "x",
+              "borrow": "m"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": true,
+                "state": "AVAILABLE",
+                "shared_borrows": [],
+                "mutable_borrow": "m",
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 2,
+            "event": {
+              "op": "mutate",
+              "name": "x",
+              "via": "m"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": true,
+                "state": "AVAILABLE",
+                "shared_borrows": [],
+                "mutable_borrow": "m",
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 3,
+            "event": {
+              "op": "end_borrow",
+              "borrow": "m"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": true,
+                "state": "AVAILABLE",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          }
+        ],
+        "final_symbols": {
+          "x": {
+            "mutable": true,
+            "state": "AVAILABLE",
+            "shared_borrows": [],
+            "mutable_borrow": null,
+            "generation": 0
+          }
+        },
+        "unsupported": [],
+        "authority_effect": "NONE"
+      }
+    },
+    {
+      "fixture": {
+        "id": "reinit_after_move",
+        "events": [
+          {
+            "op": "declare",
+            "name": "x",
+            "mutable": true
+          },
+          {
+            "op": "take",
+            "name": "x"
+          },
+          {
+            "op": "reinit",
+            "name": "x"
+          },
+          {
+            "op": "read",
+            "name": "x"
+          }
+        ],
+        "expect_accept": true,
+        "expect_code": null
+      },
+      "semantic_ok": true,
+      "report": {
+        "schema": "OWNERSHIP_CORE_SUBSET_R1",
+        "source_name": "reinit_after_move",
+        "accepted": true,
+        "diagnostics": [],
+        "steps": [
+          {
+            "event_index": 0,
+            "event": {
+              "op": "declare",
+              "name": "x",
+              "mutable": true
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": true,
+                "state": "AVAILABLE",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 1,
+            "event": {
+              "op": "take",
+              "name": "x"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": true,
+                "state": "MOVED",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 2,
+            "event": {
+              "op": "reinit",
+              "name": "x"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": true,
+                "state": "AVAILABLE",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 1
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 3,
+            "event": {
+              "op": "read",
+              "name": "x"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": true,
+                "state": "AVAILABLE",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 1
+              }
+            },
+            "new_diagnostics": []
+          }
+        ],
+        "final_symbols": {
+          "x": {
+            "mutable": true,
+            "state": "AVAILABLE",
+            "shared_borrows": [],
+            "mutable_borrow": null,
+            "generation": 1
+          }
+        },
+        "unsupported": [],
+        "authority_effect": "NONE"
+      }
+    },
+    {
+      "fixture": {
+        "id": "borrow_escape_rejected",
+        "events": [
+          {
+            "op": "declare",
+            "name": "x"
+          },
+          {
+            "op": "borrow_read",
+            "name": "x",
+            "borrow": "r"
+          },
+          {
+            "op": "escape_borrow",
+            "borrow": "r"
+          }
+        ],
+        "expect_accept": false,
+        "expect_code": "BORROW_ESCAPES_OWNER"
+      },
+      "semantic_ok": true,
+      "report": {
+        "schema": "OWNERSHIP_CORE_SUBSET_R1",
+        "source_name": "borrow_escape_rejected",
+        "accepted": false,
+        "diagnostics": [
+          {
+            "code": "BORROW_ESCAPES_OWNER",
+            "severity": "error",
+            "message": "borrow r of x cannot escape its owner lifetime",
+            "event_index": 2,
+            "symbol": "x",
+            "detail": {
+              "borrow_id": "r",
+              "mode": "read"
+            }
+          }
+        ],
+        "steps": [
+          {
+            "event_index": 0,
+            "event": {
+              "op": "declare",
+              "name": "x"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": false,
+                "state": "AVAILABLE",
+                "shared_borrows": [],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 1,
+            "event": {
+              "op": "borrow_read",
+              "name": "x",
+              "borrow": "r"
+            },
+            "accepted": true,
+            "symbol_states": {
+              "x": {
+                "mutable": false,
+                "state": "AVAILABLE",
+                "shared_borrows": [
+                  "r"
+                ],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": []
+          },
+          {
+            "event_index": 2,
+            "event": {
+              "op": "escape_borrow",
+              "borrow": "r"
+            },
+            "accepted": false,
+            "symbol_states": {
+              "x": {
+                "mutable": false,
+                "state": "AVAILABLE",
+                "shared_borrows": [
+                  "r"
+                ],
+                "mutable_borrow": null,
+                "generation": 0
+              }
+            },
+            "new_diagnostics": [
+              "BORROW_ESCAPES_OWNER"
+            ]
+          }
+        ],
+        "final_symbols": {
+          "x": {
+            "mutable": false,
+            "state": "AVAILABLE",
+            "shared_borrows": [
+              "r"
+            ],
+            "mutable_borrow": null,
+            "generation": 0
+          }
+        },
+        "unsupported": [],
+        "authority_effect": "NONE"
+      }
+    }
+  ],
+  "authority_effect": "NONE"
+}

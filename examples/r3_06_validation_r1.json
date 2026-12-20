@@ -1,0 +1,57 @@
+{
+  "schema": "R306_SYMBOLIC_CLASS_CERTIFICATE_R1",
+  "status": "PROVED",
+  "proved": true,
+  "selected": [
+    "H_EXACT_SYMBOLIC_HOST"
+  ],
+  "evidence": {
+    "e_design": true,
+    "e_source_integrity": true,
+    "e_original_replay": true,
+    "e_exact_graph_and_multisets": true,
+    "e_all_commutations": true,
+    "e_matrix": true,
+    "e_adjoint": true,
+    "e_negative": true,
+    "e_adapter_and_boundary": true
+  },
+  "counts": {
+    "matrix_pairs": 4352,
+    "adjoints": 80,
+    "invalid_inputs": 7
+  },
+  "certificate": {
+    "vertices": 54,
+    "edges": 216,
+    "qubits": 594,
+    "gauss_generators": 108,
+    "classes": {
+      "same": 432,
+      "cross": 864,
+      "higgs_bond": 216,
+      "electric": 432,
+      "plaquette": 1296,
+      "two_edge": 6048
+    },
+    "pairwise_term_gauss_checks": 1003104,
+    "scope": "enumerated abstract Pauli classes; not full JW Hamiltonian or physical QPU"
+  },
+  "source_zip_sha256": "6be07bfc24be6e96611a16648049e22a10aebe226a677df496132d443afad43c",
+  "source_files": [
+    "cc281f3c99df443573e7a42d3e364efb084da00adbb2003975f59cbd9b73cd68  README.md",
+    "39aa44cf909aff1cf71abdb6398af27c21d1e3c10e7f2f274da4b450e35dff6d  code/HINKULOV_BCC_594_GAUSS_CLASS_REPLAY_v1.json",
+    "3b1406391327b053da5ec5e725e79f9e9b63411e5869660d158446c0eda103f6  code/HINKULOV_BCC_594_GAUSS_CLASS_REPLAY_v1.py",
+    "abea4936586ce8c43cc6f05116c890f5676ca8ca17b4d01dc9c4547307b3615a  preprint/HINKULOV_UNIFIED_PHYSICS_v1.19.md",
+    "48377d8d8eec52a171b2ade1f88f9f79f183a88e6b07594524f84287c471ec7c  preprint/HINKULOV_UNIFIED_PHYSICS_v1.19.pdf"
+  ],
+  "source_limitations": [
+    "Not a replay of original machine-generated Hamiltonian list",
+    "Matter endpoint X and Gauss charge Z are a chosen abstract encoding; original JW mapping not recovered",
+    "Plaquette class uses all simple four-cycles, not an independently sourced physical face list",
+    "No verification of original 50000 random commutator products or complete 594-qubit source certificate"
+  ],
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "blockers": []
+}

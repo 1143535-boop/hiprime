@@ -1,0 +1,141 @@
+{
+  "language": "Swift",
+  "source_name": "demo.swift",
+  "functions": [
+    {
+      "name": "greeting",
+      "params": [
+        {
+          "name": "user",
+          "type_text": "User",
+          "mode": "read"
+        }
+      ],
+      "return_type": "String",
+      "effects": [],
+      "generic": false,
+      "async_": false,
+      "unsafe": false,
+      "span": {
+        "line": 6,
+        "column": 1,
+        "end_line": 6,
+        "end_column": 9
+      }
+    },
+    {
+      "name": "birthday",
+      "params": [
+        {
+          "name": "user",
+          "type_text": "inout User",
+          "mode": "mut"
+        }
+      ],
+      "return_type": null,
+      "effects": [],
+      "generic": false,
+      "async_": false,
+      "unsafe": false,
+      "span": {
+        "line": 10,
+        "column": 1,
+        "end_line": 10,
+        "end_column": 9
+      }
+    },
+    {
+      "name": "load",
+      "params": [
+        {
+          "name": "url",
+          "type_text": "URL",
+          "mode": "read"
+        }
+      ],
+      "return_type": "Data",
+      "effects": [
+        "async",
+        "throws"
+      ],
+      "generic": false,
+      "async_": true,
+      "unsafe": false,
+      "span": {
+        "line": 14,
+        "column": 1,
+        "end_line": 14,
+        "end_column": 5
+      }
+    }
+  ],
+  "variables": [
+    {
+      "name": "name",
+      "mutable": false,
+      "type_text": "String",
+      "ownership": "value",
+      "span": {
+        "line": 2,
+        "column": 1,
+        "end_line": 2,
+        "end_column": 5
+      }
+    },
+    {
+      "name": "age",
+      "mutable": true,
+      "type_text": "Int",
+      "ownership": "value",
+      "span": {
+        "line": 3,
+        "column": 1,
+        "end_line": 3,
+        "end_column": 4
+      }
+    }
+  ],
+  "types": [
+    {
+      "name": "User",
+      "kind": "struct",
+      "generic": false,
+      "span": {
+        "line": 1,
+        "column": 1,
+        "end_line": 1,
+        "end_column": 5
+      }
+    }
+  ],
+  "capabilities": {
+    "static_types": true,
+    "explicit_mutability": true,
+    "ownership_surface": true,
+    "nullability_surface": false,
+    "generics_surface": true,
+    "async_surface": true,
+    "concurrency_surface": true,
+    "unsafe_surface": false
+  },
+  "metrics": {
+    "tokens": 60,
+    "identifiers": 33,
+    "operators": 3,
+    "functions": 3,
+    "variables": 2,
+    "types": 1,
+    "max_delimiter_nesting": 2,
+    "unsafe_mentions": 0,
+    "concurrency_mentions": 2,
+    "ownership_mentions": 1
+  },
+  "diagnostics": [
+    {
+      "code": "R0_LIMIT",
+      "severity": "info",
+      "message": "R0 builds a structural/semantic surface IR; it is not yet a standards-complete language parser or type checker",
+      "span": null
+    }
+  ]
+}

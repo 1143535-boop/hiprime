@@ -1,0 +1,101 @@
+{
+  "schema": "LANGUAGE_SEMANTIC_CONTRACT_R1",
+  "status": "FROZEN_R1",
+  "surface_syntax": "UNFROZEN",
+  "purpose": "Freeze the human-facing semantic laws before choosing final syntax. This is a specification gate, not a claim that every law is already fully implemented by the source frontend.",
+  "architectural_law": "Simple surface, strict semantic core, replaceable backends.",
+  "values_types": {
+    "typing": "static with local inference",
+    "binding_default": "immutable",
+    "data_model": "value-first algebraic data: product + sum; identity/reference types are explicit",
+    "absence": "Option<T>",
+    "implicit_null": false,
+    "conversion_policy": "no implicit semantic narrowing; literals may be context-fitted when exact and unambiguous",
+    "public_boundary_types": "explicit canonical type/effect contract"
+  },
+  "ownership": {
+    "parameter_modes": ["read", "mut", "take"],
+    "default_mode": "read",
+    "mutation": "explicit exclusive permission",
+    "transfer": "explicit consuming intent",
+    "safe_code_hidden_shared_mutation": false,
+    "lifetime_surface": "inferred by default; exposed only when inference cannot prove a safe relation"
+  },
+  "effects": {
+    "default": "pure",
+    "effect_examples": ["async", "io", "throw:E", "nondeterministic"],
+    "capabilities_are_effects": false,
+    "capabilities": "explicit authority tokens/requirements; never silently acquired",
+    "exported_function_contract": "effects are part of the callable semantic contract"
+  },
+  "errors": {
+    "recoverable_model": "typed throw:E effect",
+    "payload": "ordinary typed value",
+    "handling": "handler eliminates the handled error effect",
+    "unchecked_recoverable_exceptions": false,
+    "trap": "separate unrecoverable invariant failure; not a recoverable error channel"
+  },
+  "concurrency": {
+    "default": "structured",
+    "async_meaning": "suspension effect, not an implicit thread",
+    "task_lifetime": "child tasks remain within an explicit structured lifetime unless an explicit future detach capability is introduced",
+    "shared_mutable_state": "requires an isolated owner/region and explicit mutation authority",
+    "safe_data_race": false
+  },
+  "execution_domains": {
+    "domains": ["cpu", "gpu", "quantum"],
+    "cross_domain_transfer": "explicit",
+    "capability_transfer": "explicit",
+    "backend_binding": "replaceable lowering contract; domain semantics are not hard-coded to one vendor/runtime"
+  },
+  "generics": {
+    "model": "parametric constraints",
+    "semantic_checking": "generic body is valid against declared constraints rather than arbitrary code injection",
+    "specialization": "optimization only; specialization may not change observable semantics",
+    "template_code_injection": false
+  },
+  "modules": {
+    "imports": "explicit",
+    "exports": "explicit",
+    "visibility_default": "private",
+    "implicit_global_namespace": false,
+    "effectful_initialization": "must be represented by an explicit callable startup boundary; no hidden cross-module initialization-order dependency"
+  },
+  "selected_design_candidates": {
+    "values_types": "H_STATIC_VALUE_ADT",
+    "ownership": "H_READ_MUT_TAKE",
+    "effects_authority": "H_EFFECT_CAPABILITY_SPLIT",
+    "errors": "H_TYPED_THROW_EFFECT",
+    "concurrency": "H_STRUCTURED_ISOLATED",
+    "execution_domains": "H_EXPLICIT_DOMAIN_TRANSFER",
+    "generics": "H_PARAMETRIC_CONSTRAINTS",
+    "modules": "H_EXPLICIT_MODULE_BOUNDARY"
+  },
+  "laws": [
+    {"id":"LSC-001","category":"values","statement":"Bindings are immutable unless mutation permission is explicitly requested.","analyzer_invariant":"mutation of immutable binding is rejected"},
+    {"id":"LSC-002","category":"types","statement":"Safe code has static semantic types with local inference; unsupported ambiguity cannot silently become Any/dynamic.","analyzer_invariant":"unresolved type constraints block acceptance"},
+    {"id":"LSC-003","category":"types","statement":"Absence is represented by Option<T>; null is not an inhabitant of arbitrary T.","analyzer_invariant":"nullable state must be represented in the type"},
+    {"id":"LSC-004","category":"types","statement":"User data is value-first; identity/aliasing semantics require an explicit reference/resource type.","analyzer_invariant":"plain value types do not silently gain shared identity"},
+    {"id":"LSC-005","category":"ownership","statement":"read is the default non-consuming access mode.","analyzer_invariant":"read preserves AVAILABLE ownership state"},
+    {"id":"LSC-006","category":"ownership","statement":"mut grants exclusive mutation permission and cannot overlap incompatible borrows.","analyzer_invariant":"exclusive mutable access conflicts with active shared or mutable borrow"},
+    {"id":"LSC-007","category":"ownership","statement":"take is an explicit consuming transfer; use after take is rejected until legal reinitialization.","analyzer_invariant":"take transitions AVAILABLE to MOVED"},
+    {"id":"LSC-008","category":"effects","statement":"Functions are pure by default; observable effects propagate through callable contracts.","analyzer_invariant":"undeclared propagated effect rejects the caller"},
+    {"id":"LSC-009","category":"capabilities","statement":"Authority is represented separately from effects and cannot be acquired or propagated implicitly.","analyzer_invariant":"missing required capability rejects operation/call"},
+    {"id":"LSC-010","category":"errors","statement":"Recoverable failure is a typed throw:E effect carrying an ordinary typed error value.","analyzer_invariant":"unhandled typed error propagates; handled error is eliminated"},
+    {"id":"LSC-011","category":"concurrency","statement":"async denotes possible suspension, not implicit parallel execution or thread creation.","analyzer_invariant":"async call requires explicit suspension boundary"},
+    {"id":"LSC-012","category":"concurrency","statement":"Concurrency is structured by default and safe shared mutation requires isolation plus mutation authority.","analyzer_invariant":"safe code has no untracked shared mutable access"},
+    {"id":"LSC-013","category":"domains","statement":"Execution domain is explicit semantic metadata with cpu as the default domain.","analyzer_invariant":"cross-domain call requires an explicit target transfer"},
+    {"id":"LSC-014","category":"domains","statement":"Capabilities crossing a domain boundary must be transferred explicitly.","analyzer_invariant":"cross-domain authority without transfer is rejected"},
+    {"id":"LSC-015","category":"generics","statement":"Generics are parametric and typechecked against explicit constraints; generic specialization is semantics-preserving optimization.","analyzer_invariant":"generic implementation may assume only declared constraints"},
+    {"id":"LSC-016","category":"modules","statement":"Imports and exports are explicit, visibility is private by default, and modules do not share an implicit global namespace.","analyzer_invariant":"cross-module symbol access requires explicit import/export relation"},
+    {"id":"LSC-017","category":"modules","statement":"Effectful module startup is explicit and cannot depend on hidden global initialization order.","analyzer_invariant":"effectful initialization appears as a callable effect boundary"},
+    {"id":"LSC-018","category":"backends","statement":"CPU, GPU, NPU, WebAssembly and quantum implementations are replaceable lowerings; backend choice must not redefine source semantics.","analyzer_invariant":"backend equivalence is validated separately from semantic correctness"}
+  ],
+  "non_claims": [
+    "No final surface syntax is selected in R1.",
+    "Generics/module laws are frozen as semantic requirements but are not yet fully implemented by the current own-language frontend because that frontend does not exist yet.",
+    "GPU/NPU/quantum executable equivalence is not proved.",
+    "This contract is not a proof of a globally optimal programming language.",
+    "The current finite analyzer proofs do not imply standards-complete Swift/Rust/C++ equivalence."
+  ]
+}

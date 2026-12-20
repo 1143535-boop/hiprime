@@ -1,0 +1,23 @@
+{
+  "schema": "PCR2_04A_DETERMINISTIC_RESOURCE_FINALIZATION_CONTRACT_R1",
+  "authority_effect": "NONE",
+  "status": "PROVED",
+  "scope": "Partial PCR2-04 subgate only: generic single-owner resources have ownership-attached infallible lexical finalizers, reverse-order finalization on normal/return/throw scope exits, and move transfers exactly one finalizer obligation. No file/socket API, OS I/O, async I/O, user-defined failing destructors or source syntax in this subgate.",
+  "selected_design": "H_OWNERSHIP_ATTACHED_LEXICAL_FINALIZER",
+  "laws": [
+    "Every owned resource has exactly one live owner responsible for finalization.",
+    "Lexical scope exit on normal, return, or throw executes live resource finalizers in reverse ownership/acquisition order.",
+    "move transfers the single finalizer obligation to the new owner; the stale handle is invalid.",
+    "A finalized handle cannot be used or finalized again.",
+    "The PCR2-04A finalizer is infallible and deterministic; failing user destructors are outside this subgate.",
+    "No GC or reference-counting runtime is required for the proved finalization law."
+  ],
+  "bounded_transition_cases": 120,
+  "transition_mismatches": 0,
+  "proof_status": "PROVED",
+  "next_microcycle": "PCR2-04B minimal File I/O + typed errors/effects",
+  "blockers": [
+    "PCR2-04B minimal file I/O + typed errors/effects",
+    "PCR2-04C source/end-to-end resource I/O integration"
+  ]
+}

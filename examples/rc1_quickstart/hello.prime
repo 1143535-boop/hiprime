@@ -1,0 +1,5 @@
+module hello
+export fn main()->Int {
+    values:Vec<Int> = Vec(2, 4, 6)
+    return values.sum()
+}

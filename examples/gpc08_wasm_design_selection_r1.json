@@ -1,0 +1,65 @@
+{
+  "schema": "GPC08_WASM_DESIGN_SELECTION_R1",
+  "authority_effect": "NONE",
+  "scope": "bounded portable-backend selection under simplicity/understandability/speed/universality; R1 proves a freestanding scalar CPU subset, not WASI/browser APIs or a complete Wasm language runtime",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "selected": "H_CFG_LLVM_WASM_FREESTANDING",
+  "expected": "H_CFG_LLVM_WASM_FREESTANDING",
+  "selection_unique": true,
+  "status_by_hypothesis": {
+    "H_CFG_LLVM_WASM_FREESTANDING": "SURVIVES",
+    "H_C11_RECOMPILE_TO_WASM": "DOMINATED",
+    "H_WASI_RUNTIME_DEFAULT": "DOMINATED",
+    "H_JS_TRANSLATION_BACKEND": "DOMINATED"
+  },
+  "details": {
+    "H_CFG_LLVM_WASM_FREESTANDING": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [],
+      "unknown_attacks": [],
+      "blockers": [],
+      "dependency_status": "PROVED"
+    },
+    "H_C11_RECOMPILE_TO_WASM": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "confounding"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    },
+    "H_WASI_RUNTIME_DEFAULT": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "translation_failure",
+        "alternative_mechanism"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    },
+    "H_JS_TRANSLATION_BACKEND": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "confounding",
+        "translation_failure"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    }
+  },
+  "global_optimum_claim": false,
+  "c220_quality_ok": true
+}

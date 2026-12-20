@@ -1,0 +1,67 @@
+{
+  "schema": "GPC09_OPTIMIZER_DESIGN_SELECTION_R1",
+  "authority_effect": "NONE",
+  "scope": "bounded optimizer design selection; R1 prefers small independently verifiable SSA transforms and deterministic work metrics over trusting opaque backend optimization or claiming wall-clock speed universally",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "selected": "H_VERIFIED_LOCAL_SSA_SIMPLIFIER",
+  "expected": "H_VERIFIED_LOCAL_SSA_SIMPLIFIER",
+  "selection_unique": true,
+  "status_by_hypothesis": {
+    "H_VERIFIED_LOCAL_SSA_SIMPLIFIER": "SURVIVES",
+    "H_TRUST_BACKEND_O2_ONLY": "DOMINATED",
+    "H_GLOBAL_INLINING_CSE": "DOMINATED",
+    "H_PROFILE_GUIDED_JIT": "DOMINATED"
+  },
+  "details": {
+    "H_VERIFIED_LOCAL_SSA_SIMPLIFIER": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [],
+      "unknown_attacks": [],
+      "blockers": [],
+      "dependency_status": "PROVED"
+    },
+    "H_TRUST_BACKEND_O2_ONLY": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "confounding",
+        "evidence_quality"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    },
+    "H_GLOBAL_INLINING_CSE": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "replication_failure",
+        "alternative_mechanism"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    },
+    "H_PROFILE_GUIDED_JIT": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "manufacturing_or_scaling",
+        "evidence_quality",
+        "replication_failure"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    }
+  },
+  "global_optimum_claim": false,
+  "c220_quality_ok": true
+}

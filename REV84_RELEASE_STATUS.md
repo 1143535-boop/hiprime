@@ -1,0 +1,9 @@
+# REV84 — bounded owned Vec results
+
+Base: exact PRIME_REV83_CANON_LOCAL.zip. Implementation in `compiler_lab/own_language_program.py`, `cfg_ssa.py` and `pcr2_05c_collection_algorithms.py`.
+
+- Concrete synchronous CPU functions with read-only scalar and read/mut/take Vec<Int> parameters may return owned Vec<Int>. Constructors, owned named locals or take parameters and direct calls are supported. Borrowed parameters and named owners with live slice/iterator borrows cannot be returned. Direct initializers and post-take reinitialization may receive owned results; copying and general live-vector replacement remain forbidden. A call such as `v=forward(v)` can restore ownership if the call takes v.
+- C11 call result slots are cleared via existing bind/reinit move operations and freed when reused or on normal function exit; the returned owner is excluded from callee cleanup. All other owned slots remain subject to the existing cleanup rule. Python evaluators reuse existing object semantics. This is not a proof of matching allocator events or arbitrary resource lifetimes.
+- Collection algorithm desugaring now recognizes inferred Vec results of eligible local/imported functions. Existing resolver, type and ownership checks remain authoritative.
+- 157 targeted/smoke regression tests passed (23 new); accepted new fixtures compare AST, Semantic IR, CFG and native C11 (up to two compilers), including optimized execution. `batch_factory.prime` normal/optimized CLI: 6/6 runs, counts 0, 12, 1000. ASan/UBSan pass for this application in both configurations. No previous test files modified.
+- Remaining: arbitrary nested affine/effectful arguments, live replacement, general aggregate/other collection/resource ownership, Wasm, scalar-only public object ABI, full exact regression, author acceptance, licensing, production signing and public publication. This is a local audit candidate, not an unrestricted language or release proof.

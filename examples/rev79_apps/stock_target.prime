@@ -1,0 +1,11 @@
+module stock_target
+fn total<T: Value>(x:T)->T { return x }
+export fn main(target:Int)->Int {
+  mut xs:Vec<Int> = Vec(1)
+  mut orders:Int = 0
+  while total(xs.sum()) < target {
+    xs.push(2)
+    orders = orders + 1
+  }
+  return total(xs.sum())*10+orders
+}

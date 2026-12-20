@@ -1,0 +1,54 @@
+{
+  "schema": "PCR2_04C_FILE_SOURCE_NATIVE_E2E_CONTRACT_R1",
+  "authority_effect": "NONE",
+  "status": "PROVED",
+  "scope": "PCR2-04C finite source/native integration: File.openRead/openWrite, readAll/writeAll, Outcome<...,FileError>, explicit filesystem+io+throw:FileError authority, function-local single-owner File, automatic lexical fclose on all proven exits, bounded Bytes<=64 and host C11 stdio. No directories, seek, streaming, sockets, async I/O, File transfer across functions, Wasm filesystem or cross-platform path semantics.",
+  "selected_design": "H_TYPED_FILE_BUILTINS_LEXICAL_FINALIZER",
+  "surface": [
+    "File.openRead(path: Text) -> Outcome<File, FileError>",
+    "File.openWrite(path: Text) -> Outcome<File, FileError>",
+    "file.readAll() -> Outcome<Bytes, FileError>",
+    "file.writeAll(bytes: Bytes) -> Outcome<Int, FileError>"
+  ],
+  "authority_law": {
+    "required_capability": "filesystem",
+    "required_effects": [
+      "io",
+      "throw:FileError"
+    ],
+    "missing_authority_is_static_error": true
+  },
+  "ownership_law": [
+    "File is function-local and single-owner on this finite subgate.",
+    "Direct File copy/reassignment and File function signatures are rejected on this subgate.",
+    "Lexical File finalization is automatic and exactly once on all proved exits.",
+    "Generated native cleanup uses explicit fclose; user source has no mandatory manual close operation."
+  ],
+  "typed_error_law": [
+    "Open/read/write external failures remain FileError outcomes.",
+    "Missing file follows typed notFound path rather than ownership error or host exception.",
+    "Ownership misuse remains an ownership/static error, not FileError."
+  ],
+  "proof": {
+    "source_scenarios": 5,
+    "native_runs": 10,
+    "toolchains": [
+      "/usr/local/swift/usr/bin/clang",
+      "/usr/bin/cc"
+    ],
+    "mismatches": 0,
+    "negative_cases": 8,
+    "corruption_detected": true,
+    "c217_combined_status": "PROVED"
+  },
+  "combined_gate": "PCR2-04 resource finalizers + I/O = PROVED",
+  "not_claimed": [
+    "directories, seek/streaming or sockets",
+    "async I/O",
+    "File ownership transfer across function boundaries",
+    "Wasm filesystem host contract",
+    "cross-platform path semantics",
+    "unbounded Bytes/Text file payloads"
+  ],
+  "next_microcycle": "PCR2-05A iterator semantic law + manual next() before adding for syntax"
+}

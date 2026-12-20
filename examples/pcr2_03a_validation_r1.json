@@ -1,0 +1,184 @@
+{
+  "authority_effect": "NONE",
+  "blockers": [],
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "contract": "PCR2-03A_BYTES_UTF8_TEXT_INDEXING_R1",
+  "evidence": {
+    "e_design_selected": true,
+    "e_raw_bytes_are_unvalidated_octets": true,
+    "e_scalar_access_is_checked_and_explicit": true,
+    "e_text_byte_scalar_lengths_are_distinct": true,
+    "e_utf8_validation_matches_independent_decoder": true,
+    "e_validated_text_roundtrips_exact_utf8": true
+  },
+  "invalid_rows": [
+    {
+      "hex": "80",
+      "ok": true
+    },
+    {
+      "hex": "c080",
+      "ok": true
+    },
+    {
+      "hex": "c1bf",
+      "ok": true
+    },
+    {
+      "hex": "e08080",
+      "ok": true
+    },
+    {
+      "hex": "eda080",
+      "ok": true
+    },
+    {
+      "hex": "f0808080",
+      "ok": true
+    },
+    {
+      "hex": "f4908080",
+      "ok": true
+    },
+    {
+      "hex": "f5808080",
+      "ok": true
+    },
+    {
+      "hex": "c2",
+      "ok": true
+    },
+    {
+      "hex": "e282",
+      "ok": true
+    },
+    {
+      "hex": "f09f99",
+      "ok": true
+    },
+    {
+      "hex": "e228a1",
+      "ok": true
+    }
+  ],
+  "next_selected": "H_PCR203B_SOURCE_E2E",
+  "next_selection_unique": true,
+  "next_status_by_hypothesis": {
+    "H_PCR203B_SOURCE_E2E": "SURVIVES",
+    "H_PCR203_FORMATTING_LIBRARY": "DOMINATED",
+    "H_PCR203_GRAPHEME_ALGORITHMS": "DOMINATED",
+    "H_PCR203_NORMALIZATION": "DOMINATED"
+  },
+  "proved": true,
+  "schema": "PCR203A_VALIDATION_R1",
+  "scope": "Partial PCR2-03 subgate only: immutable raw Bytes and validated UTF-8 Text value laws, explicit byteLen/scalarLen distinction, checked Bytes.byteAt and Text.scalarAt using Unicode scalar values. No source-language syntax, grapheme clusters, normalization, mutation, concatenation, formatting or I/O in this subgate.",
+  "selected": "H_BYTES_INDEX_TEXT_EXPLICIT_SCALAR_AT",
+  "selection_unique": true,
+  "status": "PROVED",
+  "status_by_hypothesis": {
+    "H_BYTES_INDEX_TEXT_EXPLICIT_SCALAR_AT": "SURVIVES",
+    "H_TEXT_BYTE_INDEX_OPERATOR": "DOMINATED",
+    "H_TEXT_GRAPHEME_INDEX_OPERATOR": "DOMINATED",
+    "H_TEXT_SCALAR_INDEX_OPERATOR": "DOMINATED"
+  },
+  "valid_rows": [
+    {
+      "byte_len": 0,
+      "ok": true,
+      "scalar_len": 0,
+      "scalars": [],
+      "text": ""
+    },
+    {
+      "byte_len": 5,
+      "ok": true,
+      "scalar_len": 5,
+      "scalars": [
+        65,
+        83,
+        67,
+        73,
+        73
+      ],
+      "text": "ASCII"
+    },
+    {
+      "byte_len": 12,
+      "ok": true,
+      "scalar_len": 6,
+      "scalars": [
+        1055,
+        1088,
+        1080,
+        1074,
+        1077,
+        1090
+      ],
+      "text": "Привет"
+    },
+    {
+      "byte_len": 10,
+      "ok": true,
+      "scalar_len": 6,
+      "scalars": [
+        90,
+        97,
+        380,
+        243,
+        322,
+        263
+      ],
+      "text": "Zażółć"
+    },
+    {
+      "byte_len": 3,
+      "ok": true,
+      "scalar_len": 1,
+      "scalars": [
+        29483
+      ],
+      "text": "猫"
+    },
+    {
+      "byte_len": 4,
+      "ok": true,
+      "scalar_len": 1,
+      "scalars": [
+        128578
+      ],
+      "text": "🙂"
+    },
+    {
+      "byte_len": 9,
+      "ok": true,
+      "scalar_len": 4,
+      "scalars": [
+        97,
+        128578,
+        29483,
+        90
+      ],
+      "text": "a🙂猫Z"
+    },
+    {
+      "byte_len": 3,
+      "ok": true,
+      "scalar_len": 2,
+      "scalars": [
+        101,
+        769
+      ],
+      "text": "é"
+    },
+    {
+      "byte_len": 4,
+      "ok": true,
+      "scalar_len": 1,
+      "scalars": [
+        119070
+      ],
+      "text": "𝄞"
+    }
+  ]
+}

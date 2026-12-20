@@ -1,0 +1,65 @@
+{
+  "authority_effect": "NONE",
+  "blockers": [],
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "contract": "PCR2-04B_MINIMAL_FILE_IO_TYPED_EFFECTS_R1",
+  "effect_report": {
+    "accepted": true,
+    "authority_effect": "NONE",
+    "contract": "EFFECT_CAPABILITY_SUBSET_R1",
+    "diagnostics": [],
+    "functions": [
+      {
+        "declared_capabilities": [
+          "filesystem"
+        ],
+        "declared_effects": [
+          "io",
+          "throw:FileError"
+        ],
+        "domain": "cpu",
+        "inferred_effects": [
+          "io",
+          "throw:FileError"
+        ],
+        "name": "load"
+      }
+    ],
+    "propagation_rounds": 1,
+    "source_name": "pcr2_04b"
+  },
+  "evidence": {
+    "e_design_selected": true,
+    "e_explicit_filesystem_capability_and_io_typed_error_effect": true,
+    "e_external_failures_are_typed": true,
+    "e_file_lifetime_uses_pcr204a_ownership_finalizer_law": true,
+    "e_no_gc_refcount_or_exception_unwinding_required": true,
+    "e_read_write_success": true,
+    "e_real_host_file_adapter_agrees": true
+  },
+  "next_microcycle": "PCR2-04C source/end-to-end resource I/O integration",
+  "os_reference_ok": true,
+  "ownership_ok": true,
+  "proved": true,
+  "schema": "PCR204B_VALIDATION_R1",
+  "scope": "Partial PCR2-04 subgate only: one single-owner File resource, explicit filesystem capability, io + throw:FileError effects, typed open/read/write failures, deterministic close/finalize inherited from PCR2-04A, plus a confined real-host file adapter. No source syntax, sockets, directories, seek/streaming, async I/O, path portability contract or Wasm filesystem claim.",
+  "selected": "H_EXPLICIT_FILESYSTEM_CAPABILITY_TYPED_FILE_OUTCOME",
+  "selection_unique": true,
+  "static_negative": {
+    "missing_error_effect": true,
+    "missing_filesystem": true,
+    "missing_io": true
+  },
+  "status": "PROVED",
+  "status_by_hypothesis": {
+    "H_EXPLICIT_FILESYSTEM_CAPABILITY_TYPED_FILE_OUTCOME": "SURVIVES",
+    "H_GC_MANAGED_FILE_OBJECT": "DOMINATED",
+    "H_GLOBAL_FILE_IO_EXCEPTIONS": "DOMINATED",
+    "H_RAW_FD_INTEGER_API": "DOMINATED"
+  },
+  "typed_error_cases": {
+    "invalid_mode": true,
+    "not_found": true
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "GPC03_ALGEBRAIC_DATA_OPTION_MATCH_CONTRACT_R1",
+  "status": "FROZEN_PROVED_SUBSET",
+  "authority_effect": "NONE",
+  "goal": "Provide one compact safe data-modeling mechanism for closed alternatives, absence, and exhaustive branching without null or sentinel values.",
+  "surface": {
+    "user_type": "type Name { variant; payload(Type) }",
+    "constructors": "Type.variant(...) and Option.some(...)/Option.none()",
+    "match": "match value { variant(binding) => { ... } empty => { ... } }",
+    "option": "Option<T> is a predeclared closed sum family using the same tagged-sum representation and match rules as user algebraic types"
+  },
+  "semantic_laws": [
+    "A closed algebraic type has a finite ordered set of named variants.",
+    "Each GPC-03 R1 variant has zero or one payload.",
+    "There is no null value in the GPC-03 data model.",
+    "Option<T> has exactly two variants: none and some(T).",
+    "Constructors are explicit and typed; payload arity and type are checked before CFG lowering.",
+    "match is exhaustive: every variant must appear exactly once in R1.",
+    "Payload binding is local to its match arm and cannot escape the arm lexical scope.",
+    "Outer mutable values updated by different match arms join through ordinary SSA phi values.",
+    "Tagged-sum representation is preserved through CFG and portable C11 lowering.",
+    "A match does not imply hidden allocation, exception handling, reference counting, or dynamic dispatch."
+  ],
+  "proved_runtime_subset": {
+    "payloads": ["Int", "Bool"],
+    "option_instantiations": ["Option<Int>", "Option<Bool>"],
+    "user_generic_data": false,
+    "recursive_data": false,
+    "wildcard_patterns": false,
+    "or_patterns": false,
+    "entry_process_abi_adt": false,
+    "backend": "host CPU portable C11"
+  },
+  "representation": {
+    "model": "tagged union by value",
+    "tag": "deterministic integer variant tag in source declaration order; Option.none=0, Option.some=1",
+    "payload": "C11 union field when present",
+    "allocation": "none required by the R1 representation"
+  },
+  "proof": {
+    "validation": "examples/gpc03_validation_r1.json",
+    "design_selection": "examples/gpc03_data_design_selection_r1.json",
+    "next_selection": "examples/post_gpc03_selection_r1.json",
+    "claim": "r_gpc03_algebraic_data_option_match"
+  }
+}

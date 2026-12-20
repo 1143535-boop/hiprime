@@ -1,0 +1,52 @@
+{
+  "builds": 2,
+  "runs": [
+    {
+      "app": "stock",
+      "args": [
+        "-5"
+      ],
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:4\n",
+      "stderr": ""
+    },
+    {
+      "app": "stock",
+      "args": [
+        "0"
+      ],
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:4\n",
+      "stderr": ""
+    },
+    {
+      "app": "stock",
+      "args": [
+        "7"
+      ],
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:204\n",
+      "stderr": ""
+    },
+    {
+      "app": "order",
+      "args": [
+        "2",
+        "0"
+      ],
+      "returncode": -6,
+      "stdout": "",
+      "stderr": "INDEX_ERROR\n"
+    },
+    {
+      "app": "order",
+      "args": [
+        "2",
+        "1"
+      ],
+      "returncode": -6,
+      "stdout": "",
+      "stderr": "INT64_OVERFLOW\n"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+module multi_batch
+fn make(x:Int)->Vec<Int> { return Vec(x,2) }
+fn consume(take v:Vec<Int>)->Int { return v.sum() }
+fn merge(take a:Vec<Int>,offset:Int,take b:Vec<Int>)->Int {
+    return a.sum()+offset+b.sum()
+}
+export fn main(count:Int)->Int {
+    mut total:Int = 0
+    mut i:Int = 0
+    while i<count {
+        total=total+1
+        value:=merge(make(i),consume(Vec(3)),make(i+1))
+        total=total+value
+        i=i+1
+    }
+    return total
+}

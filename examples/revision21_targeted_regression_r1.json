@@ -1,0 +1,22 @@
+{
+  "schema": "REV21_TARGETED_REGRESSION_R1",
+  "tests": 35,
+  "passed": 35,
+  "failed": 0,
+  "scope": [
+    "own_language_frontend",
+    "own_language_e2e",
+    "cfg_ssa",
+    "GPC-01",
+    "GPC-02",
+    "GPC-03",
+    "GPC-04",
+    "GPC-05",
+    "GPC-06",
+    "GPC-07",
+    "GPC-08",
+    "GPC-09",
+    "PCR2-01"
+  ],
+  "note": "Old external Swift/C++/Go/TypeScript reference suites were not rerun; unchanged evidence is guarded by revision21_unchanged_evidence_hashes.json."
+}

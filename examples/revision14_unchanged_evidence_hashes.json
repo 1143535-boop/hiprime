@@ -1,0 +1,107 @@
+{
+  "schema": "REV14_UNCHANGED_EVIDENCE_HASH_CHECK",
+  "baseline_revision": 13,
+  "all_unchanged": true,
+  "files": {
+    "compiler_lab/vendor/c217_dependency_reasoner.py": {
+      "old": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+      "current": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+      "unchanged": true
+    },
+    "compiler_lab/probes.py": {
+      "old": "c49bef51efdbdf6a6bc91fac4a0fead0fddb1dcc7b121802bb0940d348eb5db2",
+      "current": "c49bef51efdbdf6a6bc91fac4a0fead0fddb1dcc7b121802bb0940d348eb5db2",
+      "unchanged": true
+    },
+    "compiler_lab/reference.py": {
+      "old": "6ccb97a87085950c937c657d2fdc03c8a3ef08aaf625b69dbb240f798d17f7d8",
+      "current": "6ccb97a87085950c937c657d2fdc03c8a3ef08aaf625b69dbb240f798d17f7d8",
+      "unchanged": true
+    },
+    "compiler_lab/scope.py": {
+      "old": "2bb90fa0f4a6a2d1a98560e82a525270adba285866d9e91775933f1926d8c6a3",
+      "current": "2bb90fa0f4a6a2d1a98560e82a525270adba285866d9e91775933f1926d8c6a3",
+      "unchanged": true
+    },
+    "compiler_lab/scope_validation.py": {
+      "old": "53d8440c53ed44e27409fc59b91365532d76163c4f3bf145e73129a3114cb55d",
+      "current": "53d8440c53ed44e27409fc59b91365532d76163c4f3bf145e73129a3114cb55d",
+      "unchanged": true
+    },
+    "compiler_lab/typecheck.py": {
+      "old": "a8793e7d844e5f9ade94e9b5a0caef08e515f210ba48b0182adedac50179638d",
+      "current": "a8793e7d844e5f9ade94e9b5a0caef08e515f210ba48b0182adedac50179638d",
+      "unchanged": true
+    },
+    "compiler_lab/type_validation.py": {
+      "old": "257445aff30f91ecb6989a77963dad941532defb05f59bb7a44438de0c382461",
+      "current": "257445aff30f91ecb6989a77963dad941532defb05f59bb7a44438de0c382461",
+      "unchanged": true
+    },
+    "compiler_lab/ownership.py": {
+      "old": "8586fd2cd9b7e502c2836801a39456d57e6a2124dd63abdfe1df0ef41968a182",
+      "current": "8586fd2cd9b7e502c2836801a39456d57e6a2124dd63abdfe1df0ef41968a182",
+      "unchanged": true
+    },
+    "compiler_lab/ownership_adapter.py": {
+      "old": "3917950505b0ee7b1755da0e3c5e891e28ed797eeaa411998f7b6b6962b0eaa5",
+      "current": "3917950505b0ee7b1755da0e3c5e891e28ed797eeaa411998f7b6b6962b0eaa5",
+      "unchanged": true
+    },
+    "compiler_lab/ownership_validation.py": {
+      "old": "d66c25392cffd53cd5d282fb03454d023d85944923b9b767e893f5a33350aadd",
+      "current": "d66c25392cffd53cd5d282fb03454d023d85944923b9b767e893f5a33350aadd",
+      "unchanged": true
+    },
+    "compiler_lab/effect.py": {
+      "old": "18c45053277bd0514d04338570384ccb929c740826c3a8b22c6aa472b476c99d",
+      "current": "18c45053277bd0514d04338570384ccb929c740826c3a8b22c6aa472b476c99d",
+      "unchanged": true
+    },
+    "compiler_lab/effect_adapter.py": {
+      "old": "ca08d0cb0eb2fca6bd20e93feac59c040fadf8646b3066a54df88a4ba7fc9824",
+      "current": "ca08d0cb0eb2fca6bd20e93feac59c040fadf8646b3066a54df88a4ba7fc9824",
+      "unchanged": true
+    },
+    "compiler_lab/effect_validation.py": {
+      "old": "41eca410a079e62656ea0cc251645f4c527ef3c93699a26669fc7bbc7e4bdbd9",
+      "current": "41eca410a079e62656ea0cc251645f4c527ef3c93699a26669fc7bbc7e4bdbd9",
+      "unchanged": true
+    },
+    "compiler_lab/cfg_ssa.py": {
+      "old": "b1e7d2437478cf24ccb3ee064023f65ddea9edd654ea218c22eec4aa62c67cda",
+      "current": "b1e7d2437478cf24ccb3ee064023f65ddea9edd654ea218c22eec4aa62c67cda",
+      "unchanged": true
+    },
+    "compiler_lab/cfg_validation.py": {
+      "old": "4581acc1289b4c38bc24ce79f5e20e7f25a52bc896525a47ec8ea6e750dca4f1",
+      "current": "4581acc1289b4c38bc24ce79f5e20e7f25a52bc896525a47ec8ea6e750dca4f1",
+      "unchanged": true
+    },
+    "compiler_lab/backend.py": {
+      "old": "64da8dc313bcad759d4791b3b0afacf966755505d50e6fa92189bbf733e44e55",
+      "current": "64da8dc313bcad759d4791b3b0afacf966755505d50e6fa92189bbf733e44e55",
+      "unchanged": true
+    },
+    "compiler_lab/backend_validation.py": {
+      "old": "c13eb6eb4999024ecb8b8b2961177d6a1501f8127318dd86c695f32cf4bd1d3e",
+      "current": "c13eb6eb4999024ecb8b8b2961177d6a1501f8127318dd86c695f32cf4bd1d3e",
+      "unchanged": true
+    },
+    "compiler_lab/language_semantics.py": {
+      "old": "6978621c3d1683f6e89e10994707a3e5369761d82b8f4e6679646b41ffbc9796",
+      "current": "6978621c3d1683f6e89e10994707a3e5369761d82b8f4e6679646b41ffbc9796",
+      "unchanged": true
+    },
+    "compiler_lab/own_language_e2e.py": {
+      "old": "f56b6762528fd9f9e338de09ee2ab5f9c0e47eb52a71ae15df102d4715e625d1",
+      "current": "f56b6762528fd9f9e338de09ee2ab5f9c0e47eb52a71ae15df102d4715e625d1",
+      "unchanged": true
+    },
+    "compiler_lab/own_language_e2e_validation.py": {
+      "old": "33250f6b00ba7699461b0cf1cbae80b1ff7447d72e208965bd9e4797fc356b4a",
+      "current": "33250f6b00ba7699461b0cf1cbae80b1ff7447d72e208965bd9e4797fc356b4a",
+      "unchanged": true
+    }
+  }
+}

@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="1.285" timestamp="2026-12-20T14:52:49.975284+00:00" hostname="f6f1e1c96281"><testcase classname="tests.test_pcr2_08a_compatibility_recovered" name="test_pcr2_08a_bounded_compatibility" time="1.197" /></testsuite></testsuites>

@@ -1,0 +1,68 @@
+{
+  "schema": "GPC10_HETERO_DESIGN_SELECTION_R1",
+  "authority_effect": "NONE",
+  "scope": "bounded heterogeneous-runtime contract selection; proves one explicit domain/capability/ownership/effect envelope and deterministic reference adapters, not physical GPU/QPU equivalence, acceleration or vendor runtime support",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "selected": "H_UNIFIED_EXPLICIT_DOMAIN_CONTRACT",
+  "expected": "H_UNIFIED_EXPLICIT_DOMAIN_CONTRACT",
+  "selection_unique": true,
+  "status_by_hypothesis": {
+    "H_UNIFIED_EXPLICIT_DOMAIN_CONTRACT": "SURVIVES",
+    "H_SEPARATE_GPU_QUANTUM_LANGUAGES": "DOMINATED",
+    "H_IMPLICIT_AUTO_OFFLOAD": "DOMINATED",
+    "H_DYNAMIC_DEVICE_MAGIC": "DOMINATED"
+  },
+  "details": {
+    "H_UNIFIED_EXPLICIT_DOMAIN_CONTRACT": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [],
+      "unknown_attacks": [],
+      "blockers": [],
+      "dependency_status": "PROVED"
+    },
+    "H_SEPARATE_GPU_QUANTUM_LANGUAGES": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "manufacturing_or_scaling",
+        "alternative_mechanism"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    },
+    "H_IMPLICIT_AUTO_OFFLOAD": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "confounding",
+        "toxicity_or_safety",
+        "evidence_quality"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    },
+    "H_DYNAMIC_DEVICE_MAGIC": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "delivery_failure",
+        "evidence_quality",
+        "replication_failure"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    }
+  },
+  "global_optimum_claim": false,
+  "c220_quality_ok": true
+}

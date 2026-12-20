@@ -1,0 +1,64 @@
+{
+  "schema": "GPC02_LOOP_DESIGN_SELECTION_R1",
+  "authority_effect": "NONE",
+  "scope": "bounded primitive-loop selection for GPC-02 under simplicity/understandability/speed/universality; future for-syntax may desugar only after iterator/generic contracts exist",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "selected": "H_WHILE_PRIMITIVE",
+  "expected": "H_WHILE_PRIMITIVE",
+  "selection_unique": true,
+  "status_by_hypothesis": {
+    "H_WHILE_PRIMITIVE": "SURVIVES",
+    "H_FOR_RANGE_PRIMITIVE": "DOMINATED",
+    "H_ITERATOR_FOR_PRIMITIVE": "DOMINATED",
+    "H_UNBOUNDED_LOOP_BREAK_PRIMITIVE": "DOMINATED"
+  },
+  "details": {
+    "H_WHILE_PRIMITIVE": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [],
+      "unknown_attacks": [],
+      "blockers": [],
+      "dependency_status": "PROVED"
+    },
+    "H_FOR_RANGE_PRIMITIVE": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "alternative_mechanism"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    },
+    "H_ITERATOR_FOR_PRIMITIVE": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "manufacturing_or_scaling",
+        "evidence_quality"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    },
+    "H_UNBOUNDED_LOOP_BREAK_PRIMITIVE": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "alternative_mechanism"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    }
+  },
+  "global_optimum_claim": false,
+  "c220_quality_ok": true
+}

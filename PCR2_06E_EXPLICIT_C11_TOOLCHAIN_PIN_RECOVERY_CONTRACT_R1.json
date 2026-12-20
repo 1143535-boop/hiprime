@@ -1,0 +1,48 @@
+{
+  "schema": "PCR2-06E_EXPLICIT_C11_TOOLCHAIN_PIN_RECOVERY_CONTRACT_R1",
+  "status": "PROVED_FINITE_HOST_NATIVE_RECONSTRUCTION",
+  "historical_revision_recovered": false,
+  "pin_schema": "PRIME_NATIVE_C11_TOOLCHAIN_PIN_R1",
+  "new_cli": "own-toolchain-pin --compiler CC --pin pin.json",
+  "opt_in_build": "own-package-build prime-package.json --exe app.out --incremental --compiler CC --toolchain-pin pin.json",
+  "captured_fields": [
+    "resolved_compiler_path",
+    "compiler_executable_sha256",
+    "full_--version_output",
+    "-dumpmachine_target",
+    "sys.platform",
+    "platform.machine",
+    "C11_compile_flags"
+  ],
+  "precheck": "verify before whole-program semantic compiler, object cache reuse or native link",
+  "legacy_behavior": "old CLI and Python APIs remain functional without --toolchain-pin",
+  "evidence": [
+    "compiler_lab/toolchain_pin.py",
+    "compiler_lab/module_objects.py",
+    "compiler_lab/cli.py",
+    "compiler_lab/pcr2_06e_validation.py",
+    "tests/test_pcr2_06e_toolchain_pin_recovered.py",
+    "examples/pcr2_06e_recovery_evidence_r1.json"
+  ],
+  "tests": {
+    "new": 5,
+    "combined_pcr2_06_a_to_e": 28,
+    "native_toolchains": [
+      "cc on host"
+    ]
+  },
+  "limits": [
+    "opt-in only",
+    "compiler profile is not signed and must be from trusted local user",
+    "no protection against compiler replacement between verification and execution",
+    "no network-hermetic or external dependency freeze",
+    "does not guarantee byte-for-byte identical binaries across machines",
+    "no independent Windows/native ABI compatibility",
+    "full PCR2-06 requires 06F"
+  ],
+  "r2": {
+    "completed": 5,
+    "total": 8,
+    "parent_pcr2_06": "OPEN"
+  }
+}

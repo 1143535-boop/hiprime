@@ -1,0 +1,212 @@
+{
+  "schema": "R301A_FINITE_SCALAR_SIDECAR_VALIDATION_R1",
+  "status": "PROVED",
+  "proved": true,
+  "scope": "finite pure CPU scalar loop-free entry; no unbounded theorem, native preservation proof or implicit runtime enforcement",
+  "selected": [
+    "H_OPT_IN_FINITE_SCALAR_SIDECAR"
+  ],
+  "evidence": {
+    "e_design": true,
+    "e_exhaustive_nonvacuous": true,
+    "e_normalized_obligations": true,
+    "e_deterministic": true,
+    "e_pre_filter": true,
+    "e_counterexample": true,
+    "e_nonvacuity": true,
+    "e_overflow_not_proved": true,
+    "e_oversized_not_proved": true,
+    "e_loop_not_proved": true
+  },
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "blockers": [],
+  "example": {
+    "schema": "prime.contracts.finite.report.v1",
+    "status": "PROVED",
+    "proved": true,
+    "scope": "finite explicit input domain; pure scalar loop-free entry; no native equivalence theorem",
+    "total_cases": 201,
+    "visited_cases": 201,
+    "admitted_cases": 201,
+    "verified_cases": 201,
+    "source_sha256": {
+      "demo.prime": "351f51001a422d92d06c9b67cd092bfc2352fd9b87a6208c257740ab696ebd74"
+    },
+    "contract_sha256": "73a9a04a398808011212239d0f9e20611bede897cb278a2be4bcf2f3b40c2d72",
+    "semantic_ir_sha256": "87e86d2d51a1eba8e916f374e87582f99637e968304500e4ae8276a36b30945c",
+    "counterexample": null,
+    "diagnostic": null,
+    "obligations": {
+      "kind": "finite_exhaustive_implication",
+      "parameters": {
+        "x": "Int"
+      },
+      "return_type": "Int",
+      "domains": {
+        "x": {
+          "min": -100,
+          "max": 100
+        }
+      },
+      "requires_ir": [],
+      "ensures_ir": [
+        {
+          "op": "ge",
+          "args": [
+            {
+              "op": "var",
+              "name": "result"
+            },
+            {
+              "op": "const",
+              "value": 0,
+              "type": "Int"
+            }
+          ]
+        },
+        {
+          "op": "ge",
+          "args": [
+            {
+              "op": "var",
+              "name": "result"
+            },
+            {
+              "op": "var",
+              "name": "x"
+            }
+          ]
+        }
+      ],
+      "body_semantic_ir_sha256": "87e86d2d51a1eba8e916f374e87582f99637e968304500e4ae8276a36b30945c",
+      "nonvacuity_required": true,
+      "arithmetic": "checked_signed_i64"
+    },
+    "entry": "demo.f"
+  },
+  "counterexample": {
+    "schema": "prime.contracts.finite.report.v1",
+    "status": "REFUTED",
+    "proved": false,
+    "scope": "finite explicit input domain; pure scalar loop-free entry; no native equivalence theorem",
+    "total_cases": 11,
+    "visited_cases": 1,
+    "admitted_cases": 1,
+    "verified_cases": 0,
+    "source_sha256": {
+      "demo.prime": "60831fbdf4f76dd9146addbea4541ecfbe2265d5494ecee20cc42450c188097f"
+    },
+    "contract_sha256": "3f9f75e66edfcdd36fb0651c5425163ff31d21b41085953d4999cfd5357407e9",
+    "semantic_ir_sha256": "80b442aaae0d176f381ef86eca4c346f6eac7a5b5938d9e668c38cd97ffab4c0",
+    "counterexample": {
+      "args": {
+        "x": -5
+      },
+      "result": -4,
+      "failed_ensures": [
+        0
+      ]
+    },
+    "diagnostic": null,
+    "obligations": {
+      "kind": "finite_exhaustive_implication",
+      "parameters": {
+        "x": "Int"
+      },
+      "return_type": "Int",
+      "domains": {
+        "x": {
+          "min": -5,
+          "max": 5
+        }
+      },
+      "requires_ir": [],
+      "ensures_ir": [
+        {
+          "op": "gt",
+          "args": [
+            {
+              "op": "var",
+              "name": "result"
+            },
+            {
+              "op": "add",
+              "args": [
+                {
+                  "op": "var",
+                  "name": "x"
+                },
+                {
+                  "op": "const",
+                  "value": 1,
+                  "type": "Int"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "body_semantic_ir_sha256": "80b442aaae0d176f381ef86eca4c346f6eac7a5b5938d9e668c38cd97ffab4c0",
+      "nonvacuity_required": true,
+      "arithmetic": "checked_signed_i64"
+    },
+    "entry": "demo.f"
+  },
+  "overflow_example": {
+    "schema": "prime.contracts.finite.report.v1",
+    "status": "BLOCKED",
+    "proved": false,
+    "scope": "finite explicit input domain; pure scalar loop-free entry; no native equivalence theorem",
+    "total_cases": 1,
+    "visited_cases": 1,
+    "admitted_cases": 1,
+    "verified_cases": 0,
+    "source_sha256": {
+      "demo.prime": "60831fbdf4f76dd9146addbea4541ecfbe2265d5494ecee20cc42450c188097f"
+    },
+    "contract_sha256": "6c647b896dc745b92bccb75fc7161f686db3fac4ac5b6598770114c5ae156d1a",
+    "semantic_ir_sha256": "80b442aaae0d176f381ef86eca4c346f6eac7a5b5938d9e668c38cd97ffab4c0",
+    "counterexample": null,
+    "diagnostic": {
+      "code": "FINITE_CONTRACT_BLOCKED",
+      "message": "expected Bool or signed 64-bit Int; overflow is not certified",
+      "args": {
+        "x": 9223372036854775807
+      }
+    },
+    "obligations": {
+      "kind": "finite_exhaustive_implication",
+      "parameters": {
+        "x": "Int"
+      },
+      "return_type": "Int",
+      "domains": {
+        "x": {
+          "min": 9223372036854775807,
+          "max": 9223372036854775807
+        }
+      },
+      "requires_ir": [],
+      "ensures_ir": [
+        {
+          "op": "gt",
+          "args": [
+            {
+              "op": "var",
+              "name": "result"
+            },
+            {
+              "op": "var",
+              "name": "x"
+            }
+          ]
+        }
+      ],
+      "body_semantic_ir_sha256": "80b442aaae0d176f381ef86eca4c346f6eac7a5b5938d9e668c38cd97ffab4c0",
+      "nonvacuity_required": true,
+      "arithmetic": "checked_signed_i64"
+    },
+    "entry": "demo.f"
+  }
+}

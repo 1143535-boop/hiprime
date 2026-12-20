@@ -1,0 +1,15 @@
+{
+  "status": "PROVED",
+  "checks": {
+    "replay": true,
+    "drift": true,
+    "partial_scope": true,
+    "linker_observed": true,
+    "selection": true
+  },
+  "selected": [
+    "H_OBSERVED_PROFILE"
+  ],
+  "blockers": [],
+  "scope": "finite R2 observation; no hermetic or authenticity claim"
+}

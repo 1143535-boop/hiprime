@@ -1,0 +1,13 @@
+{
+  "schema": "PCR2-06C_PUBLIC_ABI_HEADER_COMPAT_RECOVERY_CONTRACT_R1",
+  "status": "PROVED_FINITE_RECONSTRUCTION",
+  "historical_revision_recovered": false,
+  "abi_schema": "PRIME_SCALAR_C11_PUBLIC_ABI_R1",
+  "types": ["Int=int64_t", "Bool=int", "Void=void"],
+  "interfaces": ["module_objects.build_local_package_incremental(..., abi_dir=None, abi_baseline=None)", "own-package-build --incremental --abi-dir DIR --abi-baseline FILE"],
+  "compatibility": "old exports and signature fields must be unchanged, new exports/modules allowed; checked before native publication",
+  "evidence": ["compiler_lab/module_abi.py", "compiler_lab/module_objects.py", "tests/test_pcr2_06c_public_abi_recovered.py", "compiler_lab/pcr2_06c_validation.py", "examples/pcr2_06c_recovery_evidence_r1.json"],
+  "tests": {"dedicated_passed": 6, "dedicated_total": 6, "scoped_regressions_passed": 21, "scoped_regressions_total": 21},
+  "limits": ["single-toolchain scalar C11", "no multi-file publication transaction", "no cross-target ABI guarantee", "no concurrent cache writers", "no full PCR2-06 parent closure"],
+  "r2": {"completed": 5, "total": 8, "parent_pcr2_06": "OPEN"}
+}

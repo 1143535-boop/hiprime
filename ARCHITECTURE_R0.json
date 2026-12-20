@@ -1,0 +1,25 @@
+{
+  "schema": "COMPILER_LAB_ARCHITECTURE_R0",
+  "status": "LOCAL_RESEARCH_PROTOTYPE",
+  "authority_effect": "NONE",
+  "prime_access": "READ_ONLY_REASONER_IMPORT",
+  "pipeline": [
+    "language_profile",
+    "deterministic_lexer",
+    "structural_parser_r0",
+    "common_language_ir",
+    "capability_surface_analysis",
+    "prime_c217_self_audit"
+  ],
+  "next_layers": [
+    "standards_complete_parser_frontends",
+    "name_and_module_resolution",
+    "constraint_type_checker",
+    "ownership_and_borrow_checker",
+    "effect_and_concurrency_checker",
+    "cfg_and_ssa_ir",
+    "lowering_contracts",
+    "llvm_mlir_cranelift_wasm_qir_backends",
+    "differential_validation_against_reference_compilers"
+  ]
+}

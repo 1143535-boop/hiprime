@@ -1,0 +1,13 @@
+.....................F..                                                 [100%]
+=================================== FAILURES ===================================
+__________________ test_language_semantic_contract_is_proved ___________________
+
+    def test_language_semantic_contract_is_proved():
+        r=validate_language_semantic_contract(ROOT)
+>       assert r['proved'] is True
+E       assert False is True
+
+tests/test_language_semantics_r1.py:23: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_language_semantics_r1.py::test_language_semantic_contract_is_proved - assert False is True
+1 failed, 23 passed in 8.81s

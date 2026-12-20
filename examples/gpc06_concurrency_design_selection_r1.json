@@ -1,0 +1,65 @@
+{
+  "authority_effect": "NONE",
+  "c220_quality_ok": true,
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "details": {
+    "H_ACTOR_FIRST_RUNTIME": {
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED",
+      "hard_falsifiers": [],
+      "hits": [
+        "confounding",
+        "manufacturing_or_scaling"
+      ],
+      "missing_attack_classes": [],
+      "unknown_attacks": []
+    },
+    "H_IMPLICIT_ASYNC_FUTURES": {
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED",
+      "hard_falsifiers": [],
+      "hits": [
+        "alternative_mechanism"
+      ],
+      "missing_attack_classes": [],
+      "unknown_attacks": []
+    },
+    "H_LEXICAL_TASK_SPAWN_AWAIT_CANCEL": {
+      "blockers": [],
+      "dependency_status": "PROVED",
+      "hard_falsifiers": [],
+      "hits": [],
+      "missing_attack_classes": [],
+      "unknown_attacks": []
+    },
+    "H_RAW_THREADS_LOCKS": {
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED",
+      "hard_falsifiers": [],
+      "hits": [
+        "toxicity_or_safety",
+        "off_target_effects"
+      ],
+      "missing_attack_classes": [],
+      "unknown_attacks": []
+    }
+  },
+  "expected": "H_LEXICAL_TASK_SPAWN_AWAIT_CANCEL",
+  "global_optimum_claim": false,
+  "schema": "GPC06_CONCURRENCY_DESIGN_SELECTION_R1",
+  "scope": "bounded structured-concurrency design selection under simplicity/understandability/speed/universality; not a global optimum claim",
+  "selected": "H_LEXICAL_TASK_SPAWN_AWAIT_CANCEL",
+  "selection_unique": true,
+  "status_by_hypothesis": {
+    "H_ACTOR_FIRST_RUNTIME": "DOMINATED",
+    "H_IMPLICIT_ASYNC_FUTURES": "DOMINATED",
+    "H_LEXICAL_TASK_SPAWN_AWAIT_CANCEL": "SURVIVES",
+    "H_RAW_THREADS_LOCKS": "DOMINATED"
+  }
+}

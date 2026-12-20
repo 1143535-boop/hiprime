@@ -1,0 +1,76 @@
+{
+  "saved_report": {
+    "schema": "prime.translation.finite.report.v1",
+    "status": "PROVED",
+    "proved": true,
+    "scope": "finite admitted Int/Bool tuples; trusted parser and native toolchain; C11 O0 UBSan, not a general theorem",
+    "visited_cases": 201,
+    "admitted_cases": 201,
+    "verified_cases": 201,
+    "diagnostic": null,
+    "counterexample": null,
+    "certificate_sha256": "46f13a9e160b9070d51de8e90c2e834d23c35c1e56fa75f9559e74257503891c",
+    "plan_sha256": "1f4df52b67406ded80bf088407fb6219da46c0260a21d8289b7ee8fc7cd337f9",
+    "source_sha256": {
+      "clamp.prime": "8c462ee8e2ce94851568ecc702bbce270f99564c709d4d596bfa79a7f7829746"
+    },
+    "contract_sha256": "380c3d87008a34c2ce66c0b6eb68b1fc9a35b5a4ee32b9863388573716e288b3",
+    "total_cases": 201,
+    "semantic_ir_sha256": "aca8f745bb97799c5b1829b878a851eb49393c95d9f88eaf2555739aefb95829",
+    "cfg_sha256": "4026dc60a464dfc46f8092fd13a0c080883cbb830606762b38ce4373d3f36b7f",
+    "c11_sha256": "64598932611e1b34bcc7283b3510eda675047b1cb07acab987fb5306612b86da",
+    "toolchain": {
+      "path": "/usr/bin/x86_64-linux-gnu-gcc-14",
+      "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+      "version": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0",
+      "flags": [
+        "-std=c11",
+        "-O0",
+        "-fsanitize=undefined",
+        "-fno-sanitize-recover=all"
+      ]
+    },
+    "binary_sha256": "7271112152a948282e93c8feab588906b48795b29cb649c6fca345f1fe5330e1"
+  },
+  "replay": {
+    "status": "PROVED",
+    "proved": true,
+    "diagnostic": null,
+    "fresh_report": {
+      "schema": "prime.translation.finite.report.v1",
+      "status": "PROVED",
+      "proved": true,
+      "scope": "finite admitted Int/Bool tuples; trusted parser and native toolchain; C11 O0 UBSan, not a general theorem",
+      "visited_cases": 201,
+      "admitted_cases": 201,
+      "verified_cases": 201,
+      "diagnostic": null,
+      "counterexample": null,
+      "certificate_sha256": "46f13a9e160b9070d51de8e90c2e834d23c35c1e56fa75f9559e74257503891c",
+      "plan_sha256": "1f4df52b67406ded80bf088407fb6219da46c0260a21d8289b7ee8fc7cd337f9",
+      "source_sha256": {
+        "clamp.prime": "8c462ee8e2ce94851568ecc702bbce270f99564c709d4d596bfa79a7f7829746"
+      },
+      "contract_sha256": "380c3d87008a34c2ce66c0b6eb68b1fc9a35b5a4ee32b9863388573716e288b3",
+      "total_cases": 201,
+      "semantic_ir_sha256": "aca8f745bb97799c5b1829b878a851eb49393c95d9f88eaf2555739aefb95829",
+      "cfg_sha256": "4026dc60a464dfc46f8092fd13a0c080883cbb830606762b38ce4373d3f36b7f",
+      "c11_sha256": "64598932611e1b34bcc7283b3510eda675047b1cb07acab987fb5306612b86da",
+      "toolchain": {
+        "path": "/usr/bin/x86_64-linux-gnu-gcc-14",
+        "sha256": "a23ecab8ff08f09ad8c80602c2c5df7f49e09c25905cb8975902e101bf72635f",
+        "version": "x86_64-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0",
+        "flags": [
+          "-std=c11",
+          "-O0",
+          "-fsanitize=undefined",
+          "-fno-sanitize-recover=all"
+        ]
+      },
+      "binary_sha256": "2ee088cdbd932b06536c94a3331abd7ff715b1595be80e20f441f1a1b8c9006f"
+    },
+    "scope": "fresh finite replay; original binary identity not certified",
+    "binary_hash_equal": false
+  },
+  "targeted_tests": 36
+}

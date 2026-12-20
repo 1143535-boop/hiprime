@@ -1,0 +1,7 @@
+# REV87 — release scope and CLI output integrity
+
+Base: exact REV86 archive, SHA-256 6035c55bcfb4d8e042f3557e0494a52cd2287088275ffb17f7557583fa601c21. Its full 603/603 run is retained under examples/rev86_exact_archive, not relabeled as REV87.
+
+Reproduced defect: `own-program-compile --exe PATH --out PATH` returned `ok:true` but wrote JSON over the native executable. CLI now detects aliased explicit output paths (including resolved paths, existing hardlinks/symlinks) before dispatch and emits `ok:false`, `error:conflicting_output_paths` to stdout, without touching those paths. Existing JSON exit convention is retained. The guard covers CLI explicit output flags; direct Python API calls, input-output collision, generated ABI directory members and concurrent filesystem races are outside this change.
+
+Scope is frozen for the local candidate in RELEASE_REV87_RU.md, not a feature-complete general-purpose language claim. README now links to the current release and preserves historical text. The stale File I/O status in CURRENT_STATE.compiler_state is synchronized with its already recorded PCR2-04C finite contract; no new File functionality claimed. The multi-module warehouse example and regression tests are included. Exact final archive checks are reported separately in the REV87 release packet. Author acceptance, licensing, production signature and publication remain open; no new language feature or general proof claimed.

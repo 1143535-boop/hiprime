@@ -1,0 +1,2 @@
+# REV75 working: mixed arithmetic calls
+Ordinary call operands in add/sub/mul trees containing local collection algorithms are materialized as Int declarations, checked by the existing checker. Integer variable operands are snapshotted before later operands. Collection calls inside arguments, conditions, and arbitrary expression kinds are not extended. Side-effect ordering across backends is not yet independently tested. Canon remains REV74 pending finalization.

@@ -1,0 +1,642 @@
+{
+  "report": {
+    "schema": "COMPILER_LAB_REFERENCE_PROBES_R1",
+    "languages": {
+      "swift": [
+        {
+          "probe": {
+            "id": "mutable_reassign",
+            "source": "var x: Int = 1\nx = 2\n",
+            "meaning": "mutable binding can be reassigned"
+          },
+          "reference": {
+            "language": "swift",
+            "available": true,
+            "accepted": true,
+            "command": [
+              "/usr/local/swift/usr/bin/swiftc",
+              "-typecheck",
+              "/tmp/compiler_lab_ref_zd_96jb3/mutable_reassign.swift"
+            ],
+            "stdout": "",
+            "stderr": "",
+            "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+          }
+        },
+        {
+          "probe": {
+            "id": "immutable_reassign",
+            "source": "let x: Int = 1\nx = 2\n",
+            "meaning": "immutable binding rejects reassignment"
+          },
+          "reference": {
+            "language": "swift",
+            "available": true,
+            "accepted": false,
+            "command": [
+              "/usr/local/swift/usr/bin/swiftc",
+              "-typecheck",
+              "/tmp/compiler_lab_ref_w8ezdtjd/immutable_reassign.swift"
+            ],
+            "stdout": "",
+            "stderr": "/tmp/compiler_lab_ref_w8ezdtjd/immutable_reassign.swift:2:1: error: cannot assign to value: 'x' is a 'let' constant\n1 | let x: Int = 1\n  | `- note: change 'let' to 'var' to make it mutable\n2 | x = 2\n  | `- error: cannot assign to value: 'x' is a 'let' constant\n3 | \n",
+            "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+          }
+        },
+        {
+          "probe": {
+            "id": "type_mismatch",
+            "source": "let x: Int = \"text\"\n",
+            "meaning": "static type mismatch is rejected"
+          },
+          "reference": {
+            "language": "swift",
+            "available": true,
+            "accepted": false,
+            "command": [
+              "/usr/local/swift/usr/bin/swiftc",
+              "-typecheck",
+              "/tmp/compiler_lab_ref_s6ubrz9o/type_mismatch.swift"
+            ],
+            "stdout": "",
+            "stderr": "/tmp/compiler_lab_ref_s6ubrz9o/type_mismatch.swift:1:14: error: cannot convert value of type 'String' to specified type 'Int'\n1 | let x: Int = \"text\"\n  |              `- error: cannot convert value of type 'String' to specified type 'Int'\n2 | \n",
+            "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+          }
+        },
+        {
+          "probe": {
+            "id": "generic_identity",
+            "source": "func id<T>(_ x: T) -> T { x }\nlet y = id(1)\n",
+            "meaning": "parametric generic function compiles"
+          },
+          "reference": {
+            "language": "swift",
+            "available": true,
+            "accepted": true,
+            "command": [
+              "/usr/local/swift/usr/bin/swiftc",
+              "-typecheck",
+              "/tmp/compiler_lab_ref_4nr168hj/generic_identity.swift"
+            ],
+            "stdout": "",
+            "stderr": "",
+            "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+          }
+        },
+        {
+          "probe": {
+            "id": "async_surface",
+            "source": "func f() async -> Int { 1 }\n",
+            "meaning": "async function compiles"
+          },
+          "reference": {
+            "language": "swift",
+            "available": true,
+            "accepted": true,
+            "command": [
+              "/usr/local/swift/usr/bin/swiftc",
+              "-typecheck",
+              "/tmp/compiler_lab_ref_fkujck8n/async_surface.swift"
+            ],
+            "stdout": "",
+            "stderr": "",
+            "version": "Swift version 6.2.1 (swift-6.2.1-RELEASE)"
+          }
+        }
+      ],
+      "cpp": [
+        {
+          "probe": {
+            "id": "mutable_reassign",
+            "source": "int main(){ int x=1; x=2; return x; }",
+            "meaning": "mutable binding can be reassigned"
+          },
+          "reference": {
+            "language": "cpp",
+            "available": true,
+            "accepted": true,
+            "command": [
+              "/usr/local/swift/usr/bin/clang++",
+              "-std=c++23",
+              "-fsyntax-only",
+              "/tmp/compiler_lab_ref_r746klnn/mutable_reassign.cpp"
+            ],
+            "stdout": "",
+            "stderr": "",
+            "version": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)"
+          }
+        },
+        {
+          "probe": {
+            "id": "immutable_reassign",
+            "source": "int main(){ const int x=1; x=2; return x; }",
+            "meaning": "const binding rejects reassignment"
+          },
+          "reference": {
+            "language": "cpp",
+            "available": true,
+            "accepted": false,
+            "command": [
+              "/usr/local/swift/usr/bin/clang++",
+              "-std=c++23",
+              "-fsyntax-only",
+              "/tmp/compiler_lab_ref_dlm0mvel/immutable_reassign.cpp"
+            ],
+            "stdout": "",
+            "stderr": "/tmp/compiler_lab_ref_dlm0mvel/immutable_reassign.cpp:1:29: error: cannot assign to variable 'x' with const-qualified type 'const int'\n    1 | int main(){ const int x=1; x=2; return x; }\n      |                            ~^\n/tmp/compiler_lab_ref_dlm0mvel/immutable_reassign.cpp:1:23: note: variable 'x' declared const here\n    1 | int main(){ const int x=1; x=2; return x; }\n      |             ~~~~~~~~~~^~~\n1 error generated.\n",
+            "version": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)"
+          }
+        },
+        {
+          "probe": {
+            "id": "type_mismatch",
+            "source": "int main(){ int x = \"text\"; return x; }",
+            "meaning": "static type mismatch is rejected"
+          },
+          "reference": {
+            "language": "cpp",
+            "available": true,
+            "accepted": false,
+            "command": [
+              "/usr/local/swift/usr/bin/clang++",
+              "-std=c++23",
+              "-fsyntax-only",
+              "/tmp/compiler_lab_ref_7d3kmyj7/type_mismatch.cpp"
+            ],
+            "stdout": "",
+            "stderr": "/tmp/compiler_lab_ref_7d3kmyj7/type_mismatch.cpp:1:17: error: cannot initialize a variable of type 'int' with an lvalue of type 'const char[5]'\n    1 | int main(){ int x = \"text\"; return x; }\n      |                 ^   ~~~~~~\n1 error generated.\n",
+            "version": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)"
+          }
+        },
+        {
+          "probe": {
+            "id": "generic_identity",
+            "source": "template<class T> T id(T x){return x;} int main(){return id(1);}",
+            "meaning": "template generic compiles"
+          },
+          "reference": {
+            "language": "cpp",
+            "available": true,
+            "accepted": true,
+            "command": [
+              "/usr/local/swift/usr/bin/clang++",
+              "-std=c++23",
+              "-fsyntax-only",
+              "/tmp/compiler_lab_ref_pru4py7u/generic_identity.cpp"
+            ],
+            "stdout": "",
+            "stderr": "",
+            "version": "clang version 17.0.0 (https://github.com/swiftlang/llvm-project.git 10999b6d034fe318f3d56c83bddb6572593a8bb0)"
+          }
+        }
+      ],
+      "go": [
+        {
+          "probe": {
+            "id": "mutable_reassign",
+            "source": "package p\nfunc f(){ var x int=1; x=2; _=x }\n",
+            "meaning": "mutable binding can be reassigned"
+          },
+          "reference": {
+            "language": "go",
+            "available": true,
+            "accepted": true,
+            "command": [
+              "/usr/local/go/bin/go",
+              "tool",
+              "compile",
+              "/tmp/compiler_lab_ref_vfgb_6zm/mutable_reassign.go"
+            ],
+            "stdout": "",
+            "stderr": "",
+            "version": "flag provided but not defined: -version"
+          }
+        },
+        {
+          "probe": {
+            "id": "immutable_reassign",
+            "source": "package p\nfunc f(){ const x int=1; x=2; _=x }\n",
+            "meaning": "const binding rejects reassignment"
+          },
+          "reference": {
+            "language": "go",
+            "available": true,
+            "accepted": false,
+            "command": [
+              "/usr/local/go/bin/go",
+              "tool",
+              "compile",
+              "/tmp/compiler_lab_ref_9tpvdgmn/immutable_reassign.go"
+            ],
+            "stdout": "/tmp/compiler_lab_ref_9tpvdgmn/immutable_reassign.go:2:26: cannot assign to x (neither addressable nor a map index expression)\n",
+            "stderr": "",
+            "version": "flag provided but not defined: -version"
+          }
+        },
+        {
+          "probe": {
+            "id": "type_mismatch",
+            "source": "package p\nvar x int = \"text\"\n",
+            "meaning": "static type mismatch is rejected"
+          },
+          "reference": {
+            "language": "go",
+            "available": true,
+            "accepted": false,
+            "command": [
+              "/usr/local/go/bin/go",
+              "tool",
+              "compile",
+              "/tmp/compiler_lab_ref_8vcl7t2o/type_mismatch.go"
+            ],
+            "stdout": "/tmp/compiler_lab_ref_8vcl7t2o/type_mismatch.go:2:13: cannot use \"text\" (untyped string constant) as int value in variable declaration\n",
+            "stderr": "",
+            "version": "flag provided but not defined: -version"
+          }
+        },
+        {
+          "probe": {
+            "id": "generic_identity",
+            "source": "package p\nfunc id[T any](x T) T { return x }\nvar y=id(1)\n",
+            "meaning": "generic function compiles"
+          },
+          "reference": {
+            "language": "go",
+            "available": true,
+            "accepted": true,
+            "command": [
+              "/usr/local/go/bin/go",
+              "tool",
+              "compile",
+              "/tmp/compiler_lab_ref_cg22n898/generic_identity.go"
+            ],
+            "stdout": "",
+            "stderr": "",
+            "version": "flag provided but not defined: -version"
+          }
+        }
+      ],
+      "kotlin": [
+        {
+          "probe": {
+            "id": "mutable_reassign",
+            "source": "fun f(){ var x:Int=1; x=2; println(x) }",
+            "meaning": "mutable binding can be reassigned"
+          },
+          "reference": {
+            "language": "kotlin",
+            "available": true,
+            "accepted": true,
+            "command": [
+              "/root/.sdkman/candidates/kotlin/current/bin/kotlinc",
+              "/tmp/compiler_lab_ref_cs86q7l8/mutable_reassign.kt",
+              "-d",
+              "/tmp/compiler_lab_ref_cs86q7l8/out.jar"
+            ],
+            "stdout": "",
+            "stderr": "mutable_reassign.kt:1:20: warning: variable 'x' initializer is redundant\nfun f(){ var x:Int=1; x=2; println(x) }\n                   ^\n",
+            "version": "error: invalid argument: --version"
+          }
+        },
+        {
+          "probe": {
+            "id": "immutable_reassign",
+            "source": "fun f(){ val x:Int=1; x=2; println(x) }",
+            "meaning": "val binding rejects reassignment"
+          },
+          "reference": {
+            "language": "kotlin",
+            "available": true,
+            "accepted": false,
+            "command": [
+              "/root/.sdkman/candidates/kotlin/current/bin/kotlinc",
+              "/tmp/compiler_lab_ref__9a5jc0a/immutable_reassign.kt",
+              "-d",
+              "/tmp/compiler_lab_ref__9a5jc0a/out.jar"
+            ],
+            "stdout": "",
+            "stderr": "immutable_reassign.kt:1:23: error: val cannot be reassigned\nfun f(){ val x:Int=1; x=2; println(x) }\n                      ^\n",
+            "version": "error: invalid argument: --version"
+          }
+        },
+        {
+          "probe": {
+            "id": "type_mismatch",
+            "source": "val x:Int = \"text\"\n",
+            "meaning": "static type mismatch is rejected"
+          },
+          "reference": {
+            "language": "kotlin",
+            "available": true,
+            "accepted": false,
+            "command": [
+              "/root/.sdkman/candidates/kotlin/current/bin/kotlinc",
+              "/tmp/compiler_lab_ref_nqtnp31j/type_mismatch.kt",
+              "-d",
+              "/tmp/compiler_lab_ref_nqtnp31j/out.jar"
+            ],
+            "stdout": "",
+            "stderr": "type_mismatch.kt:1:13: error: type mismatch: inferred type is String but Int was expected\nval x:Int = \"text\"\n            ^\n",
+            "version": "error: invalid argument: --version"
+          }
+        },
+        {
+          "probe": {
+            "id": "generic_identity",
+            "source": "fun <T> id(x:T):T=x\nval y=id(1)\n",
+            "meaning": "generic function compiles"
+          },
+          "reference": {
+            "language": "kotlin",
+            "available": true,
+            "accepted": true,
+            "command": [
+              "/root/.sdkman/candidates/kotlin/current/bin/kotlinc",
+              "/tmp/compiler_lab_ref_ei0otrfi/generic_identity.kt",
+              "-d",
+              "/tmp/compiler_lab_ref_ei0otrfi/out.jar"
+            ],
+            "stdout": "",
+            "stderr": "",
+            "version": "error: invalid argument: --version"
+          }
+        }
+      ],
+      "typescript": [
+        {
+          "probe": {
+            "id": "mutable_reassign",
+            "source": "let x:number=1; x=2;",
+            "meaning": "mutable binding can be reassigned"
+          },
+          "reference": {
+            "language": "typescript",
+            "available": true,
+            "accepted": true,
+            "command": [
+              "/opt/nvm/versions/node/v22.16.0/bin/tsc",
+              "--noEmit",
+              "--strict",
+              "--target",
+              "ES2022",
+              "/tmp/compiler_lab_ref_n3dzzgrv/mutable_reassign.ts"
+            ],
+            "stdout": "",
+            "stderr": "",
+            "version": "Version 5.8.3"
+          }
+        },
+        {
+          "probe": {
+            "id": "immutable_reassign",
+            "source": "const x:number=1; x=2;",
+            "meaning": "const binding rejects reassignment"
+          },
+          "reference": {
+            "language": "typescript",
+            "available": true,
+            "accepted": false,
+            "command": [
+              "/opt/nvm/versions/node/v22.16.0/bin/tsc",
+              "--noEmit",
+              "--strict",
+              "--target",
+              "ES2022",
+              "/tmp/compiler_lab_ref_tnq5i054/immutable_reassign.ts"
+            ],
+            "stdout": "immutable_reassign.ts(1,19): error TS2588: Cannot assign to 'x' because it is a constant.\n",
+            "stderr": "",
+            "version": "Version 5.8.3"
+          }
+        },
+        {
+          "probe": {
+            "id": "type_mismatch",
+            "source": "const x:number = \"text\";",
+            "meaning": "static type mismatch is rejected"
+          },
+          "reference": {
+            "language": "typescript",
+            "available": true,
+            "accepted": false,
+            "command": [
+              "/opt/nvm/versions/node/v22.16.0/bin/tsc",
+              "--noEmit",
+              "--strict",
+              "--target",
+              "ES2022",
+              "/tmp/compiler_lab_ref_p8sx9ljn/type_mismatch.ts"
+            ],
+            "stdout": "type_mismatch.ts(1,7): error TS2322: Type 'string' is not assignable to type 'number'.\n",
+            "stderr": "",
+            "version": "Version 5.8.3"
+          }
+        },
+        {
+          "probe": {
+            "id": "generic_identity",
+            "source": "function id<T>(x:T):T{return x}; const y=id(1);",
+            "meaning": "generic function compiles"
+          },
+          "reference": {
+            "language": "typescript",
+            "available": true,
+            "accepted": true,
+            "command": [
+              "/opt/nvm/versions/node/v22.16.0/bin/tsc",
+              "--noEmit",
+              "--strict",
+              "--target",
+              "ES2022",
+              "/tmp/compiler_lab_ref_l99_xz7k/generic_identity.ts"
+            ],
+            "stdout": "",
+            "stderr": "",
+            "version": "Version 5.8.3"
+          }
+        },
+        {
+          "probe": {
+            "id": "async_surface",
+            "source": "async function f():Promise<number>{return 1}",
+            "meaning": "async function compiles"
+          },
+          "reference": {
+            "language": "typescript",
+            "available": true,
+            "accepted": true,
+            "command": [
+              "/opt/nvm/versions/node/v22.16.0/bin/tsc",
+              "--noEmit",
+              "--strict",
+              "--target",
+              "ES2022",
+              "/tmp/compiler_lab_ref_cqi2yzxk/async_surface.ts"
+            ],
+            "stdout": "",
+            "stderr": "",
+            "version": "Version 5.8.3"
+          }
+        }
+      ],
+      "python": [
+        {
+          "probe": {
+            "id": "mutable_reassign",
+            "source": "x: int = 1\nx = 2\n",
+            "meaning": "ordinary binding can be reassigned"
+          },
+          "reference": {
+            "language": "python",
+            "available": true,
+            "accepted": true,
+            "command": [
+              "/opt/pyvenv/bin/python",
+              "-m",
+              "py_compile",
+              "/tmp/compiler_lab_ref_ec_y1_h8/mutable_reassign.py"
+            ],
+            "stdout": "",
+            "stderr": "",
+            "version": "Python 3.13.5"
+          }
+        },
+        {
+          "probe": {
+            "id": "immutable_reassign",
+            "source": "x: int = 1\nx = 2\n",
+            "meaning": "syntax compiler does not enforce immutability"
+          },
+          "reference": {
+            "language": "python",
+            "available": true,
+            "accepted": true,
+            "command": [
+              "/opt/pyvenv/bin/python",
+              "-m",
+              "py_compile",
+              "/tmp/compiler_lab_ref_2iddbuze/immutable_reassign.py"
+            ],
+            "stdout": "",
+            "stderr": "",
+            "version": "Python 3.13.5"
+          }
+        },
+        {
+          "probe": {
+            "id": "type_mismatch",
+            "source": "x: int = 'text'\n",
+            "meaning": "runtime language compiler accepts annotation mismatch"
+          },
+          "reference": {
+            "language": "python",
+            "available": true,
+            "accepted": true,
+            "command": [
+              "/opt/pyvenv/bin/python",
+              "-m",
+              "py_compile",
+              "/tmp/compiler_lab_ref_ay8xpfuy/type_mismatch.py"
+            ],
+            "stdout": "",
+            "stderr": "",
+            "version": "Python 3.13.5"
+          }
+        },
+        {
+          "probe": {
+            "id": "generic_identity",
+            "source": "from typing import TypeVar\nT=TypeVar('T')\ndef ident(x:T)->T: return x\ny=ident(1)\n",
+            "meaning": "typing generic syntax compiles"
+          },
+          "reference": {
+            "language": "python",
+            "available": true,
+            "accepted": true,
+            "command": [
+              "/opt/pyvenv/bin/python",
+              "-m",
+              "py_compile",
+              "/tmp/compiler_lab_ref_6jxmwuqc/generic_identity.py"
+            ],
+            "stdout": "",
+            "stderr": "",
+            "version": "Python 3.13.5"
+          }
+        },
+        {
+          "probe": {
+            "id": "async_surface",
+            "source": "async def f()->int:\n    return 1\n",
+            "meaning": "async function compiles"
+          },
+          "reference": {
+            "language": "python",
+            "available": true,
+            "accepted": true,
+            "command": [
+              "/opt/pyvenv/bin/python",
+              "-m",
+              "py_compile",
+              "/tmp/compiler_lab_ref_zftjcak8/async_surface.py"
+            ],
+            "stdout": "",
+            "stderr": "",
+            "version": "Python 3.13.5"
+          }
+        }
+      ]
+    },
+    "authority_effect": "NONE"
+  },
+  "inferred_facts": {
+    "swift": {
+      "reference_available": true,
+      "mutable_reassign_compiles": true,
+      "immutability_enforced_by_compiler": true,
+      "annotation_or_static_type_mismatch_rejected": true,
+      "generic_probe_compiles": true,
+      "async_probe_compiles": true
+    },
+    "cpp": {
+      "reference_available": true,
+      "mutable_reassign_compiles": true,
+      "immutability_enforced_by_compiler": true,
+      "annotation_or_static_type_mismatch_rejected": true,
+      "generic_probe_compiles": true,
+      "async_probe_compiles": null
+    },
+    "go": {
+      "reference_available": true,
+      "mutable_reassign_compiles": true,
+      "immutability_enforced_by_compiler": true,
+      "annotation_or_static_type_mismatch_rejected": true,
+      "generic_probe_compiles": true,
+      "async_probe_compiles": null
+    },
+    "kotlin": {
+      "reference_available": true,
+      "mutable_reassign_compiles": true,
+      "immutability_enforced_by_compiler": true,
+      "annotation_or_static_type_mismatch_rejected": true,
+      "generic_probe_compiles": true,
+      "async_probe_compiles": null
+    },
+    "typescript": {
+      "reference_available": true,
+      "mutable_reassign_compiles": true,
+      "immutability_enforced_by_compiler": true,
+      "annotation_or_static_type_mismatch_rejected": true,
+      "generic_probe_compiles": true,
+      "async_probe_compiles": true
+    },
+    "python": {
+      "reference_available": true,
+      "mutable_reassign_compiles": true,
+      "immutability_enforced_by_compiler": false,
+      "annotation_or_static_type_mismatch_rejected": false,
+      "generic_probe_compiles": true,
+      "async_probe_compiles": true
+    }
+  }
+}

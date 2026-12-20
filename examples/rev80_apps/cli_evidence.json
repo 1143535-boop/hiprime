@@ -1,0 +1,26 @@
+{
+  "entry": "inventory.main",
+  "runs": [
+    {
+      "input": 0,
+      "expected": 28,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:28\n",
+      "stderr": ""
+    },
+    {
+      "input": 2,
+      "expected": 48,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:48\n",
+      "stderr": ""
+    },
+    {
+      "input": 9,
+      "expected": 118,
+      "returncode": 0,
+      "stdout": "EFFECTS:\nRESULT:I:118\n",
+      "stderr": ""
+    }
+  ]
+}

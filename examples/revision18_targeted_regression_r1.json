@@ -1,0 +1,17 @@
+{
+  "schema": "REVISION18_TARGETED_REGRESSION_R1",
+  "authority_effect": "NONE",
+  "pytest_summary": "........                                                                 [100%]\n8 passed in 5.44s",
+  "targeted_tests_passed": 8,
+  "gpc08_proved": true,
+  "semantic_input_cases": 20,
+  "wasm_executions": 20,
+  "mismatches": 0,
+  "old_compiler_modules_byte_identical": 39,
+  "old_compiler_modules_changed": 2,
+  "changed_old_modules": [
+    "compiler_lab/cli.py",
+    "compiler_lab/post_mvp_planning.py"
+  ],
+  "note": "Old heavy reference-language proofs were not rerun. Unchanged compiler modules are hash-checked against Canon Revision 17; modified planner/CLI layers and the new GPC-08 Wasm backend are covered by fresh targeted tests."
+}

@@ -1,0 +1,21 @@
+{
+  "blockers": [],
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "evidence": {
+    "e_cfg_block_label_lines": true,
+    "e_design": true,
+    "e_emitted_definition_lines": true,
+    "e_failed_program_no_fake_map": true,
+    "e_pcr207a_regression": true,
+    "e_source_and_c_hash": true,
+    "e_two_module_function_positions": true
+  },
+  "proved": true,
+  "schema": "PCR207B_DEBUG_METADATA_RECON_VALIDATION_R1",
+  "scope": "Exact source fn-name span, source/content SHA-256, emitted C definition line/CFG labels in an unoptimized whole-program C11 artifact, add-only JSON tooling; not native DWARF, statement-level mapping, optimizer/Wasm mapping, or full IDE protocol. Historical REV40 is not restored.",
+  "selected": [
+    "H_ADD_NONINVASIVE_FUNCTION_CFG_C_MAP"
+  ],
+  "status": "PROVED"
+}

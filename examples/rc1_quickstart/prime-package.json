@@ -1,0 +1,5 @@
+{
+  "schema": "PRIME_LOCAL_PACKAGE_R1",
+  "entry": "app.main",
+  "modules": {"lib": "lib.prime", "app": "app.prime"}
+}

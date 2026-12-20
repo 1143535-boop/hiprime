@@ -1,0 +1,46 @@
+module cube
+// Hypercube Q_n address algebra (Print: vertices = bitmasks, neighbours differ in one bit).
+export fn popcount(x:Int)->Int {
+    mut v:Int = x
+    mut c:Int = 0
+    while v != 0 {
+        v = v & (v - 1)
+        c = c + 1
+    }
+    return c
+}
+export fn hamming(x:Int, y:Int)->Int {
+    return popcount(x ^ y)
+}
+// Walsh-Hadamard by butterflies: level n+1 = Kronecker sum of level n (resonance J_n).
+export fn walsh(mut v:Vec<Int>, n:Int)->Int {
+    mut step:Int = 1
+    while step < n {
+        mut i:Int = 0
+        while i < n {
+            if (i & step) == 0 {
+                a:Int = v[i]
+                b:Int = v[i + step]
+                v.set(i, a + b)
+                v.set(i + step, a - b)
+            }
+            i = i + 1
+        }
+        step = step * 2
+    }
+    return 0
+}
+export fn mobius(mut v:Vec<Int>, n:Int)->Int {
+    mut step:Int = 1
+    while step < n {
+        mut i:Int = 0
+        while i < n {
+            if (i & step) != 0 {
+                v.set(i, v[i] - v[i ^ step])
+            }
+            i = i + 1
+        }
+        step = step * 2
+    }
+    return 0
+}

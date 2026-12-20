@@ -1,0 +1,30 @@
+{
+  "schema": "PCR2_03A_BYTES_UTF8_TEXT_INDEXING_CONTRACT_R1",
+  "authority_effect": "NONE",
+  "status": "PROVED",
+  "scope": "Partial PCR2-03 subgate only: immutable raw Bytes and validated UTF-8 Text value laws, explicit byteLen/scalarLen distinction, checked Bytes.byteAt and Text.scalarAt using Unicode scalar values. No source-language syntax, grapheme clusters, normalization, mutation, concatenation, formatting or I/O in this subgate.",
+  "selected_design": "H_BYTES_INDEX_TEXT_EXPLICIT_SCALAR_AT",
+  "laws": [
+    "Bytes is an immutable raw octet sequence; every element is exactly 0..255 and need not be UTF-8.",
+    "Text is an immutable validated UTF-8 byte sequence; invalid UTF-8 cannot inhabit Text.",
+    "Bytes.byteAt(i) is checked byte indexing.",
+    "Text has explicit byteLen and scalarLen; they are not aliases.",
+    "Text.scalarAt(i) is checked Unicode scalar indexing and returns the scalar value/code point.",
+    "Text intentionally has no ambiguous integer index operator in this subgate.",
+    "Bytes -> Text performs strict UTF-8 validation; Text -> Bytes round-trips the exact UTF-8 bytes.",
+    "Grapheme clusters, normalization and user-visible-character segmentation are not claimed by scalar indexing."
+  ],
+  "evidence": {
+    "e_design_selected": true,
+    "e_raw_bytes_are_unvalidated_octets": true,
+    "e_scalar_access_is_checked_and_explicit": true,
+    "e_text_byte_scalar_lengths_are_distinct": true,
+    "e_utf8_validation_matches_independent_decoder": true,
+    "e_validated_text_roundtrips_exact_utf8": true
+  },
+  "valid_cases": 9,
+  "invalid_utf8_cases": 12,
+  "next_microcycle": "H_PCR203B_SOURCE_E2E",
+  "proof_status": "PROVED",
+  "blockers": []
+}

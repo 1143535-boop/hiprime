@@ -1,0 +1,41 @@
+{
+  "blockers": [],
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "contract": "PCR2-06B_SCALAR_MODULE_OBJECT_CACHE_RECON_R1",
+  "events": {
+    "abi_edit": [
+      "lib",
+      "app"
+    ],
+    "body_edit": [
+      "lib"
+    ],
+    "cold": [
+      "lib",
+      "app"
+    ],
+    "corruption_repair": [
+      "lib"
+    ],
+    "warm": [
+      "lib",
+      "app"
+    ]
+  },
+  "evidence": {
+    "e_analyzer_selection": true,
+    "e_body_change_reuses_caller": true,
+    "e_first_link": true,
+    "e_public_abi_invalidates_caller": true,
+    "e_sha256_corruption_rebuilt": true,
+    "e_warm_reuse": true
+  },
+  "proved": true,
+  "schema": "PCR206B_VALIDATION_R1",
+  "scope": "Only local sequential C11 object caching for scalar Int/Bool/Void CPU functions, no FFI or non-scalar runtime values. Full frontend/CFG replay on every build. No cross-platform, concurrent-cache or full PCR2-06 claim.",
+  "selected": [
+    "H_MODULE_OBJECTS_PUBLIC_ABI"
+  ],
+  "status": "PROVED"
+}

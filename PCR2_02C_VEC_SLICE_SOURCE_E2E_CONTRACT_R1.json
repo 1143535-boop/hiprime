@@ -1,0 +1,51 @@
+{
+  "schema": "PCR2_02C_VEC_SLICE_SOURCE_E2E_CONTRACT_R1",
+  "authority_effect": "NONE",
+  "status": "PROVED",
+  "depends": [
+    "PCR2-02A",
+    "PCR2-02B"
+  ],
+  "surface": {
+    "vec_constructor": "Vec(...) with explicit/inferred Vec<Int> context",
+    "methods": [
+      "push",
+      "pop",
+      "set",
+      "len",
+      "slice",
+      "sliceMut"
+    ],
+    "slice_methods": [
+      "set (MutSlice only)",
+      "len",
+      "release"
+    ],
+    "indexing": "v[i] / s[i] checked at runtime"
+  },
+  "semantics": {
+    "Vec<Int>": "single-owner growable storage; mut binding required for structural/content mutation",
+    "Slice<Int>": "shared read borrow",
+    "MutSlice<Int>": "exclusive mutable borrow",
+    "release": "explicit end of source-level borrow in R1",
+    "allocation": "native C11 malloc/realloc with OOM guard; contract-level deterministic allocator remains PCR2-02A evidence"
+  },
+  "proof": {
+    "source_cases": 20,
+    "native_executions": 40,
+    "toolchains": 2,
+    "mismatches": 0,
+    "negative_cases": 8,
+    "c217_status": "PROVED",
+    "full_pcr202_status": "PROVED"
+  },
+  "boundaries": [
+    "function-local Vec/Slice only",
+    "Vec<Int>/Slice<Int>/MutSlice<Int> finite executable subset",
+    "no collection values in function signatures",
+    "no nested-control-flow borrow lifetime proof",
+    "no Wasm dynamic collection backend",
+    "no general allocator injection in source syntax",
+    "no automatic non-lexical borrow end; explicit release is used when owner access must resume"
+  ]
+}

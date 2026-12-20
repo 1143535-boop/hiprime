@@ -1,0 +1,78 @@
+{
+  "schema": "POST_GPC10_NEXT_SELECTION_R1",
+  "authority_effect": "NONE",
+  "scope": "bounded next production-foundation direction after completing General-Purpose Core R1; no R2 completion percentage is implied until a finite gate set is separately frozen",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "selected_next": "H_VALUE_RECORDS_COLLECTIONS",
+  "expected_next": "H_VALUE_RECORDS_COLLECTIONS",
+  "selection_unique": true,
+  "status_by_hypothesis": {
+    "H_VALUE_RECORDS_COLLECTIONS": "SURVIVES",
+    "H_RESOURCE_FINALIZERS_IO": "DOMINATED",
+    "H_PACKAGE_BUILD_TOOLING": "DOMINATED",
+    "H_ADVANCED_GENERIC_METAPROGRAMMING": "DOMINATED",
+    "H_PHYSICAL_GPU_QPU_ADAPTERS": "DOMINATED"
+  },
+  "details": {
+    "H_VALUE_RECORDS_COLLECTIONS": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [],
+      "unknown_attacks": [],
+      "blockers": [],
+      "dependency_status": "PROVED"
+    },
+    "H_RESOURCE_FINALIZERS_IO": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "alternative_mechanism"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    },
+    "H_PACKAGE_BUILD_TOOLING": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "translation_failure"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    },
+    "H_ADVANCED_GENERIC_METAPROGRAMMING": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "manufacturing_or_scaling",
+        "evidence_quality"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    },
+    "H_PHYSICAL_GPU_QPU_ADAPTERS": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "delivery_failure",
+        "evidence_quality",
+        "replication_failure"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    }
+  },
+  "global_optimum_claim": false
+}

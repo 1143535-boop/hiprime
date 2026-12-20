@@ -1,0 +1,153 @@
+{
+  "schema": "PCR2_01_VALUE_RECORDS_FIXED_ARRAYS_CONTRACT_R1",
+  "authority_effect": "NONE",
+  "status": "PROVED",
+  "proved": true,
+  "claim_scope": "value-semantic nominal records with 1..8 Int|Bool fields; fixed inline homogeneous Array<Int|Bool,N> for 1<=N<=16; positional record construction, field read, array literal/index, runtime bounds trap and pass-by-value internal function boundaries. Excludes heap collections, slices, mutation through aggregate projections, nested aggregate fields, generic records, FFI record ABI and production allocator semantics.",
+  "evidence": {
+    "e_pcr201_four_layer_semantic_equivalence": true,
+    "e_pcr201_layout_manifest_value_inline": true,
+    "e_pcr201_negative_boundaries_enforced": true,
+    "e_pcr201_next_gate_selected": true,
+    "e_pcr201_no_hidden_heap_allocation": true,
+    "e_pcr201_runtime_bounds_guard": true,
+    "e_pcr201_value_inline_design_selected": true,
+    "e_pcr2_roadmap_frozen_by_c220": true
+  },
+  "case_count": 20,
+  "execution_count": 40,
+  "mismatches": [],
+  "negative_cases_ok": true,
+  "runtime_bounds_guard": true,
+  "layout_manifest_ok": true,
+  "no_hidden_heap": true,
+  "design_selection": {
+    "authority_effect": "NONE",
+    "c220_quality_ok": true,
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "details": {
+      "H_DYNAMIC_MAP_AS_UNIVERSAL_RECORD": {
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED",
+        "hard_falsifiers": [],
+        "hits": [
+          "confounding",
+          "evidence_quality",
+          "replication_failure"
+        ],
+        "missing_attack_classes": [],
+        "unknown_attacks": []
+      },
+      "H_HEAP_VECTOR_FIRST": {
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED",
+        "hard_falsifiers": [],
+        "hits": [
+          "manufacturing_or_scaling",
+          "alternative_mechanism"
+        ],
+        "missing_attack_classes": [],
+        "unknown_attacks": []
+      },
+      "H_REFERENCE_OBJECT_RECORDS": {
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED",
+        "hard_falsifiers": [],
+        "hits": [
+          "toxicity_or_safety",
+          "alternative_mechanism"
+        ],
+        "missing_attack_classes": [],
+        "unknown_attacks": []
+      },
+      "H_VALUE_RECORDS_FIXED_INLINE_ARRAYS": {
+        "blockers": [],
+        "dependency_status": "PROVED",
+        "hard_falsifiers": [],
+        "hits": [],
+        "missing_attack_classes": [],
+        "unknown_attacks": []
+      }
+    },
+    "expected": "H_VALUE_RECORDS_FIXED_INLINE_ARRAYS",
+    "global_optimum_claim": false,
+    "schema": "PCR201_DATA_DESIGN_SELECTION_R1",
+    "scope": "bounded first Production Core R2 data-foundation selection; value records plus fixed inline checked arrays, not dynamic allocation or a global optimum claim",
+    "selected": "H_VALUE_RECORDS_FIXED_INLINE_ARRAYS",
+    "selection_unique": true,
+    "status_by_hypothesis": {
+      "H_DYNAMIC_MAP_AS_UNIVERSAL_RECORD": "DOMINATED",
+      "H_HEAP_VECTOR_FIRST": "DOMINATED",
+      "H_REFERENCE_OBJECT_RECORDS": "DOMINATED",
+      "H_VALUE_RECORDS_FIXED_INLINE_ARRAYS": "SURVIVES"
+    }
+  },
+  "next_selection": {
+    "authority_effect": "NONE",
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "details": {
+      "H_PACKAGE_BUILD_INCREMENTAL": {
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED",
+        "hard_falsifiers": [],
+        "hits": [
+          "translation_failure"
+        ],
+        "missing_attack_classes": [],
+        "unknown_attacks": []
+      },
+      "H_RESOURCE_FINALIZERS_IO": {
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED",
+        "hard_falsifiers": [],
+        "hits": [
+          "translation_failure"
+        ],
+        "missing_attack_classes": [],
+        "unknown_attacks": []
+      },
+      "H_SLICES_DYNAMIC_COLLECTIONS_ALLOCATOR": {
+        "blockers": [],
+        "dependency_status": "PROVED",
+        "hard_falsifiers": [],
+        "hits": [],
+        "missing_attack_classes": [],
+        "unknown_attacks": []
+      },
+      "H_UTF8_TEXT_BYTES": {
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED",
+        "hard_falsifiers": [],
+        "hits": [
+          "alternative_mechanism"
+        ],
+        "missing_attack_classes": [],
+        "unknown_attacks": []
+      }
+    },
+    "expected_next": "H_SLICES_DYNAMIC_COLLECTIONS_ALLOCATOR",
+    "global_optimum_claim": false,
+    "schema": "POST_PCR201_NEXT_SELECTION_R1",
+    "scope": "bounded next Production Core R2 gate selection after value records/fixed arrays; not a global optimum claim",
+    "selected_next": "H_SLICES_DYNAMIC_COLLECTIONS_ALLOCATOR",
+    "selection_unique": true,
+    "status_by_hypothesis": {
+      "H_PACKAGE_BUILD_INCREMENTAL": "DOMINATED",
+      "H_RESOURCE_FINALIZERS_IO": "DOMINATED",
+      "H_SLICES_DYNAMIC_COLLECTIONS_ALLOCATOR": "SURVIVES",
+      "H_UTF8_TEXT_BYTES": "DOMINATED"
+    }
+  }
+}

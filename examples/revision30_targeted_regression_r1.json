@@ -1,0 +1,14 @@
+{
+  "schema": "REVISION30_TARGETED_REGRESSION_R1",
+  "tests_passed": 8,
+  "tests_failed": 0,
+  "suites": [
+    "PCR2-01",
+    "PCR2-02A",
+    "PCR2-02B",
+    "PCR2-02C",
+    "PCR2-05A",
+    "canon"
+  ],
+  "note": "Short-cycle targeted regression only; historical expensive reference suites not re-run."
+}

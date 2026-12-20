@@ -1,0 +1,62 @@
+{
+  "schema": "POST_PCR202_NEXT_SELECTION_R1",
+  "authority_effect": "NONE",
+  "scope": "bounded next Production Core R2 gate selection after PCR2-02",
+  "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+  "selected_next": "H_UTF8_TEXT_BYTES",
+  "expected_next": "H_UTF8_TEXT_BYTES",
+  "selection_unique": true,
+  "status_by_hypothesis": {
+    "H_UTF8_TEXT_BYTES": "SURVIVES",
+    "H_RESOURCE_FINALIZERS_IO": "DOMINATED",
+    "H_ITERATORS_FOR_COLLECTION_ALGORITHMS": "DOMINATED",
+    "H_PACKAGE_BUILD_INCREMENTAL": "DOMINATED"
+  },
+  "details": {
+    "H_UTF8_TEXT_BYTES": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [],
+      "unknown_attacks": [],
+      "blockers": [],
+      "dependency_status": "PROVED"
+    },
+    "H_RESOURCE_FINALIZERS_IO": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "translation_failure"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    },
+    "H_ITERATORS_FOR_COLLECTION_ALGORITHMS": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "alternative_mechanism"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    },
+    "H_PACKAGE_BUILD_INCREMENTAL": {
+      "missing_attack_classes": [],
+      "hard_falsifiers": [],
+      "hits": [
+        "translation_failure"
+      ],
+      "unknown_attacks": [],
+      "blockers": [
+        "PARETO_DOMINATED"
+      ],
+      "dependency_status": "PROVED"
+    }
+  },
+  "global_optimum_claim": false
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "GPC05_TYPED_ERRORS_CLEANUP_CONTRACT_R1",
+  "status": "FROZEN_PROVED_SUBSET",
+  "authority_effect": "NONE",
+  "goal": "Make recoverable failure explicit, typed and exhaustively handled while reusing existing algebraic-data/effect/ownership machinery and preserving deterministic lexical cleanup ordering.",
+  "surface": {
+    "declaration": "fn f(...) -> R with throw E { ... }",
+    "raise": "throw errorValue",
+    "handle": "outcome := attempt f(...); match outcome { ok(v) => {...} err(e) => {...} }",
+    "error_model": "closed user ADT",
+    "cleanup": "compiler-derived reverse lexical cleanup plan for owned locals"
+  },
+  "semantic_laws": [
+    "A source throw is legal only in a function declaring exactly one matching typed throw:E effect in the GPC-05 R1 subset.",
+    "An ordinary call to a throwing function is rejected; R1 requires explicit attempt at the call site.",
+    "attempt converts the typed throw boundary into a closed Outcome<Success,Error> value and captures the throw effect at that expression boundary.",
+    "Outcome is represented by the same closed tagged-sum mechanism as GPC-03, with ok payload tag 0 and err payload tag 1.",
+    "Handling uses the existing exhaustive match mechanism; there is no separate catch runtime in R1.",
+    "A throwing function source return is lowered to Outcome.ok and source throw is lowered to Outcome.err.",
+    "The proved backend contains no stack-unwind exception machinery and no hidden runtime generic dispatch for typed errors.",
+    "Owned lexical locals have a deterministic reverse-order cleanup schedule on return, throw and normal scope exit.",
+    "The cleanup schedule must agree between independent AST and Semantic-IR derivations and be preserved into the backend artifact manifest.",
+    "The process entry point is non-throwing in R1; errors must be handled before crossing the process ABI."
+  ],
+  "proved_runtime_subset": {
+    "throw_effects_per_function": 1,
+    "success_types": ["Int", "Bool"],
+    "error_type": "closed user ADT",
+    "error_payloads": [null, "Int", "Bool"],
+    "cross_module_throwing_calls": true,
+    "explicit_attempt_required": true,
+    "stack_unwinding": false,
+    "generic_throwing_functions": false,
+    "throwing_process_entry": false,
+    "custom_destructors": false,
+    "async_error_transport": false,
+    "backend": "host CPU portable C11"
+  },
+  "representation": {
+    "throwing_function_runtime_return": "Outcome<Success,Error>",
+    "outcome_variants": ["ok(Success)", "err(Error)"],
+    "cleanup_plan": "reverse lexical owned-local order stored as compiler metadata",
+    "runtime_destructor_calls_proved": false
+  },
+  "proof": {
+    "validation": "examples/gpc05_validation_r1.json",
+    "design_selection": "examples/gpc05_error_design_selection_r1.json",
+    "next_selection": "examples/post_gpc05_selection_r1.json",
+    "claim": "r_gpc05_typed_errors_cleanup"
+  }
+}

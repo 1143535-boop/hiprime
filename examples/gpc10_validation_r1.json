@@ -1,0 +1,583 @@
+{
+  "schema": "GPC10_VALIDATION_R1",
+  "contract": "GPC10_HETEROGENEOUS_RUNTIME_CONTRACT_R1",
+  "authority_effect": "NONE",
+  "claim_scope": "one explicit heterogeneous runtime envelope for gpu/quantum domains with explicit capability transfer and ownership transfer; deterministic GPU scalar reference operations; exact finite one-qubit reference semantics for X/H/probability plus linear no-clone/consume-on-measure law. This does NOT prove execution on physical GPU/QPU, acceleration, vendor drivers, noise models, multi-qubit entanglement, general kernels, device memory, NPU support or hardware equivalence.",
+  "design_selection": {
+    "schema": "GPC10_HETERO_DESIGN_SELECTION_R1",
+    "authority_effect": "NONE",
+    "scope": "bounded heterogeneous-runtime contract selection; proves one explicit domain/capability/ownership/effect envelope and deterministic reference adapters, not physical GPU/QPU equivalence, acceleration or vendor runtime support",
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "selected": "H_UNIFIED_EXPLICIT_DOMAIN_CONTRACT",
+    "expected": "H_UNIFIED_EXPLICIT_DOMAIN_CONTRACT",
+    "selection_unique": true,
+    "status_by_hypothesis": {
+      "H_UNIFIED_EXPLICIT_DOMAIN_CONTRACT": "SURVIVES",
+      "H_SEPARATE_GPU_QUANTUM_LANGUAGES": "DOMINATED",
+      "H_IMPLICIT_AUTO_OFFLOAD": "DOMINATED",
+      "H_DYNAMIC_DEVICE_MAGIC": "DOMINATED"
+    },
+    "details": {
+      "H_UNIFIED_EXPLICIT_DOMAIN_CONTRACT": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [],
+        "unknown_attacks": [],
+        "blockers": [],
+        "dependency_status": "PROVED"
+      },
+      "H_SEPARATE_GPU_QUANTUM_LANGUAGES": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "manufacturing_or_scaling",
+          "alternative_mechanism"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_IMPLICIT_AUTO_OFFLOAD": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "confounding",
+          "toxicity_or_safety",
+          "evidence_quality"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_DYNAMIC_DEVICE_MAGIC": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "delivery_failure",
+          "evidence_quality",
+          "replication_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      }
+    },
+    "global_optimum_claim": false,
+    "c220_quality_ok": true
+  },
+  "next_selection": {
+    "schema": "POST_GPC10_NEXT_SELECTION_R1",
+    "authority_effect": "NONE",
+    "scope": "bounded next production-foundation direction after completing General-Purpose Core R1; no R2 completion percentage is implied until a finite gate set is separately frozen",
+    "c220_sha256": "9a9d821a0046cca576f13edc09622c948413089af3a2da85d9989ddd2ab67dda",
+    "selected_next": "H_VALUE_RECORDS_COLLECTIONS",
+    "expected_next": "H_VALUE_RECORDS_COLLECTIONS",
+    "selection_unique": true,
+    "status_by_hypothesis": {
+      "H_VALUE_RECORDS_COLLECTIONS": "SURVIVES",
+      "H_RESOURCE_FINALIZERS_IO": "DOMINATED",
+      "H_PACKAGE_BUILD_TOOLING": "DOMINATED",
+      "H_ADVANCED_GENERIC_METAPROGRAMMING": "DOMINATED",
+      "H_PHYSICAL_GPU_QPU_ADAPTERS": "DOMINATED"
+    },
+    "details": {
+      "H_VALUE_RECORDS_COLLECTIONS": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [],
+        "unknown_attacks": [],
+        "blockers": [],
+        "dependency_status": "PROVED"
+      },
+      "H_RESOURCE_FINALIZERS_IO": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "alternative_mechanism"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_PACKAGE_BUILD_TOOLING": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "translation_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_ADVANCED_GENERIC_METAPROGRAMMING": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "manufacturing_or_scaling",
+          "evidence_quality"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      },
+      "H_PHYSICAL_GPU_QPU_ADAPTERS": {
+        "missing_attack_classes": [],
+        "hard_falsifiers": [],
+        "hits": [
+          "delivery_failure",
+          "evidence_quality",
+          "replication_failure"
+        ],
+        "unknown_attacks": [],
+        "blockers": [
+          "PARETO_DOMINATED"
+        ],
+        "dependency_status": "PROVED"
+      }
+    },
+    "global_optimum_claim": false
+  },
+  "c217_sha256": "11d028457466095c656c856a5f69478ced05acde70cd8915bf1c52b47e0bb630",
+  "gpu_cases": [
+    {
+      "op": "int.add",
+      "a": -3,
+      "b": 2,
+      "expected": -1,
+      "got": -1,
+      "ok": true
+    },
+    {
+      "op": "int.add",
+      "a": 0,
+      "b": 7,
+      "expected": 7,
+      "got": 7,
+      "ok": true
+    },
+    {
+      "op": "int.add",
+      "a": 4,
+      "b": 5,
+      "expected": 9,
+      "got": 9,
+      "ok": true
+    },
+    {
+      "op": "int.add",
+      "a": 9,
+      "b": -2,
+      "expected": 7,
+      "got": 7,
+      "ok": true
+    },
+    {
+      "op": "int.mul",
+      "a": -3,
+      "b": 2,
+      "expected": -6,
+      "got": -6,
+      "ok": true
+    },
+    {
+      "op": "int.mul",
+      "a": 0,
+      "b": 7,
+      "expected": 0,
+      "got": 0,
+      "ok": true
+    },
+    {
+      "op": "int.mul",
+      "a": 4,
+      "b": 5,
+      "expected": 20,
+      "got": 20,
+      "ok": true
+    },
+    {
+      "op": "int.mul",
+      "a": 9,
+      "b": -2,
+      "expected": -18,
+      "got": -18,
+      "ok": true
+    },
+    {
+      "op": "int.max",
+      "a": -3,
+      "b": 2,
+      "expected": 2,
+      "got": 2,
+      "ok": true
+    },
+    {
+      "op": "int.max",
+      "a": 0,
+      "b": 7,
+      "expected": 7,
+      "got": 7,
+      "ok": true
+    },
+    {
+      "op": "int.max",
+      "a": 4,
+      "b": 5,
+      "expected": 5,
+      "got": 5,
+      "ok": true
+    },
+    {
+      "op": "int.max",
+      "a": 9,
+      "b": -2,
+      "expected": 9,
+      "got": 9,
+      "ok": true
+    }
+  ],
+  "quantum_cases": [
+    {
+      "initial": 0,
+      "gates": [],
+      "expected": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "got": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "initial": 1,
+      "gates": [],
+      "expected": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "got": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "initial": 0,
+      "gates": [
+        "qubit.x"
+      ],
+      "expected": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "got": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "initial": 1,
+      "gates": [
+        "qubit.x"
+      ],
+      "expected": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "got": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "initial": 0,
+      "gates": [
+        "qubit.h"
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "got": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "initial": 1,
+      "gates": [
+        "qubit.h"
+      ],
+      "expected": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "got": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "initial": 0,
+      "gates": [
+        "qubit.h",
+        "qubit.h"
+      ],
+      "expected": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "got": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "ok": true
+    },
+    {
+      "initial": 1,
+      "gates": [
+        "qubit.h",
+        "qubit.h"
+      ],
+      "expected": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "got": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "ok": true
+    }
+  ],
+  "gpu_case_count": 12,
+  "quantum_case_count": 8,
+  "mismatches": [],
+  "linear_quantum_resource_ok": true,
+  "negative_cases": [
+    {
+      "id": "missing_gpu_cap",
+      "expected": "MISSING_CAPABILITY",
+      "codes": [
+        "MISSING_CAPABILITY"
+      ],
+      "ok": true
+    },
+    {
+      "id": "untransferred_gpu_cap",
+      "expected": "CAPABILITY_NOT_TRANSFERRED",
+      "codes": [
+        "CAPABILITY_NOT_TRANSFERRED"
+      ],
+      "ok": true
+    },
+    {
+      "id": "wrong_domain",
+      "expected": "UNKNOWN_DOMAIN",
+      "codes": [
+        "UNKNOWN_DOMAIN"
+      ],
+      "ok": true
+    },
+    {
+      "id": "bad_mode",
+      "expected": "BAD_TRANSFER_MODE",
+      "codes": [
+        "BAD_TRANSFER_MODE"
+      ],
+      "ok": true
+    },
+    {
+      "id": "gpu_abi",
+      "expected": "GPU_ABI_MISMATCH",
+      "codes": [
+        "GPU_ABI_MISMATCH"
+      ],
+      "ok": true
+    },
+    {
+      "id": "gpu_unknown_op",
+      "expected": "GPU_UNKNOWN_OPERATION",
+      "codes": [
+        "GPU_UNKNOWN_OPERATION"
+      ],
+      "ok": true
+    },
+    {
+      "id": "quantum_read_not_take",
+      "expected": "QUANTUM_REQUIRES_TAKE",
+      "codes": [
+        "QUANTUM_REQUIRES_TAKE"
+      ],
+      "ok": true
+    },
+    {
+      "id": "unsupported_effect",
+      "expected": "UNSUPPORTED_DOMAIN_EFFECT",
+      "codes": [
+        "UNSUPPORTED_DOMAIN_EFFECT"
+      ],
+      "ok": true
+    }
+  ],
+  "negative_cases_ok": true,
+  "replaceability_cases": [
+    {
+      "a": -2,
+      "b": 8,
+      "reference": 8,
+      "alternate": 8,
+      "ok": true
+    },
+    {
+      "a": 0,
+      "b": 0,
+      "reference": 0,
+      "alternate": 0,
+      "ok": true
+    },
+    {
+      "a": 7,
+      "b": 3,
+      "reference": 7,
+      "alternate": 7,
+      "ok": true
+    },
+    {
+      "a": 11,
+      "b": -5,
+      "reference": 11,
+      "alternate": 11,
+      "ok": true
+    }
+  ],
+  "replaceability_ok": true,
+  "evidence": {
+    "e_gpc10_c220_unified_contract_selected": true,
+    "e_gpu_contract_matches_independent_oracle": true,
+    "e_quantum_exact_reference_contract": true,
+    "e_quantum_linear_resource_law": true,
+    "e_capability_and_transfer_boundary_enforced": true,
+    "e_runtime_adapter_replaceability": true,
+    "e_no_physical_device_equivalence_claim": true,
+    "e_next_production_direction_selected": true
+  },
+  "status": "PROVED",
+  "blockers": [],
+  "witness": [],
+  "proved": true
+}

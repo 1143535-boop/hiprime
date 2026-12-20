@@ -1,0 +1,51 @@
+{
+  "schema": "PCR2_07A_STRUCTURED_DIAGNOSTICS_RECOVERY_R1",
+  "revision": 39,
+  "provenance": "Independent RECON REV39 from verified RECON REV38 zip, not historical REV39.",
+  "scope": "Additive read-only JSON diagnostics for source parsing / lexical / imports / uniquely unresolved identifiers; existing diagnostic codes, text, compiler APIs and execution untouched. Semantic/type diagnostics without unique genuine token location retain span=null; native/Wasm debug metadata and IDE tooling deferred to 07B.",
+  "api": {
+    "python": "compiler_lab.own_diagnostics.diagnose_own_sources(sources: dict[str, str], entry: str) -> dict[str, Any]",
+    "cli": "python -m compiler_lab.cli own-diagnostics FILE [FILE ...] --entry MODULE.FUNCTION [--out JSON_PATH]",
+    "schema": "PRIME_SOURCE_DIAGNOSTICS_R1",
+    "diagnostic_fields": [
+      "code",
+      "severity",
+      "message",
+      "source",
+      "span",
+      "detail"
+    ],
+    "span_fields": [
+      "line",
+      "column",
+      "end_line",
+      "end_column"
+    ],
+    "span_convention": "1-based UTF-agnostic Python codepoint columns, exclusive end; null when unknown/ambiguous",
+    "accepted_rule": "identical compile_own_program.accepted; no native binary emitted"
+  },
+  "compatibility": {
+    "public_api_unchanged": [
+      "parse_own_syntax",
+      "parse_own_source",
+      "lex_own",
+      "compile_own_program",
+      "ProgramDiagnostic",
+      "ProgramReport",
+      "build_own_program_executable"
+    ],
+    "legacy_exception_text_unchanged": true,
+    "lexical_exception_backwards_compatible": "LexError subclasses ValueError; .span additive",
+    "old_report_shape_unchanged": true,
+    "no_automatic_blocking": true
+  },
+  "verification": {
+    "new_tests": "tests/test_pcr2_07a_diagnostics_recovered.py",
+    "analyzer": "compiler_lab/pcr2_07a_validation.py",
+    "evidence": "examples/pcr2_07a_recovery_evidence_r1.json"
+  },
+  "remaining": [
+    "PCR2-07B source/debug metadata and tooling interface",
+    "PCR2-08 cross-platform hardening/fuzzing/compatibility"
+  ]
+}
