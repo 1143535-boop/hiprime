@@ -1,6 +1,6 @@
 # HiPrime — PRIME language prototype (research preview)
 
-**Author:** Pavlo Hinkulov · **Version:** 0.1.0rc3.dev37 (canon REV90) · **License:** MIT (code), CC BY 4.0 (texts)
+**Author:** Pavlo Hinkulov · **DOI:** [10.5281/zenodo.25465690](https://doi.org/10.5281/zenodo.25465690) · **Version:** 0.1.0rc3.dev37 (canon REV90) · **License:** MIT (code), CC BY 4.0 (texts)
 
 HiPrime is a small statically typed, Rust-like systems language with a compiler written in Python that emits C11 (and a bounded wasm32 path). It is a **prototype**: a finite, carefully checked core, not a general-purpose language yet.
 
